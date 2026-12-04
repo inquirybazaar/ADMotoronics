@@ -34,7 +34,7 @@ export default function ProductCards() {
           </Link>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-3">
           {categories.map((category, index) => {
             const firstProduct = category.products?.[0];
             const productImage =

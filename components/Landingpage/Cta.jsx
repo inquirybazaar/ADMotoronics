@@ -54,14 +54,14 @@ export default function CTASection() {
             <div className="mt-14 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/contact"
-                className="rounded bg-[#F58220] px-6 py-3 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#e66e0d]"
+                className="rounded-full bg-[#F58220] px-6 py-3 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#e66e0d]"
               >
                 Get a Quote
               </Link>
 
               <a
                 href="tel:+919873933882"
-                className="inline-flex items-center gap-2 rounded border border-white/60 px-6 py-3 text-lg font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-white/10"
+                className="inline-flex rounded-full items-center gap-2 rounded border border-white/60 px-6 py-3 text-lg font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-white/10"
               >
                 <Phone size={19} />
                 Call Us
@@ -73,7 +73,7 @@ export default function CTASection() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded bg-[#25D366] px-6 py-3 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#1fb95a]"
+                className="inline-flex rounded-full items-center gap-2 rounded bg-[#25D366] px-6 py-3 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#1fb95a]"
               >
                 <MessageCircle size={19} />
                 WhatsApp

@@ -381,6 +381,24 @@ export default function ProductPage({ params }) {
                     </ul>
                   );
 
+                if (block.type === "section")
+                  return (
+                    <section key={i} className="space-y-3 pt-2">
+                      <h3 className="text-xl sm:text-2xl font-bold leading-snug text-[#062B57]">
+                        {block.title}
+                      </h3>
+                      {block.items?.map((item, j) =>
+                        item.type === "p" ? (
+                          <p
+                            key={j}
+                            className="text-[15px] sm:text-base leading-7 sm:leading-8 text-slate-600"
+                            dangerouslySetInnerHTML={{ __html: item.text }}
+                          />
+                        ) : null
+                      )}
+                    </section>
+                  );
+
                 return null;
 
               })
