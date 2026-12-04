@@ -70,7 +70,7 @@ export default function IndustriesSection() {
 
           <h2 className="mt-4 text-5xl font-black text-black">
             Electric Motor Solutions
-            <span className="text-[#00c3fd]"> for Every Industry</span>
+            <span className="text-[#012463]"> for Every Industry</span>
           </h2>
 
           <p className="mt-6 max-w-3xl mx-auto text-gray-600 text-lg ">
@@ -118,7 +118,7 @@ export default function IndustriesSection() {
 
                 <div className="absolute bottom-8 left-8 right-8">
 
-                  <div className="w-16 h-16 rounded-xl bg-[#00c3fd] text-white flex items-center justify-center text-3xl mb-6 group-hover:rotate-12 transition">
+                  <div className="w-16 h-16 rounded-xl bg-[#012463] text-white flex items-center justify-center text-3xl mb-6 group-hover:rotate-12 transition">
                     {item.icon}
                   </div>
 

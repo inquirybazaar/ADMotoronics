@@ -67,12 +67,12 @@ export default function Navbar() {
       {/* NAVBAR */}
       <header className="sticky top-0 z-50 px-2 sm:px-4 py-2 bg-white/70 backdrop-blur-xl">
 
-        <nav className="relative mx-auto max-w-[1450px] h-[82px] flex items-center justify-between px-4 sm:px-7 rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <nav className="relative mx-auto max-w-[1450px] h-[95px] flex items-center justify-between px-4 sm:px-7 rounded-2xl border border-slate-200 bg-white shadow-sm">
 
           {/* LOGO */}
-          <Link href="/" className="flex-shrink-0">
+          <Link href="/" className="flex-shrink-0 py-5">
             <Image
-              src="/logo.png"
+              src="/newlogo.png"
               width={220}
               height={90}
               alt="AD Motoronic"
@@ -272,7 +272,7 @@ export default function Navbar() {
                   </div>
 
                   {/* BOTTOM STRIP */}
-                  <div className="px-8 py-4 bg-[#111827] flex items-center justify-between">
+                  <div className="px-8 py-4 bg-[#012463] flex items-center justify-between">
 
                     <p className="text-sm text-slate-300">
                       Need help choosing the right product?

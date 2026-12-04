@@ -25,7 +25,7 @@ export default function Hero() {
   return (
     <section
       style={{ backgroundImage: "url('/bghero.jpg')" }}
-      className="relative h-[95vh]  overflow-hidden bg-cover bg-center"
+      className="relative h-screen md:h-[95vh]  overflow-hidden bg-cover bg-center"
     >
       {/* ================= OVERLAY ================= */}
 
@@ -74,12 +74,12 @@ export default function Hero() {
 
             {/* ================= CTA ================= */}
 
-            <div className="flex flex-wrap gap-6 mt-12">
+            <div className="flex flex-wrap gap-3 mt-12">
 
-              <button className="group px-9 py-5 bg-[#F58220] text-white font-semibold text-lg shadow-[0_25px_50px_rgba(0,160,255,.35)] hover:scale-105 transition">
+              <button className="group px-5 py-3 bg-[#F58220] rounded-lg text-white font-semibold text-lg shadow-[0_25px_50px_rgba(0,160,255,.35)] hover:scale-105 transition">
 
                 <span className="flex items-center gap-3">
-                  Request A Quote
+                  Request Quote
 
                   <FiArrowRight className="group-hover:translate-x-1 transition" />
                 </span>
@@ -206,7 +206,7 @@ export default function Hero() {
 
             <div className="absolute right-8 bottom-5 z-30">
 
-              <div className="bg-[#00C3FD] text-white shadow-2xl p-6 w-60">
+              <div className="bg-[#012463] text-white shadow-2xl p-6 w-60">
 
                 <div className="flex items-center gap-3">
 

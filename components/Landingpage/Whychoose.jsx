@@ -1,198 +1,262 @@
+
 "use client";
 
 import Image from "next/image";
 import {
-  FiCheckCircle,
-  FiShield,
-  FiTruck,
-  FiHeadphones,
-  FiSettings,
-  FiAward,
-} from "react-icons/fi";
+  Check,
+  Settings,
+  Database,
+  Zap,
+  Headset,
+  Clock,
+  ShieldCheck,
+} from "lucide-react";
 
 export default function WhyChooseUs() {
+  const reasons = [
+    {
+      title: "Quality-Focused Manufacturing",
+      desc: "Electric motors designed for reliable industrial performance.",
+    },
+    {
+      title: "High Performance",
+      desc: "Efficient motor solutions for demanding applications.",
+    },
+    {
+      title: "Durable Products",
+      desc: "Built for long-term and consistent operation.",
+    },
+    {
+      title: "Technical Expertise",
+      desc: "Assistance in selecting the right motor according to application requirements.",
+    },
+    
+    
+  ];
+
   const features = [
     {
-      icon: <FiAward size={30} />,
-      title: "Premium Quality Products",
-      desc: "We supply genuine industrial motors and gearboxes from trusted manufacturers ensuring maximum reliability.",
+      title: "High-Quality",
+      subtitle: "Electric Motors",
+      icon: Settings,
     },
     {
-      icon: <FiSettings size={30} />,
+      title: "Competitive &",
+      subtitle: "Transparent Pricing",
+      icon: Database,
+    },
+    {
+      title: "Pan India",
+      subtitle: "Delivery",
+      icon: Zap,
+    },
+    {
       title: "Technical Expertise",
-      desc: "Our experienced team helps you select the perfect solution for every industrial application.",
+      subtitle: "& Consultation",
+      icon: Headset,
     },
     {
-      icon: <FiTruck size={30} />,
-      title: "Fast Delivery",
-      desc: "Strong logistics network enables quick delivery across India with safe packaging.",
+      title: "Fast Customer",
+      subtitle: "Response",
+      icon: Clock,
     },
     {
-      icon: <FiHeadphones size={30} />,
-      title: "Dedicated Support",
-      desc: "Our engineers provide prompt technical assistance before and after every purchase.",
+      title: "Reliable",
+      subtitle: "After-Sales Support",
+      icon: ShieldCheck,
     },
   ];
 
   return (
-    <section className="relative py-12 bg-gradient-to-b from-orange-50 to-[#f7f9fc] overflow-hidden">
-      <div className="w-full  max-w-7xl mx-auto px-16">
-        <div className="grid lg:grid-cols-2 gap-20 ">
-          {/* RIGHT */}
+    <section className="relative overflow-hidden bg-[#fbfcfe] py-12 sm:py-14 lg:py-16">
 
-          <div>
-            <span className="uppercase tracking-[4px] text-[#F58220] font-semibold">
-              WHY CHOOSE US
-            </span>
+      {/* Background Decoration */}
+      <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-[#fff7ee] blur-[100px] pointer-events-none" />
 
-            <h2 className="mt-2 text-4xl font-black leading-tight text-black">
-              Trusted Industrial
-              <br />
-              Power Transmission
-              <span className="text-[#00c3fd]"> Solutions</span>
-            </h2>
+      <div className="absolute bottom-0 left-0 w-[450px] h-[250px] rounded-full bg-[#eef5ff] blur-[100px] pointer-events-none" />
 
-            <div className="mt-4">
-              <ul className="space-y-3 text-lg text-gray-600">
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 w-2 h-2 rounded-full bg-[#e57f29] shrink-0" />
-                  <span>
-                    <strong className="text-gray-800">
-                      Quality-Focused Manufacturing
-                    </strong>{" "}
-                    – Electric motors designed for reliable industrial
-                    performance.
-                  </span>
-                </li>
+      <div className="relative mx-auto max-w-[1550px] px-5 sm:px-8 lg:px-12">
 
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 w-2 h-2 rounded-full bg-[#e57f29] shrink-0" />
-                  <span>
-                    <strong className="text-gray-800">High Performance</strong>{" "}
-                    – Efficient motor solutions for demanding applications.
-                  </span>
-                </li>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
 
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 w-2 h-2 rounded-full bg-[#e57f29] shrink-0" />
-                  <span>
-                    <strong className="text-gray-800">Durable Products</strong>{" "}
-                    – Built for long-term and consistent operation.
-                  </span>
-                </li>
+          {/* ================= LEFT CONTENT ================= */}
 
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 w-2 h-2 rounded-full bg-[#e57f29] shrink-0" />
-                  <span>
-                    <strong className="text-gray-800">
-                      Technical Expertise
-                    </strong>{" "}
-                    – Assistance in selecting the right motor according to
-                    application requirements.
-                  </span>
-                </li>
+          <div className="lg:col-span-6 relative z-10">
 
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 w-2 h-2 rounded-full bg-[#e57f29] shrink-0" />
-                  <span>
-                    <strong className="text-gray-800">
-                      Competitive Pricing
-                    </strong>{" "}
-                    – Cost-effective solutions without compromising on quality.
-                  </span>
-                </li>
+            {/* Section Label */}
+            <div className="flex items-center gap-4 mb-4">
 
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 w-2 h-2 rounded-full bg-[#e57f29] shrink-0" />
-                  <span>
-                    <strong className="text-gray-800">Reliable Support</strong>{" "}
-                    – Responsive customer service before and after purchase.
-                  </span>
-                </li>
-              </ul>
+              <span className="w-12 h-[5px] rounded-full bg-[#f58220]" />
+
+              <span className="text-sm sm:text-base font-bold tracking-[2px] uppercase text-[#ee8718]">
+                Why Choose Us
+              </span>
+
             </div>
 
-            {/* Features */}
+            {/* Heading */}
+            <h2 className="text-[34px] sm:text-[42px] xl:text-[48px] leading-[1.12] tracking-[-1.5px] font-extrabold text-[#122746]">
 
-            {/* <div className="grid sm:grid-cols-4 gap-6 mt-7">
+              Trusted Industrial
 
-              {features.map((item, index) => (
+              <span className="block">
+                Power Transmission
+              </span>
+
+              <span className="relative inline-block text-[#012463]">
+                Solutions
+
+                <span className="absolute -bottom-3 left-0 w-full h-[7px] border-t-[5px] border-[#f58220] rounded-[100%] rotate-[-2deg]" />
+              </span>
+
+            </h2>
+
+            {/* Reasons List */}
+            <div className="mt-8 space-y-3.5 sm:space-y-4">
+
+              {reasons.map((item, index) => (
                 <div
                   key={index}
-                  className="group bg-white rounded-2xl p-4 shadow-lg hover:shadow-2xl transition duration-500 hover:-translate-y-2 border border-gray-100"
+                  className="group flex items-start gap-3.5"
                 >
-                  <div className="w-14 h-14 rounded-xl bg-[#ED3A20]/10 flex items-center justify-center text-[#ED3A20] group-hover:bg-[#ED3A20] group-hover:text-white transition">
 
-                    {item.icon}
+                  {/* Check Icon */}
+                  <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#fff7ed] transition-all duration-300 group-hover:bg-[#f58220] group-hover:scale-105">
+
+                    <Check
+                      size={25}
+                      strokeWidth={3}
+                      className="text-[#f58220] transition-colors duration-300 group-hover:text-white"
+                    />
 
                   </div>
 
-                  <h3 className="mt-3 text-md font-bold text-[#08254F]">
-                    {item.title}
-                  </h3>
+                  {/* Text */}
+                  <p className="pt-1 text-[15px] sm:text-[17px] leading-[1.55] text-[#27364c]">
 
-                  <p className="mt-2 text-gray-600 leading-7">
-                    {item.desc}
+                    <strong className="font-bold text-[#142846]">
+                      {item.title}
+                    </strong>
+
+                    <span> – {item.desc}</span>
+
                   </p>
 
                 </div>
               ))}
 
-            </div> */}
-
-            {/* Checklist */}
-
-            <div className="grid sm:grid-cols-2 gap-4 mt-7">
-              {[
-                "High-Quality Electric Motors       ",
-                "Competitive & Transparent Pricing",
-                " Pan India Delivery",
-                "Fast Customer Response",
-                "Technical Expertise & Consultation",
-                "Reliable After-Sales Support",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <FiCheckCircle className="text-[#00c3fd] text-xl" />
-
-                  <span className="font-medium text-[#08254F]">{item}</span>
-                </div>
-              ))}
             </div>
 
-            <button className="mt-10 bg-[#F58220] transition-all duration-300 text-white px-10 py-4  font-semibold">
-              Get Free Consultation
-            </button>
+            {/* Divider */}
+            <div className="mt-7 border-t-2 border-[#e5eaf1]" />
+
+            {/* ================= BOTTOM FEATURES ================= */}
+
+            <div className="mt-5 grid grid-cols-2 sm:grid-cols-3">
+
+              {features.map((item, index) => {
+                const Icon = item.icon;
+
+                return (
+                  <div
+                    key={index}
+                    className={`
+                      group flex items-center gap-3 py-3 px-2
+                      transition-all duration-300 hover:bg-[#f3f8ff]
+                      ${index % 3 !== 2 ? "sm:border-r border-[#e1e7ee]" : ""}
+                      ${index < 3 ? "border-b border-[#e1e7ee]" : ""}
+                      ${index % 2 === 0 ? "border-r border-[#e1e7ee] sm:border-r" : ""}
+                    `}
+                  >
+
+                    {/* Icon Box */}
+                    <div className="flex h-[48px] w-[48px] sm:h-[54px] sm:w-[54px] shrink-0 items-center justify-center rounded-xl bg-[#eaf4ff] transition-all duration-300 group-hover:bg-[#012463] group-hover:-translate-y-1">
+
+                      <Icon
+                        size={27}
+                        strokeWidth={1.9}
+                        className="text-[#012463] transition-colors duration-300 group-hover:text-white"
+                      />
+
+                    </div>
+
+                    {/* Feature Text */}
+                    <div className="min-w-0">
+
+                      <p className="text-[12px] sm:text-[14px] font-semibold leading-5 text-[#142846]">
+                        {item.title}
+                      </p>
+
+                      <p className="text-[12px] sm:text-[14px] font-bold leading-5 text-[#142846]">
+                        {item.subtitle}
+                      </p>
+
+                    </div>
+
+                  </div>
+                );
+              })}
+
+            </div>
+
           </div>
 
-          {/* LEFT */}
 
-          <div className="relative">
-            <div className="absolute -left-8 -top-8 w-40 h-40 rounded-full bg-[#ED3A20]/10 blur-3xl"></div>
+          {/* ================= RIGHT IMAGE ================= */}
 
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+          <div className="lg:col-span-6 relative mt-3 lg:mt-0">
+
+            {/* Orange Decorative Shape */}
+            <div className="absolute -top-4 -right-3 sm:-right-5 w-[95%] h-[95%] rounded-tl-[35px] rounded-tr-[35px] rounded-br-[35px] bg-[#f58220]" />
+
+            {/* Image Shadow */}
+            <div className="absolute inset-5 rounded-[30px] bg-[#123e72]/20 blur-2xl" />
+
+            {/* Main Image */}
+            <div className="relative mr-2 sm:mr-3 overflow-hidden rounded-[25px] sm:rounded-[30px] border-[5px] border-white shadow-[0_15px_40px_rgba(20,45,75,0.12)]">
+
               <Image
                 src="/dd.jpeg"
-                alt="Industrial Motors"
-                width={700}
-                height={700}
-                className="w-full h-[620px] object-cover"
+                alt="AD Motoronics Industrial Electric Motor Stators"
+                width={900}
+                height={1000}
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="w-full h-[400px] sm:h-[520px] lg:h-[590px] xl:h-[640px] object-cover object-center transition-transform duration-700 hover:scale-[1.04]"
               />
+
             </div>
 
-            {/* Floating Experience Card */}
+            {/* ================= EXPERIENCE CARD ================= */}
 
-            <div className="absolute bottom-8 -right-8 bg-[#F58220] text-white rounded-2xl shadow-2xl px-8 py-7">
-              <h2 className="text-5xl font-black">25+</h2>
+            <div className="absolute -bottom-5 right-0 sm:-right-2 z-20">
 
-              <p className="mt-2 font-medium">
-                Years of
-                <br />
-                Industry Experience
-              </p>
+              {/* Orange Shadow */}
+              <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-[25px] bg-[#f58220]" />
+
+              {/* Blue Card */}
+              <div className="relative min-w-[205px] sm:min-w-[245px] rounded-[23px] border-[4px] border-white bg-[#012463] px-6 sm:px-8 py-5 sm:py-6 text-white shadow-xl">
+
+                <h3 className="text-[48px] sm:text-[62px] leading-none font-black tracking-tight">
+                  25+
+                </h3>
+
+                <p className="mt-2 text-[16px] sm:text-[18px] leading-[1.4] font-bold">
+                  Years of
+                  <br />
+                  Industry Experience
+                </p>
+
+              </div>
+
             </div>
+
           </div>
+
         </div>
+
       </div>
+
     </section>
   );
 }

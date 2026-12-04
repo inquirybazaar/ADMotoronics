@@ -1,7 +1,18 @@
+
 "use client";
 
 import Image from "next/image";
-import { FiCheckSquare, FiArrowRight } from "react-icons/fi";
+import Link from "next/link";
+import {
+  ShieldCheck,
+  Database,
+  Headset,
+  Truck,
+  MapPin,
+  Users,
+  ArrowRight,
+} from "lucide-react";
+
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
 
@@ -10,34 +21,60 @@ import "swiper/css/effect-fade";
 
 export default function AboutPreview() {
   const features = [
-    "Genuine & Quality Products",
-    "Competitive Pricing",
-    "Expert Technical Support",
-    "Pan India Supply",
-    "Fast Delivery",
-    "Customer Satisfaction",
+    {
+      title: "Genuine &",
+      subtitle: "Quality Products",
+      icon: ShieldCheck,
+    },
+    {
+      title: "Competitive",
+      subtitle: "Pricing",
+      icon: Database,
+    },
+    {
+      title: "Expert",
+      subtitle: "Technical Support",
+      icon: Headset,
+    },
+    {
+      title: "Fast",
+      subtitle: "Delivery",
+      icon: Truck,
+    },
+    {
+      title: "Pan India",
+      subtitle: "Supply",
+      icon: MapPin,
+    },
+    {
+      title: "Customer",
+      subtitle: "Satisfaction",
+      icon: Users,
+    },
   ];
 
   const aboutImages = ["/a.webp", "/c.webp"];
 
   return (
-    <section className="py-15  relative bg-white">
-      <div className="w-full max-w-7xl  mx-auto px-16">
-        <div className="absolute top-0` left-7">
-          <Image
-            className="animate-pulse"
-            width={200}
-            height={200}
-            src="/pattern.png"
-          ></Image>
-        </div>
+    <section className="relative overflow-hidden bg-white py-12 sm:py-14 lg:py-16">
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left Image */}
-          <div className="relative group">
-            <div className="absolute inset-0 rounded-3xl bg-[#0B3A70]/10 blur-3xl scale-95 group-hover:scale-100 transition duration-700"></div>
+      {/* Background Decoration */}
+      <div className="absolute top-0 right-0 w-[350px] h-[350px] rounded-full bg-[#f3f8ff] blur-[100px] pointer-events-none" />
 
-            <div className="relative overflow-hidden rounded-3xl  group">
+      <div className="relative mx-auto max-w-[1550px] px-5 sm:px-8 lg:px-12">
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 xl:gap-12 items-center">
+
+          {/* ================= LEFT IMAGE ================= */}
+
+          <div className="lg:col-span-5 relative group">
+
+            {/* Image Shadow */}
+            <div className="absolute inset-5 rounded-[30px] bg-[#0751a5]/15 blur-2xl transition-all duration-700 group-hover:scale-105" />
+
+            {/* Image Container */}
+            <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] h-[360px] sm:h-[450px] lg:h-[510px] xl:h-[530px] bg-[#edf3f8]">
+
               <Swiper
                 modules={[Autoplay, EffectFade]}
                 effect="fade"
@@ -47,72 +84,164 @@ export default function AboutPreview() {
                 autoplay={{
                   delay: 3500,
                   disableOnInteraction: false,
-                  pauseOnMouseEnter: false,
                 }}
-                className="w-full h-[500px]"
+                className="w-full h-full"
               >
                 {aboutImages.map((img, index) => (
                   <SwiperSlide key={index}>
-                    <Image
-                      src={img}
-                      alt={`Factory ${index + 1}`}
-                      width={900}
-                      height={650}
-                      className="w-full h-[500px] object-contain "
-                    />
+                    <div className="relative w-full h-full overflow-hidden">
+                      <Image
+                        src={img}
+                        alt={`AD Motoronics industrial motor ${index + 1}`}
+                        fill
+                        priority={index === 0}
+                        sizes="(max-width: 1024px) 100vw, 42vw"
+                        className="object-cover object-center transition-transform duration-[5000ms] hover:scale-105"
+                      />
+                    </div>
                   </SwiperSlide>
                 ))}
               </Swiper>
+
+              {/* Bottom Gradient */}
+              <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#062b50]/30 to-transparent z-10 pointer-events-none" />
+
             </div>
+
+            {/* Decorative Orange Accent */}
+            <div className="absolute -bottom-3 -right-3 h-24 w-24 border-b-[5px] border-r-[5px] border-[#f58220] rounded-br-[28px] pointer-events-none" />
+
           </div>
 
-          {/* Right Content */}
 
-          <div>
-            <span className="inline-block uppercase tracking-[3px] text-[#F58220] font-semibold text-sm mb-4">
-              About AD Motoronics
-            </span>
+          {/* ================= RIGHT CONTENT ================= */}
 
-            <h2 className="text-5xl  font-black text-black leading-tight">
+          <div className="lg:col-span-7 relative z-10">
+
+            {/* Section Label */}
+            <div className="flex items-center gap-4 mb-5">
+
+              <span className="w-3 h-3 bg-[#f58220] rounded-[2px]" />
+
+              <span className="text-[12px] sm:text-[14px] font-bold uppercase tracking-[4px] text-[#364256]">
+                About AD Motoronics
+              </span>
+
+            </div>
+
+            {/* Heading */}
+            <h2 className="text-[34px] sm:text-[42px] lg:text-[43px] xl:text-[52px] leading-[1.12] font-extrabold tracking-[-1.5px] text-[#14233f]">
+
               Leading Electric Motor Manufacturer for
-              <span className="text-[#00c3fd]"> Quality & Reliability</span>
+
+              <span className="block text-[#012463]">
+                Quality & Reliability
+              </span>
+
             </h2>
 
-            <p className="mt-5    text-black leading-8 text-lg">
-              <strong>AD Motoronics</strong> is a{" "}
-              <strong> reliable electric motor manufacturer</strong> offering
-              high-quality industrial electric motors, gearboxes, and power
-              transmission solutions. We provide efficient and durable products
-              designed to meet diverse industrial requirements, supported by
-              technical expertise, competitive pricing, and dependable customer
-              service across India.
-            </p>
+            {/* Description */}
+            <div className="mt-6 space-y-3 text-[15px] sm:text-[16px] lg:text-[16px] leading-[1.65] text-[#273142]">
 
-            {/* Features */}
+              <p>
+                <strong className="font-bold text-[#17233c]">
+                  AD Motoronics
+                </strong>{" "}
+                is a reliable electric motor manufacturer offering
+                high-quality industrial electric motors, gearboxes, and power
+                transmission solutions.
+              </p>
 
-            <div className="grid grid-cols-2 gap-y-5 gap-x-10 mt-5">
-              {features.map((item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <div className="w-7 h-7  bg-[#00c3fd] flex items-center justify-center text-white flex-shrink-0">
-                    <FiCheckSquare size={16} />
+              <p>
+                We provide efficient and durable products designed to meet
+                diverse industrial requirements, supported by technical
+                expertise, competitive pricing, and dependable customer service
+                across India.
+              </p>
+
+            </div>
+
+
+            {/* ================= FEATURES GRID ================= */}
+
+            <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 border-t border-[#e9edf2]">
+
+              {features.map((feature, index) => {
+                const Icon = feature.icon;
+
+                return (
+                  <div
+                    key={index}
+                    className={`
+                      group flex items-center gap-3 sm:gap-4 py-4 px-2 sm:px-3
+                      transition-all duration-300 hover:bg-[#f7faff]
+                      ${index % 3 !== 2 ? "sm:border-r border-[#e9edf2]" : ""}
+                      ${index < 3 ? "border-b border-[#e9edf2]" : ""}
+                      ${index % 2 === 0 ? "border-r border-[#e9edf2] sm:border-r" : ""}
+                    `}
+                  >
+
+                    {/* Icon */}
+                    <div className="flex h-[48px] w-[48px] sm:h-[60px] sm:w-[60px] shrink-0 items-center justify-center rounded-xl bg-[#eef6ff] transition-all duration-300 group-hover:bg-[#012463] group-hover:-translate-y-1">
+
+                      <Icon
+                        size={29}
+                        strokeWidth={1.9}
+                        className="text-[#012463] transition-colors duration-300 group-hover:text-white"
+                      />
+
+                    </div>
+
+                    {/* Feature Text */}
+                    <div className="min-w-0">
+
+                      <p className="text-[13px] sm:text-[15px] lg:text-[14px] xl:text-[16px] font-semibold leading-5 text-[#17233c]">
+                        {feature.title}
+                      </p>
+
+                      <p className="text-[13px] sm:text-[15px] lg:text-[14px] xl:text-[16px] font-bold leading-5 text-[#17233c]">
+                        {feature.subtitle}
+                      </p>
+
+                    </div>
+
                   </div>
+                );
+              })}
 
-                  <span className="text-[#374151] font-medium">{item}</span>
-                </div>
-              ))}
             </div>
 
-            {/* Button */}
 
-            <div className="mt-8">
-              <button className="group bg-[#F58220]  transition-all duration-300 text-white px-8 py-4  font-semibold flex items-center gap-3 hover:scale-105">
-                KNOW MORE ABOUT US
-                <FiArrowRight className="group-hover:translate-x-1 transition" />
-              </button>
+            {/* ================= CTA BUTTON ================= */}
+
+            <div className="mt-7">
+
+              <Link
+                href="/about-us"
+                className="group inline-flex items-center gap-5 rounded-xl bg-[#f58220] px-7 sm:px-5 py-3 text-white font-bold text-[15px] sm:text-[17px] shadow-[0_6px_18px_rgba(245,130,32,0.18)] transition-all duration-300 hover:bg-[#e96e0b] hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(245,130,32,0.25)]"
+              >
+
+                <span>Know More About Us</span>
+
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#e96e0b] transition-all duration-300 group-hover:bg-white group-hover:text-[#f58220]">
+
+                  <ArrowRight
+                    size={21}
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
+
+                </span>
+
+              </Link>
+
             </div>
+
           </div>
+
         </div>
+
       </div>
+
     </section>
   );
 }

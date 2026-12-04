@@ -1,160 +1,188 @@
+
 "use client";
 
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { categories } from "@/Data";
-import { FaPhone } from "react-icons/fa";
-import { BiSolidPhoneCall } from "react-icons/bi";
-// const products = [
-//   {
-//     title: "Worm Gearboxes",
-//     description:
-//       "Compact gearboxes engineered for efficient power transmission.",
-//     image: "/pro2.jfif",
-//   },
 
-//   {
-//     title: "Three Phase Motors",
-//     description:
-//       "Heavy-duty induction motors designed for continuous industrial operation.",
-//     image: "/pro1.png",
-//   },
-
-//   {
-//     title: "Brake Motors",
-//     description:
-//       "Reliable braking motors for precision and safety applications.",
-//     image: "/pro3.png",
-//   },
-//   {
-//     title: "Dual Voltage Motors",
-//     description:
-//       "Versatile motors supporting multiple industrial voltage standards.",
-//     image: "/pro1.png",
-//   },
-//   {
-//     title: "Foot Mounted Motors",
-//     description: "Durable foot-mounted motors built for long service life.",
-//     image: "/pro4.avif",
-//   },
-//   {
-//     title: "Flange Mounted Motors",
-//     description: "Space-saving flange-mounted motors for industrial machinery.",
-//     image: "/pro1.png",
-//   },
-//   {
-//     title: "Vibrator Motors",
-//     description:
-//       "High-performance motors for conveying, screening and vibration.",
-//     image: "/pro5.webp",
-//   },
-//   {
-//     title: "Custom Solutions",
-//     description:
-//       "Tailored motor and gearbox solutions for unique requirements.",
-//     image: "/pro5.webp",
-//   },
-// ];
-
-const products = categories.flatMap((category) => category.products || []).slice(0,8);
-console.log(products);
+const products = categories
+  .flatMap((category) => category.products || [])
+  .slice(0, 8);
 
 export default function ProductSection() {
   return (
-    <section className="bg-white pt-5 pb-12">
-      <div className="mx-auto max-w-7xl w-full px-15 ">
-        {/* Heading */}
+    <section className="relative overflow-hidden bg-[#f6f8fb] py-6 md:py-12">
 
-        <div className="text-center mb-14">
-          <span className="text-sm font-semibold uppercase tracking-[3px] text-orange-500">
-            Our Product Range
-          </span>
+      {/* Background Decoration */}
+      <div className="absolute top-0 right-0 h-[350px] w-[350px] rounded-full bg-blue-100/40 blur-[100px] pointer-events-none" />
 
-          <h2 className="mt-2 text-4xl font-bold text-[#072F55]">
-            High-Quality Electric Motors for Every Industrial Application
+      <div className="absolute bottom-0 left-0 h-[300px] w-[300px] rounded-full bg-orange-100/30 blur-[100px] pointer-events-none" />
+
+      <div className="relative mx-auto w-full max-w-[1500px] px-5 sm:px-8 lg:px-12">
+
+        {/* ================= SECTION HEADING ================= */}
+
+        <div className="mb-10 lg:mb-9">
+
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <span className="h-[4px] w-10 rounded-full bg-[#f58220]" />
+
+            <span className="text-sm font-bold uppercase tracking-[3px] text-[#ed8218]">
+              Our Product Range
+            </span>
+
+            <span className="h-[4px] w-10 rounded-full bg-[#f58220]" />
+          </div>
+
+          <h2 className="mx-auto max-w-4xl text-center text-[30px] sm:text-[38px] lg:text-[44px] font-extrabold leading-[1.15] tracking-tight text-[#102b4c]">
+            High-Quality Electric Motors
+
+            <span className="block text-[#012463]">
+              For Every Industrial Application
+            </span>
           </h2>
 
-          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-[#004DCB]" />
+          <p className="mx-auto mt-4 max-w-2xl text-center text-[15px] sm:text-[16px] leading-7 text-[#647184]">
+            Explore our range of reliable electric motors and power
+            transmission solutions, engineered for performance, durability,
+            and demanding industrial applications.
+          </p>
+
         </div>
 
-        {/* Cards */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {products?.map((product) => (
-            <div
-              key={product?.name}
-              className="group  border border-gray-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#004DCB] hover:shadow-xl"
-            >
-              <div className="flex h-40 items-center justify-center">
-                <Image
-                  src={product.image?.[0]?.src}
-                  alt={product.image?.[0]?.alt || product.name}
-                  width={200}
-                  height={200}
-                  className="max-h-46 w-auto object-cover transition duration-300 group-hover:scale-105"
-                />
-              </div>
 
-              <h3 className="mt-4 text-xl font-semibold text-slate-900">
-                {product?.name}
-              </h3>
-              {/* 
-              <p className="mt-3 text-sm leading-6 text-slate-600">
-                {product?.description}
-              </p> */}
+        {/* ================= PRODUCT GRID ================= */}
 
-              <div className="mt-5 inline-flex items-center gap-2 text-[#0069CB] font-medium">
-                Learn More
-                <ArrowRight
-                  size={18}
-                  className="transition group-hover:translate-x-1"
-                />
-              </div>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 lg:gap-6">
+
+          {products.map((product, index) => {
+
+            const image = product.image?.[0];
+
+            return (
+              <motion.div
+                key={product?.name || index}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.5,
+                  delay: (index % 4) * 0.08,
+                }}
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#e5eaf0] bg-white transition-all duration-500 hover:-translate-y-2 hover:border-[#d1ddeb] hover:shadow-[0_20px_45px_rgba(16,43,76,0.12)]"
+              >
+
+                {/* Product Image Area */}
+                <div className="relative mx-3 mt-3 overflow-hidden rounded-xl bg-[#f3f6fa]">
+
+                  {/* Catalogue Number */}
+                  <div className="absolute left-3 top-3 z-10 rounded-md border border-white/70 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[1.5px] text-[#0752b5] backdrop-blur-sm">
+                    Product {String(index + 1).padStart(2, "0")}
+                  </div>
+
+                  {/* Decorative Corner */}
+                  <div className="absolute right-0 top-0 h-16 w-16 rounded-bl-[50px] bg-[#e8f1fc] transition-all duration-500 group-hover:bg-[#fff0e1]" />
+
+                  {/* Product Image */}
+                  <div className="relative flex h-[230px] sm:h-[245px] items-center justify-center p-5">
+
+                    {image?.src ? (
+                      <Image
+                        src={image.src}
+                        alt={image.alt || product.name}
+                        width={500}
+                        height={500}
+                        sizes="(max-width: 640px) 90vw, (max-width: 1280px) 45vw, 25vw"
+                        className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-110"
+                      />
+                    ) : (
+                      <div className="text-sm font-medium text-gray-400">
+                        Product Image
+                      </div>
+                    )}
+
+                  </div>
+
+                  {/* Bottom Accent */}
+                  <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#f58220] transition-all duration-500 group-hover:w-full" />
+
+                </div>
+
+
+                {/* Product Details */}
+                <div className="flex flex-1 flex-col px-5 pb-5 pt-5">
+
+                  {/* Small Label */}
+                  <div className="mb-2 flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#f58220]" />
+
+                    <span className="text-[10px] font-bold uppercase tracking-[2px] text-[#8794a5]">
+                      Industrial Motor Solutions
+                    </span>
+                  </div>
+
+                  {/* Product Name */}
+                  <h3 className=" text-[19px] font-bold leading-[1.35] text-[#142b49] transition-colors duration-300 group-hover:text-[#012463]">
+                    {product.name}
+                  </h3>
+
+                  {/* Divider */}
+                  <div className="my-4 h-px w-full bg-[#e9edf2]" />
+
+                  {/* CTA */}
+                  <Link
+                    href={
+                      product.slug
+                        ? `/products/${product.slug}`
+                        : "/contact-us"
+                    }
+                    className="mt-auto flex items-center justify-between gap-3 text-[#012463]"
+                  >
+
+                    <span className="text-[14px] font-bold">
+                      Explore Product
+                    </span>
+
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#edf4fc] transition-all duration-300 group-hover:bg-[#012463] group-hover:text-white">
+                      <ArrowUpRight
+                        size={19}
+                        className="transition-transform duration-300 group-hover:rotate-45"
+                      />
+                    </span>
+
+                  </Link>
+
+                </div>
+
+              </motion.div>
+            );
+          })}
+
         </div>
+
+
+        {/* ================= BOTTOM CTA ================= */}
+
+        <div className="mt-10 flex justify-center">
+
+          <Link
+            href="/products"
+            className="group inline-flex items-center gap-4 rounded-xl bg-[#012463] px-7 py-4 text-white font-bold transition-all duration-300 hover:bg-[#f58220] hover:-translate-y-1 hover:shadow-lg"
+          >
+            View All Products
+
+            <ArrowRight
+              size={20}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+
+          </Link>
+
+        </div>
+
       </div>
-
-      <section className="px-6 pt-9">
-  <div
-    className="mx-auto max-w-7xl rounded-2xl px-8 py-10 shadow-lg"
-    style={{
-      background:
-        "linear-gradient(196deg, rgba(229, 127, 41, 1) 27%, rgba(0, 195, 253, 1) 100%)",
-    }}
-  >
-    <div className="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
-      
-      {/* Text */}
-      <div>
-        <p className="mb-2 text-sm font-semibold uppercase tracking-[2px] text-white/90">
-          Need Expert Assistance?
-        </p>
-
-        <h2 className="text-2xl font-bold text-white md:text-3xl">
-          Looking for the Right Electric Motor?
-        </h2>
-
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-white/90 md:text-base">
-          Talk to our experts today and get the right motor solution for
-          your industrial application.
-        </p>
-      </div>
-
-      {/* Call Button */}
-      <a
-        href="tel:+919873933882"
-        className="inline-flex shrink-0 items-center gap-3 rounded-full bg-white px-7 py-3.5 font-semibold text-[#E57F29] shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-      >
-        <span className="flex p-2  items-center justify-center rounded-full bg-[#E57F29] text-white">
-         <BiSolidPhoneCall size={30}/>
-        </span>
-
-        Call Now
-      </a>
-    </div>
-  </div>
-</section>
     </section>
   );
 }

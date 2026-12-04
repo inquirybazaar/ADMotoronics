@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { MessageCircle, Phone } from "lucide-react";
 
 export default function CTASection() {
   return (
@@ -49,14 +51,33 @@ export default function CTASection() {
 
             </h2>
 
-            <div className="mt-14">
-
-              <button className="bg-[#F58220] transition-all duration-300 text-white font-semibold text-lg px-12 py-5  shadow-2xl hover:scale-105">
-
+            <div className="mt-14 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href="/contact"
+                className="rounded bg-[#F58220] px-6 py-3 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#e66e0d]"
+              >
                 Get a Quote
+              </Link>
 
-              </button>
+              <a
+                href="tel:+919873933882"
+                className="inline-flex items-center gap-2 rounded border border-white/60 px-6 py-3 text-lg font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-white/10"
+              >
+                <Phone size={19} />
+                Call Us
+              </a>
 
+              <a
+                href={`https://wa.me/919873933882?text=${encodeURIComponent(
+                  "Hello, I would like to know more about your products."
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded bg-[#25D366] px-6 py-3 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#1fb95a]"
+              >
+                <MessageCircle size={19} />
+                WhatsApp
+              </a>
             </div>
 
           </div>

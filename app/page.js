@@ -16,6 +16,7 @@ import Formsection from "@/components/Landingpage/Formsection";
 import Loactions from "@/components/Locations";
 import ProductSection from "@/components/Landingpage/Product";
 import IndustriesSection from "@/components/Landingpage/Industries";
+import CategorySection from "@/components/Landingpage/CategorySection";
 
 export default function Home() {
   return (
@@ -26,10 +27,12 @@ export default function Home() {
 
       <Formsection></Formsection>
       <ProductSection />
+      <Cta></Cta>
       <About />
       <IndustriesSection />
+      {/* <CategorySection/> */}
+      <Categories />
 
-      <Cta></Cta>
       {/* <Pointer></Pointer>
       <Categories />
      

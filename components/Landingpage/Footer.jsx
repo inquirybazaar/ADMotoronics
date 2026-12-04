@@ -41,7 +41,7 @@ export default function Footer() {
           {/* Company Information */}
           <div className="lg:col-span-2">
             <Image
-              src="/logo.png"
+              src="/newlogo.png"
               alt="AD Motoronics Logo"
               width={320}
               height={170}
@@ -66,14 +66,14 @@ export default function Footer() {
 
             <ul className="space-y-4 text-gray-300">
               <li>
-                <Link href="/" className="transition hover:text-[#41C4FF]">
+                <Link href="/" className="transition hover:text-[#F58220]">
                   Home
                 </Link>
               </li>
               <li>
                 <Link
                   href="/about"
-                  className="transition hover:text-[#41C4FF]"
+                  className="transition hover:text-[#F58220]"
                 >
                   About Us
                 </Link>
@@ -81,7 +81,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/products"
-                  className="transition hover:text-[#41C4FF]"
+                  className="transition hover:text-[#F58220]"
                 >
                   Products
                 </Link>
@@ -89,7 +89,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/industries"
-                  className="transition hover:text-[#41C4FF]"
+                  className="transition hover:text-[#F58220]"
                 >
                   Industries
                 </Link>
@@ -97,7 +97,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/blogs"
-                  className="transition hover:text-[#41C4FF]"
+                  className="transition hover:text-[#F58220]"
                 >
                   Blogs
                 </Link>
@@ -105,7 +105,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="transition hover:text-[#41C4FF]"
+                  className="transition hover:text-[#F58220]"
                 >
                   Contact Us
                 </Link>
@@ -122,32 +122,32 @@ export default function Footer() {
 
             <ul className="space-y-4 text-gray-300">
               <li>
-                <Link href="/products" className="transition hover:text-[#41C4FF]">
+                <Link href="/products" className="transition hover:text-[#F58220]">
                   Water Pumps
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="transition hover:text-[#41C4FF]">
+                <Link href="/products" className="transition hover:text-[#F58220]">
                   Centrifugal Pumps
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="transition hover:text-[#41C4FF]">
+                <Link href="/products" className="transition hover:text-[#F58220]">
                   Booster Pumps
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="transition hover:text-[#41C4FF]">
+                <Link href="/products" className="transition hover:text-[#F58220]">
                   Submersible Pumps
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="transition hover:text-[#41C4FF]">
+                <Link href="/products" className="transition hover:text-[#F58220]">
                   Electric Motors
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="transition hover:text-[#41C4FF]">
+                <Link href="/products" className="transition hover:text-[#F58220]">
                   Pump Controllers
                 </Link>
               </li>
@@ -189,21 +189,21 @@ export default function Footer() {
                 <div className="flex flex-col gap-2 text-sm text-gray-300 sm:text-base">
                   <a
                     href="tel:+919873933882"
-                    className="transition hover:text-[#41C4FF]"
+                    className="transition hover:text-[#F58220]"
                   >
                     +91 9873933882
                   </a>
 
                   <a
                     href="tel:+919953738992"
-                    className="transition hover:text-[#41C4FF]"
+                    className="transition hover:text-[#F58220]"
                   >
                     +91 9953738992
                   </a>
 
                   <a
                     href="tel:+919810013496"
-                    className="transition hover:text-[#41C4FF]"
+                    className="transition hover:text-[#F58220]"
                   >
                     +91 9810013496
                   </a>
@@ -224,7 +224,7 @@ export default function Footer() {
 
                 <a
                   href="mailto:admotoronic@gmail.com"
-                  className="break-all text-sm text-gray-300 transition hover:text-[#41C4FF] sm:text-base"
+                  className="break-all text-sm text-gray-300 transition hover:text-[#F58220] sm:text-base"
                 >
                   admotoronic@gmail.com
                 </a>
@@ -337,7 +337,7 @@ export default function Footer() {
             <div className="flex flex-wrap items-center justify-center gap-6 text-gray-300">
               <Link
                 href="/privacy-policy"
-                className="text-center transition hover:text-[#41C4FF]"
+                className="text-center transition hover:text-[#F58220]"
               >
                 Website Designed By Inquiry Bazaar Pvt. Ltd. <a className="font-bold text-amber-600" href="https://inquirybazaar.com/"> B2B Marketplace </a>
               </Link>
