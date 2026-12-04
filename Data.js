@@ -3073,7 +3073,7 @@ export const categories = [
             ]
           }
         ],
-        
+
         specs: [
           { label: "Product Name", value: "Aluminium IE2 B3 Three Phase Brake Motor" },
           { label: "Brand", value: "AD Motoronics" },
@@ -3234,7 +3234,7 @@ export const categories = [
         ],
         image: [
           {
-            src: "/products/aluminium-ie2-b5-three-phase-brake-motor.png",
+            src: "/products/brake-b5.webp",
             alt: "Aluminium IE2 B5 Three Phase Brake Motor by AD Motoronics with large flange mounting and integrated electromagnetic brake"
           }
         ]
