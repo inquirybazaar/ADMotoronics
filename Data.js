@@ -3073,6 +3073,7 @@ export const categories = [
             ]
           }
         ],
+        
         specs: [
           { label: "Product Name", value: "Aluminium IE2 B3 Three Phase Brake Motor" },
           { label: "Brand", value: "AD Motoronics" },
