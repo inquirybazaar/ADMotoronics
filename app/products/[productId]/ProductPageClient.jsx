@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { categories } from "@/Data";
 import Image from "next/image";
 import Head from "next/head";
 import { redirect } from "next/navigation";
 import Enquiry from "@/components/Enquiry";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import {
   Shield,
@@ -33,6 +35,133 @@ export default function ProductPage({ params }) {
   const [activeImage, setActiveImage] = useState(product.image[0]);
   const [zoom, setZoom] = useState(false);
   const [origin, setOrigin] = useState("50% 50%");
+  const pageRef = useRef(null);
+  const imageFrameRef = useRef(null);
+
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const context = gsap.context(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      gsap
+        .timeline({ defaults: { ease: "power3.out" } })
+        .from("[data-gsap='hero-eyebrow']", {
+          y: 22,
+          autoAlpha: 0,
+          duration: 0.55,
+        })
+        .from(
+          "[data-gsap='hero-title']",
+          { y: 42, autoAlpha: 0, duration: 0.75 },
+          "-=0.25"
+        )
+        .from(
+          "[data-gsap='hero-description']",
+          { y: 22, autoAlpha: 0, duration: 0.6 },
+          "-=0.4"
+        );
+
+      gsap.from("[data-gsap='gallery'], [data-gsap='spec-panel']", {
+        y: 28,
+        autoAlpha: 0,
+        duration: 0.75,
+        stagger: 0.16,
+        delay: 0.25,
+        ease: "power3.out",
+      });
+
+      gsap.from("[data-gsap='spec-row']", {
+        x: 16,
+        autoAlpha: 0,
+        duration: 0.4,
+        stagger: 0.045,
+        delay: 0.45,
+        ease: "power2.out",
+      });
+
+      gsap.from("[data-gsap='spec-icon']", {
+        scale: 0.5,
+        rotation: -75,
+        autoAlpha: 0,
+        duration: 0.65,
+        delay: 0.45,
+        ease: "back.out(1.7)",
+      });
+
+      gsap.from("[data-gsap='spec-heading']", {
+        x: 24,
+        autoAlpha: 0,
+        duration: 0.55,
+        delay: 0.5,
+        stagger: 0.1,
+        ease: "power3.out",
+      });
+
+      gsap.from("[data-gsap='spec-action']", {
+        y: 16,
+        autoAlpha: 0,
+        duration: 0.45,
+        delay: 0.8,
+        stagger: 0.1,
+        ease: "power2.out",
+      });
+
+      gsap.utils.toArray("[data-gsap='description-item']").forEach((element) => {
+        gsap.from(element, {
+          y: 20,
+          autoAlpha: 0,
+          duration: 0.55,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: element,
+            start: "top 90%",
+            once: true,
+          },
+        });
+      });
+
+      gsap.utils.toArray("[data-gsap='reveal']").forEach((element) => {
+        gsap.from(element, {
+          y: 34,
+          autoAlpha: 0,
+          duration: 0.7,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: element,
+            start: "top 86%",
+            once: true,
+          },
+        });
+      });
+    }, page);
+
+    return () => context.revert();
+  }, []);
+
+  const selectImage = (image) => {
+    setActiveImage(image);
+    setZoom(false);
+    if (
+      imageFrameRef.current &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      gsap.fromTo(
+        imageFrameRef.current,
+        { scale: 0.97, autoAlpha: 0.75 },
+        {
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.4,
+          ease: "power2.out",
+          overwrite: true,
+        }
+      );
+    }
+  };
 
   const handleMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -68,7 +197,7 @@ export default function ProductPage({ params }) {
   ];
 
   return (
-    <>
+    <div ref={pageRef} className="product-page">
       <Head>
         <title>{product.metaTitle || product.name}</title>
 
@@ -96,15 +225,24 @@ export default function ProductPage({ params }) {
 
           <div className="max-w-7xl mx-auto px-6 w-full">
 
-            <span className="uppercase tracking-[4px] text-[#F58220] font-semibold">
+            <span
+              data-gsap="hero-eyebrow"
+              className="uppercase tracking-[4px] text-[#F58220] font-semibold"
+            >
               Premium Industrial Pump
             </span>
 
-            <h1 className="text-5xl lg:text-7xl font-extrabold text-white mt-5">
+            <h1
+              data-gsap="hero-title"
+              className="text-5xl lg:text-7xl font-extrabold text-white mt-5"
+            >
               {product.name}
             </h1>
 
-            <p className="text-xl text-blue-100 mt-8 max-w-2xl leading-9">
+            <p
+              data-gsap="hero-description"
+              className="text-xl text-blue-100 mt-8 max-w-2xl leading-9"
+            >
               Premium quality industrial water pumps engineered for reliable
               performance, energy efficiency and long operational life for
               residential, commercial and industrial applications.
@@ -119,444 +257,472 @@ export default function ProductPage({ params }) {
       {/* PRODUCT */}
 
 
-<section className="bg-[#edf5fc] py-12 lg:py-16">
-  <div className="mx-auto w-full max-w-[1500px] px-5 lg:px-10">
-    <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+      <section className="bg-[#edf5fc] py-12 lg:py-16">
+        <div className="mx-auto w-full max-w-[1500px] px-5 lg:px-10">
+          <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
 
-      {/* LEFT - IMAGE GALLERY */}
-      <div className="lg:sticky lg:top-24 lg:self-start">
-        <div className="relative flex h-[430px] sm:h-[480px] lg:h-[520px] rounded-[28px] border border-slate-200 bg-white p-4 shadow-[0_12px_35px_rgba(16,43,76,0.12)]">
-          <div className="flex w-[86px] shrink-0 flex-col items-center justify-between px-1 py-2">
-            <div className="flex w-full flex-col gap-3 overflow-y-auto">
-              {product.image.map((img, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => {
-                    setActiveImage(img);
-                    setZoom(false);
-                  }}
-                  className={`relative h-[72px] w-[72px] overflow-hidden rounded-xl border-2 bg-[#edf5fc] transition ${
-                    activeImage.src === img.src
-                      ? "border-[#F58220] shadow-[0_4px_12px_rgba(245,130,32,0.25)]"
-                      : "border-[#dbe6f2] hover:border-[#012463]"
-                  }`}
+            {/* LEFT - IMAGE GALLERY */}
+            <div
+              data-gsap="gallery"
+              className="lg:sticky lg:top-24 lg:self-start"
+            >
+              <div className="relative flex h-[430px] sm:h-[480px] lg:h-[520px] rounded-[28px] border border-slate-200 bg-white p-4 shadow-[0_12px_35px_rgba(16,43,76,0.12)]">
+                <div className="flex w-[86px] shrink-0 flex-col items-center justify-between px-1 py-2">
+                  <div className="flex w-full flex-col gap-3 overflow-y-auto">
+                    {product.image.map((img, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => selectImage(img)}
+                        className={`relative h-[72px] w-[72px] overflow-hidden rounded-xl border-2 bg-[#edf5fc] transition ${activeImage.src === img.src
+                            ? "border-[#F58220] shadow-[0_4px_12px_rgba(245,130,32,0.25)]"
+                            : "border-[#dbe6f2] hover:border-[#012463]"
+                          }`}
+                      >
+                        <Image
+                          src={img.src}
+                          fill
+                          alt={img.alt || product.name}
+                          className="object-contain p-1"
+                        />
+                      </button>
+                    ))}
+                  </div>
+
+                  {product.image.length > 1 && (
+                    <button
+                      type="button"
+                      aria-label="Previous image"
+                      onClick={() => {
+                        const current = product.image.findIndex(
+                          (img) => img.src === activeImage.src
+                        );
+                        const previous =
+                          (current - 1 + product.image.length) %
+                          product.image.length;
+                        selectImage(product.image[previous]);
+                      }}
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#dce8f7] text-[#102b4c] transition hover:bg-[#012463] hover:text-white"
+                    >
+                      <ArrowRight size={20} className="rotate-180" />
+                    </button>
+                  )}
+                </div>
+
+                <div
+                  ref={imageFrameRef}
+                  className="relative min-w-0 flex-1 cursor-zoom-in overflow-hidden rounded-[22px] bg-[#edf4fb]"
+                  onMouseMove={handleMove}
+                  onMouseEnter={() => setZoom(true)}
+                  onMouseLeave={() => setZoom(false)}
                 >
                   <Image
-                    src={img.src}
                     fill
-                    alt={img.alt || product.name}
-                    className="object-contain p-1"
+                    src={activeImage.src}
+                    alt={activeImage.alt}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-contain p-5 transition-transform duration-300"
+                    style={{
+                      transformOrigin: origin,
+                      transform: zoom ? "scale(1.35)" : "scale(1)",
+                    }}
                   />
-                </button>
-              ))}
+                </div>
+
+                {product.image.length > 1 && (
+                  <button
+                    type="button"
+                    aria-label="Next image"
+                    onClick={() => {
+                      const current = product.image.findIndex(
+                        (img) => img.src === activeImage.src
+                      );
+                      selectImage(
+                        product.image[(current + 1) % product.image.length]
+                      );
+                    }}
+                    className="absolute bottom-8 right-8 flex h-10 w-10 items-center justify-center rounded-full bg-[#dce8f7] text-[#102b4c] transition hover:bg-[#012463] hover:text-white"
+                  >
+                    <ArrowRight size={20} />
+                  </button>
+                )}
+              </div>
             </div>
 
-            {product.image.length > 1 && (
-              <button
-                type="button"
-                aria-label="Previous image"
-                onClick={() => {
-                  const current = product.image.findIndex(
-                    (img) => img.src === activeImage.src
-                  );
-                  const previous =
-                    (current - 1 + product.image.length) %
-                    product.image.length;
-                  setActiveImage(product.image[previous]);
-                }}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#dce8f7] text-[#102b4c] transition hover:bg-[#012463] hover:text-white"
-              >
-                <ArrowRight size={20} className="rotate-180" />
-              </button>
-            )}
-          </div>
-
-          <div
-            className="relative min-w-0 flex-1 cursor-zoom-in overflow-hidden rounded-[22px] bg-[#edf4fb]"
-            onMouseMove={handleMove}
-            onMouseEnter={() => setZoom(true)}
-            onMouseLeave={() => setZoom(false)}
-          >
-            <Image
-              fill
-              src={activeImage.src}
-              alt={activeImage.alt}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-contain p-5 transition-transform duration-300"
-              style={{
-                transformOrigin: origin,
-                transform: zoom ? "scale(1.35)" : "scale(1)",
-              }}
-            />
-          </div>
-
-          {product.image.length > 1 && (
-            <button
-              type="button"
-              aria-label="Next image"
-              onClick={() => {
-                const current = product.image.findIndex(
-                  (img) => img.src === activeImage.src
-                );
-                setActiveImage(
-                  product.image[(current + 1) % product.image.length]
-                );
-              }}
-              className="absolute bottom-8 right-8 flex h-10 w-10 items-center justify-center rounded-full bg-[#dce8f7] text-[#102b4c] transition hover:bg-[#012463] hover:text-white"
-            >
-              <ArrowRight size={20} />
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* RIGHT - SPECIFICATIONS */}
-      <div className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_12px_35px_rgba(16,43,76,0.10)]">
-        <div className="flex items-center gap-4 bg-gradient-to-r from-[#012463] to-[#1d63bd] px-6 py-5 md:px-7">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F58220] text-white">
-            <Cog size={25} />
-          </span> 
-          <div>
-            <h2 className="text-xl font-bold text-white md:text-2xl">
-              Product Specifications
-            </h2>
-            <p className="mt-1 text-sm text-blue-100">
-              Technical details and performance specifications.
-            </p>
-          </div>
-        </div>
-
-        <div className="divide-y divide-slate-100 px-5 md:px-6">
-          {product.specs?.map((spec, index) => (
+            {/* RIGHT - SPECIFICATIONS */}
             <div
-              key={index}
-              className="grid grid-cols-[42%_58%] items-center gap-3 py-3.5 text-[13px] md:text-[14px]"
+              data-gsap="spec-panel"
+              className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_12px_35px_rgba(16,43,76,0.10)]"
             >
-              <span className="font-bold text-[#102b4c]">{spec.label}</span>
-              <span className="text-right font-medium leading-5 text-slate-600">
-                {spec.value}
-              </span>
+              <div className="flex items-center gap-4 bg-gradient-to-r from-[#012463] to-[#1d63bd] px-6 py-5 md:px-7">
+                <span
+                  data-gsap="spec-icon"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F58220] text-white"
+                >
+                  <Cog size={25} />
+                </span>
+                <div>
+                  <h2 className="text-xl font-bold text-white md:text-2xl">
+                    <span data-gsap="spec-heading" className="inline-block">
+                      Product Specifications
+                    </span>
+                  </h2>
+                  <p className="mt-1 text-sm text-blue-100">
+                    <span data-gsap="spec-heading" className="inline-block">
+                      Technical details and performance specifications.
+                    </span>
+                  </p>
+                </div>
+              </div>
+
+              <div className="divide-y divide-slate-100 px-5 md:px-6">
+                {product.specs?.map((spec, index) => (
+                  <div
+                    key={index}
+                    data-gsap="spec-row"
+                    className="grid grid-cols-[42%_58%] items-center gap-3 py-3.5 text-[13px] md:text-[14px]"
+                  >
+                    <span className="font-bold text-[#102b4c]">{spec.label}</span>
+                    <span className="text-right font-medium leading-5 text-slate-600">
+                      {spec.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 border-t border-slate-100 p-5 sm:grid-cols-3 md:p-6">
+                <button
+                  type="button"
+                  data-gsap="spec-action"
+                  onClick={() => setIsFormOpen(true)}
+                  className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#012463] px-4 font-bold text-white transition hover:bg-[#012463]"
+                >
+                  Request Quote
+                  <ArrowRight size={17} />
+                </button>
+
+                <a
+                  data-gsap="spec-action"
+                  href={`https://wa.me/919873933882?text=${encodeURIComponent(
+                    `Hello, I'm interested in ${product.name}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 font-bold text-white transition hover:brightness-95"
+                >
+                  <Phone size={17} />
+                  Whatsapp
+                </a>
+
+                <a
+                  data-gsap="spec-action"
+                  href="/catalogue.pdf"
+                  download
+                  className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border-2 border-[#012463] px-4 font-bold text-[#012463] transition hover:bg-[#012463] hover:text-white"
+                >
+                  <Download size={17} />
+                  Catalogue
+                </a>
+              </div>
             </div>
-          ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 border-t border-slate-100 p-5 sm:grid-cols-3 md:p-6">
-          <button
-            type="button"
-            onClick={() => setIsFormOpen(true)}
-            className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#012463] px-4 font-bold text-white transition hover:bg-[#012463]"
-          >
-            Request Quote
-            <ArrowRight size={17} />
-          </button>
+        {isFormOpen && (
+          <Enquiry
+            isOpen={isFormOpen}
+            onClose={() => setIsFormOpen(false)}
+          />
+        )}
 
-          <a
-            href={`https://wa.me/919873933882?text=${encodeURIComponent(
-              `Hello, I'm interested in ${product.name}`
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 font-bold text-white transition hover:brightness-95"
-          >
-            <Phone size={17} />
-            Whatsapp
-          </a>
-
-          <a
-            href="/catalogue.pdf"
-            download
-            className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border-2 border-[#012463] px-4 font-bold text-[#012463] transition hover:bg-[#012463] hover:text-white"
-          >
-            <Download size={17} />
-            Catalogue
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  {isFormOpen && (
-    <Enquiry
-      isOpen={isFormOpen}
-      onClose={() => setIsFormOpen(false)}
-    />
-  )}
-
-</section>
+      </section>
 
 
       {/* ================= PRODUCT OVERVIEW ================= */}
 
-  {/* ================= PRODUCT OVERVIEW + STICKY ENQUIRY ================= */}
+      {/* ================= PRODUCT OVERVIEW + STICKY ENQUIRY ================= */}
 
 
-<section className="relative bg-[#f7f9fc] py-6 lg:py-12">
+      <section className="relative bg-[#f7f9fc] py-6 lg:py-12">
 
-  <div className="mx-auto w-full max-w-[1450px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto w-full max-w-[1450px] px-5 sm:px-8 lg:px-12">
 
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
 
-      {/* ================= LEFT CONTENT ================= */}
+            {/* ================= LEFT CONTENT ================= */}
 
-      <div className="lg:col-span-8 min-w-0">
+            <div className="lg:col-span-8 min-w-0">
 
-        {/* Heading */}
-        <div className="mb-7">
+              {/* Heading */}
+              <div className="mb-7">
 
-          <div className="flex items-center gap-3 mb-3">
-            <span className="h-[3px] w-9 rounded-full bg-[#F58220]" />
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="h-[3px] w-9 rounded-full bg-[#F58220]" />
 
-            <span className="text-sm font-bold uppercase tracking-[3px] text-[#F58220]">
-              Product Details
-            </span>
-          </div>
+                  <span className="text-sm font-bold uppercase tracking-[3px] text-[#F58220]">
+                    Product Details
+                  </span>
+                </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight text-[#062B57]">
-            Product Overview
-          </h2>
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight text-[#062B57]">
+                  Product Overview
+                </h2>
 
-          <div className="mt-4 h-1 w-16 rounded-full bg-[#012463]" />
+                <div className="mt-4 h-1 w-16 rounded-full bg-[#012463]" />
 
-        </div>
+              </div>
 
 
-        {/* Description Content */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 lg:p-9 shadow-sm">
+              {/* Description Content */}
+              <div
+                data-gsap="description"
+                className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 lg:p-9 shadow-sm"
+              >
 
-          <div className="space-y-6">
+                <div className="space-y-6">
 
-            {Array.isArray(product.description) ? (
+                  {Array.isArray(product.description) ? (
 
-              product.description.map((block, i) => {
+                    product.description.map((block, i) => {
 
-                if (block.type === "h2")
-                  return (
-                    <h3
-                      key={i}
-                      className="text-xl sm:text-2xl font-bold leading-snug text-[#062B57] pt-2"
-                    >
-                      {block.text}
-                    </h3>
-                  );
+                      if (block.type === "h2")
+                        return (
+                          <h3
+                            key={i}
+                            data-gsap="description-item"
+                            className="text-xl sm:text-2xl font-bold leading-snug text-[#062B57] pt-2"
+                          >
+                            {block.text}
+                          </h3>
+                        );
 
-                if (block.type === "p")
-                  return (
-                    <p
-                      key={i}
-                      className="text-[15px] sm:text-base leading-7 sm:leading-8 text-slate-600"
-                      dangerouslySetInnerHTML={{
-                        __html: block.text,
-                      }}
-                    />
-                  );
-
-                if (block.type === "ul")
-                  return (
-                    <ul key={i} className="space-y-3">
-
-                      {block.items.map((item, j) => (
-
-                        <li
-                          key={j}
-                          className="flex items-start gap-3"
-                        >
-
-                          <CheckCircle2
-                            size={20}
-                            className="mt-1 shrink-0 text-[#F58220]"
-                          />
-
-                          <span
-                            className="text-[15px] sm:text-base leading-7 text-slate-600"
+                      if (block.type === "p")
+                        return (
+                          <p
+                            key={i}
+                            data-gsap="description-item"
+                            className="text-[15px] sm:text-base leading-7 sm:leading-8 text-slate-600"
                             dangerouslySetInnerHTML={{
-                              __html: item,
+                              __html: block.text,
                             }}
                           />
+                        );
 
-                        </li>
+                      if (block.type === "ul")
+                        return (
+                          <ul key={i} className="space-y-3">
 
-                      ))}
+                            {block.items.map((item, j) => (
 
-                    </ul>
-                  );
+                              <li
+                                key={j}
+                                data-gsap="description-item"
+                                className="flex items-start gap-3"
+                              >
 
-                if (block.type === "section")
-                  return (
-                    <section key={i} className="space-y-3 pt-2">
-                      <h3 className="text-xl sm:text-2xl font-bold leading-snug text-[#062B57]">
-                        {block.title}
-                      </h3>
-                      {block.items?.map((item, j) =>
-                        item.type === "p" ? (
-                          <p
-                            key={j}
-                            className="text-[15px] sm:text-base leading-7 sm:leading-8 text-slate-600"
-                            dangerouslySetInnerHTML={{ __html: item.text }}
-                          />
-                        ) : null
-                      )}
-                    </section>
-                  );
+                                <CheckCircle2
+                                  size={20}
+                                  className="mt-1 shrink-0 text-[#F58220]"
+                                />
 
-                return null;
+                                <span
+                                  className="text-[15px] sm:text-base leading-7 text-slate-600"
+                                  dangerouslySetInnerHTML={{
+                                    __html: item,
+                                  }}
+                                />
 
-              })
+                              </li>
 
-            ) : (
+                            ))}
 
-              <p
-                className="text-[15px] sm:text-base leading-7 sm:leading-8 text-slate-600"
-                dangerouslySetInnerHTML={{
-                  __html: product.description,
-                }}
-              />
+                          </ul>
+                        );
 
-            )}
+                      if (block.type === "section")
+                        return (
+                          <section key={i} className="space-y-3 pt-2">
+                            <h3
+                              data-gsap="description-item"
+                              className="text-xl sm:text-2xl font-bold leading-snug text-[#062B57]"
+                            >
+                              {block.title}
+                            </h3>
+                            {block.items?.map((item, j) =>
+                              item.type === "p" ? (
+                                <p
+                                  key={j}
+                                  data-gsap="description-item"
+                                  className="text-[15px] sm:text-base leading-7 sm:leading-8 text-slate-600"
+                                  dangerouslySetInnerHTML={{ __html: item.text }}
+                                />
+                              ) : null
+                            )}
+                          </section>
+                        );
 
-          </div>
+                      return null;
 
-        </div>
+                    })
 
-      </div>
+                  ) : (
 
+                    <p
+                      data-gsap="description-item"
+                      className="text-[15px] sm:text-base leading-7 sm:leading-8 text-slate-600"
+                      dangerouslySetInnerHTML={{
+                        __html: product.description,
+                      }}
+                    />
 
-      {/* ================= RIGHT INQUIRY FORM ================= */}
+                  )}
 
-      <div className="lg:col-span-4 lg:sticky lg:top-24">
-
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_12px_35px_rgba(15,45,80,0.10)]">
-
-          {/* Form Header */}
-          <div className="relative overflow-hidden bg-gradient-to-r from-[#073d87] to-[#0758b8] px-6 py-6">
-
-            <div className="absolute -right-8 -top-10 h-32 w-32 rounded-full border-[18px] border-white/10" />
-
-            <div className="relative">
-
-              <span className="text-xs font-semibold uppercase tracking-[2px] text-orange-300">
-                Get In Touch
-              </span>
-
-              <h3 className="mt-2 text-2xl sm:text-[27px] font-extrabold text-white">
-                Quick Inquiry
-              </h3>
-
-              <p className="mt-2 text-sm leading-6 text-blue-100">
-                Looking for pricing or technical assistance? Share your
-                requirements and our team will contact you shortly.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          {/* Form Fields */}
-          <form className="space-y-4 p-5 sm:p-6">
-
-            <input
-              type="text"
-              placeholder="Your Name"
-              required
-              className="w-full h-[50px] rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-[#0752b5] focus:bg-white focus:ring-2 focus:ring-blue-100"
-            />
-
-            <input
-              type="email"
-              placeholder="Email Address"
-              required
-              className="w-full h-[50px] rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-[#0752b5] focus:bg-white focus:ring-2 focus:ring-blue-100"
-            />
-
-            <input
-              type="tel"
-              placeholder="Phone Number"
-              required
-              className="w-full h-[50px] rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-[#0752b5] focus:bg-white focus:ring-2 focus:ring-blue-100"
-            />
-
-            <input
-              type="text"
-              value={product.name}
-              readOnly
-              className="w-full h-[50px] rounded-lg border border-slate-200 bg-slate-100 px-4 text-sm font-medium text-slate-600 outline-none"
-            />
-
-            <textarea
-              rows={4}
-              placeholder="Tell us your requirement..."
-              className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#0752b5] focus:bg-white focus:ring-2 focus:ring-blue-100"
-            />
-
-            <button
-              type="submit"
-              className="group flex h-[52px] w-full items-center justify-center gap-3 rounded-lg bg-[#F58220] text-base font-bold text-white transition-all duration-300 hover:bg-[#0752b5] hover:shadow-lg"
-            >
-              Send Inquiry
-
-              <ArrowRight
-                size={19}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </button>
-
-          </form>
-
-
-          {/* Contact Footer */}
-          <div className="border-t border-slate-100 bg-slate-50 px-5 py-4 sm:px-6">
-
-            <div className="flex items-center gap-3">
-
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-100">
-                <Phone className="text-[#0752b5]" size={20} />
-              </div>
-
-              <div className="min-w-0">
-
-                <p className="text-xs font-medium text-slate-500">
-                  Need Immediate Help?
-                </p>
-
-                <a
-                  href="tel:+919876543210"
-                  className="text-base font-bold text-[#062B57] transition hover:text-[#F58220]"
-                >
-                  +91 98765 43210
-                </a>
+                </div>
 
               </div>
 
             </div>
 
+
+            {/* ================= RIGHT INQUIRY FORM ================= */}
+
+            <div className="lg:col-span-4 lg:sticky lg:top-24">
+
+              <div
+                data-gsap="reveal"
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_12px_35px_rgba(15,45,80,0.10)]"
+              >
+
+                {/* Form Header */}
+                <div className="relative overflow-hidden bg-gradient-to-r from-[#073d87] to-[#0758b8] px-6 py-6">
+
+                  <div className="absolute -right-8 -top-10 h-32 w-32 rounded-full border-[18px] border-white/10" />
+
+                  <div className="relative">
+
+                    <span className="text-xs font-semibold uppercase tracking-[2px] text-orange-300">
+                      Get In Touch
+                    </span>
+
+                    <h3 className="mt-2 text-2xl sm:text-[27px] font-extrabold text-white">
+                      Quick Inquiry
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-6 text-blue-100">
+                      Looking for pricing or technical assistance? Share your
+                      requirements and our team will contact you shortly.
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                {/* Form Fields */}
+                <form className="space-y-4 p-5 sm:p-6">
+
+                  <input
+                    type="text"
+                    placeholder="Your Name"
+                    required
+                    className="w-full h-[50px] rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-[#0752b5] focus:bg-white focus:ring-2 focus:ring-blue-100"
+                  />
+
+                  <input
+                    type="email"
+                    placeholder="Email Address"
+                    required
+                    className="w-full h-[50px] rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-[#0752b5] focus:bg-white focus:ring-2 focus:ring-blue-100"
+                  />
+
+                  <input
+                    type="tel"
+                    placeholder="Phone Number"
+                    required
+                    className="w-full h-[50px] rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-[#0752b5] focus:bg-white focus:ring-2 focus:ring-blue-100"
+                  />
+
+                  <input
+                    type="text"
+                    value={product.name}
+                    readOnly
+                    className="w-full h-[50px] rounded-lg border border-slate-200 bg-slate-100 px-4 text-sm font-medium text-slate-600 outline-none"
+                  />
+
+                  <textarea
+                    rows={4}
+                    placeholder="Tell us your requirement..."
+                    className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#0752b5] focus:bg-white focus:ring-2 focus:ring-blue-100"
+                  />
+
+                  <button
+                    type="submit"
+                    className="group flex h-[52px] w-full items-center justify-center gap-3 rounded-lg bg-[#F58220] text-base font-bold text-white transition-all duration-300 hover:bg-[#0752b5] hover:shadow-lg"
+                  >
+                    Send Inquiry
+
+                    <ArrowRight
+                      size={19}
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </button>
+
+                </form>
+
+
+                {/* Contact Footer */}
+                <div className="border-t border-slate-100 bg-slate-50 px-5 py-4 sm:px-6">
+
+                  <div className="flex items-center gap-3">
+
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-100">
+                      <Phone className="text-[#0752b5]" size={20} />
+                    </div>
+
+                    <div className="min-w-0">
+
+                      <p className="text-xs font-medium text-slate-500">
+                        Need Immediate Help?
+                      </p>
+
+                      <a
+                        href="tel:+919876543210"
+                        className="text-base font-bold text-[#062B57] transition hover:text-[#F58220]"
+                      >
+                        +91 98765 43210
+                      </a>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
           </div>
 
         </div>
 
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-<CTASection/>
+      </section>
+      <CTASection />
 
 
-    
-
-  
 
 
-       
+
+
+
+
 
       {/* ================= RELATED PRODUCTS ================= */}
 
-   <RelatedProducts
-  product={product}
-  allProducts={allProducts}
-/>
+      <RelatedProducts
+        product={product}
+        allProducts={allProducts}
+      />
 
       {/* ================= ENQUIRY MODAL ================= */}
 
@@ -569,7 +735,7 @@ export default function ProductPage({ params }) {
 
       )}
 
-    </>
+    </div>
 
   );
 

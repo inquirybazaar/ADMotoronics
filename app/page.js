@@ -17,10 +17,11 @@ import Loactions from "@/components/Locations";
 import ProductSection from "@/components/Landingpage/Product";
 import IndustriesSection from "@/components/Landingpage/Industries";
 import CategorySection from "@/components/Landingpage/CategorySection";
+import HomeMotion from "@/components/Landingpage/HomeMotion";
 
 export default function Home() {
   return (
-    <>
+    <HomeMotion>
       {/* <Popup></Popup> */}
       <Hero />
       <Countup />
@@ -49,6 +50,6 @@ export default function Home() {
       {/* <Loactions />
 
       {/* <CityPage /> */}
-    </>
+    </HomeMotion>
   );
 }

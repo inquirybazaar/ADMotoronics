@@ -43,6 +43,7 @@ export default function ProductCards() {
             return (
               <motion.article
                 key={category.id}
+                data-home-card
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
