@@ -310,7 +310,7 @@ export default function ProductPage({ params }) {
 
                 <div
                   ref={imageFrameRef}
-                  className="relative min-w-0 flex-1 cursor-zoom-in overflow-hidden rounded-[22px] bg-[#edf4fb]"
+                  className="relative min-w-0 flex-1  overflow-hidden rounded-[22px] bg-[#edf4fb]"
                   onMouseMove={handleMove}
                   onMouseEnter={() => setZoom(true)}
                   onMouseLeave={() => setZoom(false)}
@@ -320,7 +320,7 @@ export default function ProductPage({ params }) {
                     src={activeImage.src}
                     alt={activeImage.alt}
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-contain p-5 transition-transform duration-300"
+                    className="object-cover p-5 transition-transform duration-300"
                     style={{
                       transformOrigin: origin,
                       transform: zoom ? "scale(1.35)" : "scale(1)",
