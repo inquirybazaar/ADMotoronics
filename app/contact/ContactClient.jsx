@@ -2,14 +2,30 @@
 
 import { useState } from "react";
 import axios from "axios";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { BsFacebook, BsInstagram, BsLinkedin, BsTwitter } from "react-icons/bs";
+import { motion } from "framer-motion";
+import { categories } from "@/Data";
+
+const reveal = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: "easeOut" },
+  },
+};
+
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.14 } },
+};
 
 export default function ContactPage() {
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState(null);
-
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -19,390 +35,375 @@ export default function ContactPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (loading) return;
+
     setLoading(true);
-    setStatus(null);
+    setError("");
+    setSuccess(false);
 
-    // try {
-    //   const formData = {
-    //     platform: "Sangam Garbage Bag Contact Form",
-    //     platformEmail: "info@sangamgarbagebags.com",
-    //     name,
-    //     phone,
-    //     email,
-    //     place,
-    //     product: requirement,
-    //     message,
-    //   };
+    try {
+      const selectedCategory = categories.find(
+        (category) => String(category.id) === requirement
+      );
+      const payload = {
+        platform: window.location.hostname + window.location.pathname,
+        platformEmail: "manishkumarstudent87@gmail.com",
+        name,
+        phone,
+        email: email || "N/A",
+        place: place || "N/A",
+        product: selectedCategory?.name || requirement || "N/A",
+        message: message || "N/A",
+      };
 
-    //   const { data } = await axios.post(
-    //     "https://brandbnalo.com/api/form/add",
-    //     formData,
-    //   );
+      const { data } = await axios.post(
+        "https://brandbnalo.com/api/form/add",
+        payload
+      );
 
-    //   if (data?.success) {
-    //     setStatus("success");
-
-    //     // const whatsappText = `Hi, I am ${name}.
-    //     //   Email: ${email}
-    //     //   Product: ${requirement}
-    //     //   City: ${place}
-    //     //   Message: ${message}
-    //     //   Contact: ${phone}`;
-
-    //     // setTimeout(() => {
-    //     //   window.open(
-    //     //     `https://wa.me/91XXXXXXXXXX?text=${encodeURIComponent(
-    //     //       whatsappText
-    //     //     )}`,
-    //     //     "_blank"
-    //     //   );
-    //     // }, 1000);
-
-    //     setName("");
-    //     setPhone("");
-    //     setEmail("");
-    //     setplace("");
-    //     setRequirement("");
-    //     setMessage("");
-    //   } else {
-    //     setStatus("error");
-    //   }
-    // } catch (error) {
-    //   console.log(error);
-
-    //   setStatus("error");
-    // } finally {
-    //   setLoading(false);
-    // }
+      if (data?.success) {
+        setName("");
+        setPhone("");
+        setEmail("");
+        setplace("");
+        setRequirement("");
+        setMessage("");
+        setSuccess(true);
+      } else {
+        setError(data?.message || "Submission failed. Please try again.");
+      }
+    } catch (submitError) {
+      console.error("Contact form submission error:", submitError);
+      setError(
+        submitError?.response?.data?.message ||
+          "Something went wrong. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
+  const inputClass =
+    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#172b45] outline-none transition placeholder:text-slate-400 focus:border-[#0751b5] focus:ring-4 focus:ring-blue-100";
+
   return (
-    <div>
-      {/* HERO SECTION */}
+    <main className="bg-[#f4f8fc]">
       <section
         style={{ backgroundImage: "url('/bghero.jpg')" }}
-        className="relative h-[60vh] overflow-hidden bg-cover flex justify-center items-center bg-center"
+        className="relative isolate flex min-h-[420px] items-center overflow-hidden bg-cover bg-center py-20 sm:min-h-[480px]"
       >
-        <div className="absolute inset-0 bg-black/60"></div>
-        <div className="relative text-center text-white px-3">
-          <h1 className="text-4xl md:text-7xl font-bold mb-4">Contact Us</h1>
-          <p className="text-lg md:text-2xl max-w-5xl mx-auto">
-            Feel free to contact with us any time.
-          </p>
+        <div className="absolute inset-0 bg-[#041C42]/80" />
+        <div className="absolute -left-40 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-blue-500/20 blur-[120px]" />
+        <div className="absolute -right-32 -top-32 h-[440px] w-[440px] rounded-full border border-orange-400/30" />
+        <div className="absolute -right-12 -top-12 h-[280px] w-[280px] rounded-full border border-white/20" />
+
+        <div className="relative mx-auto w-full max-w-[1450px] px-5 sm:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            className="max-w-6xl rounded-3xl border border-white/15 p-6 text-white shadow-[0_24px_70px_rgba(0,0,0,0.3)] backdrop-blur-md sm:p-10"
+          >
+            <p className="mb-5 flex items-center gap-3 text-sm font-bold uppercase tracking-[2px] text-[#F58220]">
+              <span className="h-[3px] w-10 rounded-full bg-[#F58220]" />
+              We&apos;re here to help
+            </p>
+            <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              Let&apos;s power your next <span className="text-[#F58220]">project</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-blue-50 sm:text-lg">
+              Talk to the AD Motoronics team about dependable electric motors,
+              product specifications, and the right solution for your
+              application.
+            </p>
+          </motion.div>
         </div>
       </section>
 
+      <section className="relative isolate overflow-hidden py-6 sm:py-12">
+        <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-[#012463]/[0.04] blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.35 }}
+            className="mx-auto mb-10 max-w-3xl text-center sm:mb-10"
+          >
+            <motion.p variants={reveal} className="flex items-center justify-center gap-3 text-sm font-bold uppercase tracking-[1.5px] text-[#ee8718]">
+              <span className="h-[3px] w-9 rounded-full bg-[#F58220]" />
+              Get in touch
+              <span className="h-[3px] w-9 rounded-full bg-[#F58220]" />
+            </motion.p>
+            <motion.h2 variants={reveal} className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#102b4c] sm:text-4xl">
+              Connect with a{" "}
+              <span className="text-[#012463]">trusted motor partner</span>
+            </motion.h2>
+            <motion.p variants={reveal} className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600">
+              From industrial electric and IE2 motors to brake, crane, and
+              inverter-rated motors, we&apos;re ready to help you find the right
+              fit.
+            </motion.p>
+          </motion.div>
 
-       <div className="relative max-w-4xl py-6 mx-auto px-6 text-center">
-
-      
-
-      <h1 className="mt-5 text-3xl md:text-5xl  font-bold text-gray-900 leading-tight">
-        Get in Touch with a{" "}
-        <span className="text-[#F58220]">
-          Trusted Electric Motor Manufacturer
-        </span>
-      </h1>
-
-      <p className="mt-6 text-base md:text-lg text-gray-600  max-w-6xl mx-auto">
-        Looking for reliable electric motors for your business?{" "}
-        <strong className="text-gray-900">AD Motoronics</strong> offers
-        dependable motor solutions for different machines and power systems,
-        including industrial electric motors, AI IE2 motors, brake motors,
-        dual-speed motors, dual-voltage motors, crane motors, and inverter-rated
-        motors.
-      </p>
-    </div>
-
-
-      {/* CONTACT INFO */}
-      <section className="bg-gray-100 py-10 md:py-16 px-3 md:px-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-9 md:mb-16">
-          {/* Phone */}
-          <div className="bg-[#e57f29] text-white p-6 md:p-8 rounded-2xl shadow-lg">
-            {/* Header */}
-            <div className="text-center mb-7">
-              <Phone size={40} className="mx-auto mb-3" />
-              <h3 className="text-2xl font-bold">Call Us</h3>
-              <p className="text-white text-sm mt-1">
-                Get in touch with our team
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="grid gap-5 lg:grid-cols-3"
+          >
+            <motion.article variants={reveal} whileHover={{ y: -4 }} className="rounded-3xl bg-[#012463] p-6 text-white shadow-[0_18px_45px_rgba(16,43,76,0.16)] sm:p-8">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-[#F58220]">
+                <Phone size={27} />
+              </div>
+              <h3 className="text-2xl font-bold">Call our team</h3>
+              <p className="mt-2 text-sm text-blue-100">
+                Speak directly with our team for product and sales enquiries.
               </p>
-            </div>
-
-            {/* Contact List */}
-            <div className="space-y-4">
-              {/* JK Seth */}
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-                <h4 className="font-semibold text-lg mb-2">JK Seth</h4>
-
-                <div className="flex flex-wrap gap-x-5 gap-y-2">
-                  <a
-                    href="tel:+919810013496"
-                    className="text-white hover:text-white hover:underline transition"
+              <div className="mt-6 space-y-4">
+                {[
+                  {
+                    name: "JK Seth",
+                    numbers: [
+                      ["+91-9810013496", "tel:+919810013496"],
+                      ["+91-9810113436", "tel:+919810113436"],
+                    ],
+                  },
+                  {
+                    name: "Deepak Seth",
+                    numbers: [
+                      ["+91-9873933882", "tel:+919873933882"],
+                      ["+91-7678654958", "tel:+917678654958"],
+                    ],
+                  },
+                  {
+                    name: "Ashmeet Bhatia",
+                    numbers: [["+91-9953738992", "tel:+919953738992"]],
+                  },
+                ].map((contact) => (
+                  <div
+                    key={contact.name}
+                    className="rounded-2xl border border-white/10 bg-white/[0.07] p-4"
                   >
-                    +91-9810013496
-                  </a>
-
-                  <a
-                    href="tel:+919810113436"
-                    className="text-white hover:text-white hover:underline transition"
-                  >
-                    +91-9810113436
-                  </a>
-                </div>
+                    <h4 className="font-semibold">{contact.name}</h4>
+                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                      {contact.numbers.map(([number, href]) => (
+                        <a
+                          key={href}
+                          href={href}
+                          className="text-sm text-blue-100 transition hover:text-white hover:underline"
+                        >
+                          {number}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
+            </motion.article>
 
-              {/* Deepak Seth */}
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-                <h4 className="font-semibold text-lg mb-2">Deepak Seth</h4>
-
-                <div className="flex flex-wrap gap-x-5 gap-y-2">
-                  <a
-                    href="tel:+919873933882"
-                    className="text-white hover:text-white hover:underline transition"
-                  >
-                    +91-9873933882
-                  </a>
-
-                  <a
-                    href="tel:+917678654958"
-                    className="text-white hover:text-white hover:underline transition"
-                  >
-                    +91-7678654958
-                  </a>
-                </div>
+            <motion.article variants={reveal} whileHover={{ y: -4 }} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_18px_45px_rgba(16,43,76,0.08)] sm:p-8">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-[#F58220]">
+                <Mail size={27} />
               </div>
-
-              {/* Ashmeet Bhatia */}
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-                <h4 className="font-semibold text-lg mb-2">Ashmeet Bhatia</h4>
-
-                <a
-                  href="tel:+919953738992"
-                  className="text-green-50 hover:text-white hover:underline transition"
-                >
-                  +91-9953738992
-                </a>
+              <h3 className="text-2xl font-bold text-[#102b4c]">Email us</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Send your questions or requirements and we&apos;ll be happy to
+                assist.
+              </p>
+              <a
+                href="mailto:jmdautomationsystems@gmail.com"
+                className="mt-5 inline-block break-all font-bold text-[#012463] transition hover:text-[#F58220]"
+              >
+                jmdautomationsystems@gmail.com
+              </a>
+              <div className="mt-8 flex justify-center rounded-2xl bg-[#f4f8fc] p-5">
+                <Image
+                  height={100}
+                  width={180}
+                  src="/newlogo.png"
+                  alt="JMD Automation Systems"
+                  className="h-24 w-auto object-contain"
+                />
               </div>
-            </div>
-          </div>
+            </motion.article>
 
-          {/* Email */}
-          <div className="bg-white border-2 border-[#e57f29] p-6 md:p-8 rounded-2xl shadow-lg text-center">
-            <Mail size={40} className="mx-auto mb-4 text-[#e57f29]" />
-
-            <h3 className="text-xl font-bold text-[#e57f29] mb-2">Email ID</h3>
-
-            <a
-              href="mailto:jmdautomationsystems@gmail.com"
-              className="text-gray-800 font-bold text-lg hover:text-[#e57f29] transition break-all"
-            >
-              JMDAUTOMATIONSYSTEMS@GMAIL.COM
-            </a>
-
-            {/* Logo */}
-            <div className="mt-6 flex justify-center">
-              <Image
-                height={100}
-                width={100}
-                src="/logo.png"
-                alt="JMD Automation Systems"
-                className="w-auto md:!h-80 object-cover"
-              />
-            </div>
-          </div>
-
-          {/* Address */}
-          <div className="bg-[#e57f29] flex flex-col justify-between text-white p-6 md:p-8 rounded-2xl shadow-lg text-center">
-            {/* Icon */}
-            <div>
-              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-white/15 flex items-center justify-center">
-                <MapPin size={30} />
+            <motion.article variants={reveal} whileHover={{ y: -4 }} className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_18px_45px_rgba(16,43,76,0.08)] sm:p-8">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-[#F58220]">
+                <MapPin size={27} />
               </div>
-
-              {/* Heading */}
-              <h3 className="text-xl md:text-2xl font-bold mb-3">
-                Office Address
+              <h3 className="text-2xl font-bold text-[#102b4c]">
+                Visit our office
               </h3>
-
-              {/* Address */}
               <a
                 href="https://insethsons.com/contact-us.html#map"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-white/90 leading-relaxed text-lg hover:text-white transition-colors duration-300"
+                className="mt-3 leading-7 text-slate-600 transition hover:text-[#012463]"
               >
                 M-145, Street Number 9, Block M,
                 <br />
                 Shastri Nagar, Delhi, 110052
               </a>
-
-              {/* View Map */}
               <a
-                href="https://insethsons.com/contact-us.html#map"
+                href="https://www.google.com/maps?cid=1941438506194399848&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-5 px-5 py-2.5 bg-white text-[#e57f29] rounded-lg font-semibold text-sm hover:bg-orange-50 transition-all duration-300"
+                className="mt-5 inline-flex w-fit items-center gap-2 rounded-xl bg-[#012463] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0751b5]"
               >
                 <MapPin size={16} />
-                View on Map
+                View on map
+                <ArrowRight size={16} />
               </a>
-            </div>
-
-            {/* Follow Us */}
-            <div className=" pt-6 border-t border-white/20">
-              <h4 className="text-base font-semibold mb-4">Follow Us</h4>
-
-              <div className="flex justify-center items-center gap-3">
-                {/* Facebook */}
-                <a
-                  href="/"
-                  aria-label="Facebook"
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#e57f29] transition-all duration-300"
-                >
-                  <BsFacebook size={25} />
-                </a>
-
-                {/* Instagram */}
-                <a
-                  href="/"
-                  aria-label="Instagram"
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#e57f29] transition-all duration-300"
-                >
-                  <BsInstagram size={25} />
-                </a>
-
-                {/* Linkedin */}
-                <a
-                  href="/"
-                  aria-label="LinkedIn"
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#e57f29] transition-all duration-300"
-                >
-                  <BsLinkedin size={25} />
-                </a>
-
-                {/* Twitter / X */}
-                <a
-                  href="/"
-                  aria-label="Twitter"
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#e57f29] transition-all duration-300"
-                >
-                  <BsTwitter size={25} />
-                </a>
+              <div className="mt-auto border-t border-slate-100 pt-6">
+                <h4 className="mb-4 text-sm font-bold text-[#102b4c]">
+                  Follow us
+                </h4>
+                <div className="flex gap-3">
+                  {[
+                    [BsFacebook, "Facebook"],
+                    [BsInstagram, "Instagram"],
+                    [BsLinkedin, "LinkedIn"],
+                    [BsTwitter, "Twitter"],
+                  ].map(([Icon, label]) => (
+                    <a
+                      key={label}
+                      href="/"
+                      aria-label={label}
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f4f8fc] text-[#012463] transition hover:bg-[#F58220] hover:text-white"
+                    >
+                      <Icon size={19} />
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
-          </div>
-        </div>
+            </motion.article>
+          </motion.div>
 
-        {/* FORM + MAP */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12">
-          {/* FORM */}
-          <div className="bg-white p-4 md:p-10 rounded-2xl shadow-xl">
-            <h2 className="text-3xl font-bold mb-6 text-gray-900">
-              Send Us Your Requirement
-            </h2>
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.12 }}
+            className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-8"
+          >
+            <motion.div variants={reveal} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_18px_45px_rgba(16,43,76,0.08)] sm:p-8">
+              <p className="text-sm font-bold uppercase tracking-[1.5px] text-[#ee8718]">
+                Start a conversation
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold text-[#102b4c]">
+                Send us your requirement
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                Share a few details and our team will be in touch.
+              </p>
 
-            <form className="space-y-5" onSubmit={handleSubmit}>
-              <div className="grid grid-cols-2 gap-4">
+              <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <input
+                    type="text"
+                    required
+                    autoComplete="name"
+                    placeholder="Full name"
+                    aria-label="Full name"
+                    className={inputClass}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                  <input
+                    type="tel"
+                    required
+                    autoComplete="tel"
+                    placeholder="Phone number"
+                    aria-label="Phone number"
+                    className={inputClass}
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                  />
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <input
+                    type="text"
+                    required
+                    autoComplete="address-level2"
+                    placeholder="City"
+                    aria-label="City"
+                    className={inputClass}
+                    value={place}
+                    onChange={(e) => setplace(e.target.value)}
+                  />
+                  <select
+                    required
+                    aria-label="Select product"
+                    className={`${inputClass} cursor-pointer`}
+                    value={requirement}
+                    onChange={(e) => setRequirement(e.target.value)}
+                  >
+                    <option value="">Select product</option>
+                    {categories.map((category) => (
+                      <option key={category.id} value={category.id}>
+                        {category.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <input
-                  type="text"
+                  type="email"
                   required
-                  placeholder="Full Name"
-                  className="border rounded-lg px-4 py-3 w-full"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  autoComplete="email"
+                  placeholder="Email address"
+                  aria-label="Email address"
+                  className={inputClass}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                 />
-
-                <input
-                  type="tel"
+                <textarea
+                  rows={4}
                   required
-                  maxLength={10}
-                  pattern="[0-9]{10}"
-                  placeholder="Phone Number"
-                  className="border rounded-lg px-4 py-3 w-full"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Tell us about your requirement"
+                  aria-label="Message"
+                  className={`${inputClass} resize-y`}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                 />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  placeholder="City"
-                  className="border rounded-lg px-4 py-3 w-full"
-                  value={place}
-                  onChange={(e) => setplace(e.target.value)}
-                />
-
-                <select
-                  className="border rounded-lg px-4 py-3 w-full bg-[#e57f29] text-white font-semibold"
-                  value={requirement}
-                  onChange={(e) => setRequirement(e.target.value)}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#F58220] px-6 py-3.5 font-bold text-white shadow-[0_5px_0_#012463] transition hover:-translate-y-0.5 hover:bg-[#e66e0d] disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <option value="">Select Product</option>
-                  {/* <option value="Black Garbage Bags">
-                    Biodegradable Garbage Bags
-                  </option>
-                  <option value="Green Garbage Bags">
-                    Disposable Garbage Bags
-                  </option>
-                  <option value="Biomedical Waste Bags">
-                    Biomedical garbage bags
-                  </option> */}
-                </select>
-              </div>
+                  {loading ? "Submitting..." : "Submit inquiry"}
+                  <ArrowRight
+                    size={19}
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+                </button>
+                {success && (
+                  <p role="status" className="font-semibold text-green-700">
+                    Your inquiry has been submitted successfully.
+                  </p>
+                )}
+                {error && (
+                  <p role="alert" className="font-semibold text-red-600">
+                    {error}
+                  </p>
+                )}
+              </form>
+            </motion.div>
 
-              <input
-                type="email"
-                required
-                placeholder="Email Address"
-                className="border rounded-lg px-4 py-3 w-full"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+            <motion.div variants={reveal} className="flex min-h-[380px] overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-[0_18px_45px_rgba(16,43,76,0.08)] lg:min-h-full">
+              <iframe
+                title="AD Motoronics office location"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.5473563420346!2d77.1724795!3d28.6732689!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfe2677e6d40d%3A0x1af1600902fb7268!2sI%20N%20SETH%20SONS!5e0!3m2!1sen!2sin!4v1786947347982!5m2!1sen!2sin"
+                loading="lazy"
+                className="min-h-[380px] w-full rounded-[20px] lg:min-h-full"
+                referrerPolicy="no-referrer-when-downgrade"
               />
-
-              <textarea
-                rows={4}
-                placeholder="Message"
-                className="border rounded-lg px-4 py-3 w-full"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-              />
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="bg-[#e57f29] hover:bg-[#fd7200] transition text-white px-6 py-3 rounded-lg font-semibold w-full"
-              >
-                {loading ? "Submitting..." : "Submit Inquiry"}
-              </button>
-
-              {status === "success" && (
-                <p className="text-green-600 font-semibold mt-2">
-                  Thank you! Our team will contact you shortly.
-                </p>
-              )}
-              {status === "error" && (
-                <p className="text-red-600 font-semibold mt-2">
-                  Something went wrong. Please try again.
-                </p>
-              )}
-            </form>
-          </div>
-
-          {/* map */}
-          <div className="mt-5">
-           
-            <iframe
-             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.5473563420346!2d77.1724795!3d28.6732689!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfe2677e6d40d%3A0x1af1600902fb7268!2sI%20N%20SETH%20SONS!5e0!3m2!1sen!2sin!4v1786947347982!5m2!1sen!2sin"
-             
-              loading="lazy"
-              className="w-full h-120"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
