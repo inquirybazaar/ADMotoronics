@@ -2949,8 +2949,8 @@ export const categories = [
 
 
   {
-    id: "break-motor",
-    name: "Break Motor",
+    id: "aluminium-ie2break-motor",
+    name: "Aluminium IE2 Break Motor ",
     metaTitle:
       "Break Motor",
     metaDescription:
