@@ -10,11 +10,12 @@ export const categories = [
     products: [
       {
         id: "ai-ie2-b3-motor",
-        name: "AI IE2 - B3 Motor",
+        name: "AI IE2 - B3 Motor Three Phase Motor",
+
         metaTitle:
-          "Centrifugal Pumps Manufacturer & Supplier | High Efficiency Water Pumps",
+          "Aluminium IE2 B3 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore premium quality centrifugal pumps for residential, commercial, industrial and agricultural applications. High efficiency, durable construction and reliable performance.",
+          "AD Motoronics offers Aluminium IE2 B3 Three Phase Motors with high efficiency, lightweight aluminium body and reliable performance for industrial applications.",
 
         description: [
           {
@@ -184,9 +185,9 @@ export const categories = [
         id: "ai-ie2-b5-motor",
         name: "AI IE2 B5 Three Phase Motor",
         metaTitle:
-          "Aluminium IE2 B5 Three Phase Motor Manufacturer & Supplier | AD Motoronics",
+          "Aluminium IE2 B5 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore Aluminium IE2 B5 Three Phase Motors by AD Motoronics. Featuring IE2 energy efficiency, aluminium housing, B5 flange mounting, IP55 protection and reliable industrial performance.",
+          "AD Motoronics offers Aluminium IE2 B5 Three Phase Motors with high efficiency, lightweight aluminium body and large flange mounting for industrial applications.",
 
         description: [
           {
@@ -349,9 +350,9 @@ export const categories = [
         id: "ai-ie2-b14-motor",
         name: "AI IE2 B14 Three Phase Motor",
         metaTitle:
-          "Aluminium IE2 B14 Three Phase Motor Manufacturer & Supplier | AD Motoronics",
+          "Aluminium IE2 B14 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore Aluminium IE2 B14 Three Phase Motors by AD Motoronics. Featuring IE2 energy efficiency, aluminium housing, B14 face mounting, IP55 protection and reliable industrial performance.",
+          "AD Motoronics offers Aluminium IE2 B14 Three Phase Motors featuring high efficiency, lightweight aluminium construction and small flange mounting for industrial applications.",
 
         description: [
           {
@@ -511,9 +512,9 @@ export const categories = [
         id: "ai-ie2-b34-motor",
         name: "AI IE2 B34 Three Phase Motor",
         metaTitle:
-          "Aluminium IE2 B34 Three Phase Motor Manufacturer & Supplier | AD Motoronics",
+          "Aluminium IE2 B34 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore Aluminium IE2 B34 Three Phase Motors by AD Motoronics. Featuring IE2 energy efficiency, aluminium housing, B34 foot and small flange mounting, IP55 protection and reliable industrial performance.",
+          "AD Motoronics offers Aluminium IE2 B34 Three Phase Motors with high efficiency, lightweight aluminium construction and foot plus small flange mounting for industrial applications.",
 
         description: [
           {
@@ -677,9 +678,9 @@ export const categories = [
         id: "ai-ie2-b35-motor",
         name: "AI IE2 B35 Three Phase Motor",
         metaTitle:
-          "Aluminium IE2 B35 Three Phase Motor Manufacturer & Supplier | AD Motoronics",
+          "Aluminium IE2 B35 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore Aluminium IE2 B35 Three Phase Motors by AD Motoronics. Featuring IE2 energy efficiency, aluminium housing, B35 foot and flange mounting, IP55 protection and reliable industrial performance.",
+          "AD Motoronics offers Aluminium IE2 B35 Three Phase Motors with high efficiency, lightweight aluminium construction and foot plus large flange mounting for industrial applications.",
 
         description: [
           {
@@ -856,7 +857,7 @@ export const categories = [
         name: "AI IE3 B3 Three Phase Motor",
         metaTitle: "Aluminium IE3 B3 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore the Aluminium IE3 B3 Three Phase Motor by AD Motoronics. Featuring IE3 premium efficiency, lightweight aluminium construction, and B3 foot mounting for reliable industrial applications.",
+          "AD Motoronics offers Aluminium IE3 B3 Three Phase Motors with premium efficiency, lightweight aluminium construction and foot-mounted design for industrial applications.",
         description: [
           {
             type: "h2",
@@ -997,7 +998,7 @@ export const categories = [
         name: "AI IE3 B5 Three Phase Motor",
         metaTitle: "Aluminium IE3 B5 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore the Aluminium IE3 B5 Three Phase Motor by AD Motoronics. Featuring IE3 premium efficiency, lightweight aluminium construction, and B5 large flange mounting for reliable industrial applications.",
+          "AD Motoronics offers Aluminium IE3 B5 Three Phase Motors with premium efficiency, lightweight aluminium construction and large flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -1136,8 +1137,8 @@ export const categories = [
       {
         id: "ai-ie3-b14-motor",
         name: "AI IE3 B14 Three Phase Motor",
-        metaTitle: "Aluminium IE3 B14 Three Phase Motor | AD Motoronics",
-        metaDescription: "Explore Aluminium IE3 B14 Three Phase Motors by AD Motoronics, featuring IE3 premium efficiency, lightweight aluminium construction, and compact small flange mounting for industrial applications.",
+        metaTitle: "Aluminium IE3 B14 Three Phase Motor Manufacturer | AD Motoronics",
+        metaDescription: "AD Motoronics offers Aluminium IE3 B14 Three Phase Motors with premium efficiency, lightweight aluminium construction and small flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -1275,8 +1276,8 @@ export const categories = [
       {
         id: "ai-ie3-b34-motor",
         name: "AI IE3 B34 Three Phase Motor",
-        metaTitle: "Aluminium IE3 B34 Three Phase Motor | AD Motoronics",
-        metaDescription: "Explore Aluminium IE3 B34 Three Phase Motors by AD Motoronics, featuring IE3 premium efficiency, lightweight aluminium housing, and combined foot and small flange mounting for industrial applications.",
+        metaTitle: "Aluminium IE3 B34 Three Phase Motor Manufacturer | AD Motoronics",
+        metaDescription: "AD Motoronics offers Aluminium IE3 B34 Three Phase Motors with premium efficiency, lightweight aluminium construction and foot plus small flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -1413,8 +1414,8 @@ export const categories = [
       {
         id: "ai-ie3-b35-motor",
         name: "AI IE3 B35 Three Phase Motor",
-        metaTitle: "AI IE3 B35 Three Phase Motor | AD Motoronics",
-        metaDescription: "Explore AI IE3 B35 Three Phase Motors by AD Motoronics, featuring IE3 premium efficiency, lightweight aluminium construction, and combined foot and large flange mounting for industrial applications.",
+        metaTitle: "Aluminium IE3 B35 Three Phase Motor Manufacturer | AD Motoronics",
+        metaDescription: "AD Motoronics offers Aluminium IE3 B35 Three Phase Motors with premium efficiency, lightweight aluminium construction and foot plus large flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -1567,9 +1568,9 @@ export const categories = [
       {
         id: "ci-ie2-b3-motor",
         name: "CI IE2 B3 Three Phase Motor",
-        metaTitle: "Casting Iron IE2 B3 Three Phase Motor | AD Motoronics",
+        metaTitle: "Cast Iron IE2 B3 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Buy Casting Iron IE2 B3 Three Phase Motors from AD Motoronics. Featuring IE2 energy efficiency, heavy-duty cast iron housing, IP55 protection, and reliable industrial performance.",
+          "AD Motoronics offers Cast Iron IE2 B3 Three Phase Motors with high efficiency, durable cast iron construction and foot-mounted design for industrial applications.",
         description: [
           {
             type: "h2",
@@ -1690,9 +1691,9 @@ export const categories = [
       {
         id: "ci-ie2-b5-motor",
         name: "CI IE2 B5 Three Phase Motor",
-        metaTitle: "Cast Iron IE2 B5 Three Phase Motor | AD Motoronics",
+        metaTitle: "Cast Iron IE2 B5 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore Cast Iron IE2 B5 Three Phase Motors by AD Motoronics. Featuring durable cast iron construction, IE2 energy efficiency, B5 flange mounting, and reliable industrial performance.",
+          "AD Motoronics offers Cast Iron IE2 B5 Three Phase Motors with high efficiency, robust cast iron construction and large flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -1812,9 +1813,9 @@ export const categories = [
       {
         id: "ci-ie2-b14-motor",
         name: "CI IE2 B14 Three Phase Motor",
-        metaTitle: "Cast Iron IE2 B14 Three Phase Motor | AD Motoronics",
+        metaTitle: "Cast Iron IE2 B14 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore Cast Iron IE2 B14 Three Phase Motors by AD Motoronics. Featuring durable cast iron construction, IE2 energy efficiency, compact B14 small flange mounting, and reliable industrial performance.",
+          "AD Motoronics offers Cast Iron IE2 B14 Three Phase Motors with high efficiency, durable cast iron construction and small flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -1949,9 +1950,9 @@ export const categories = [
       {
         id: "ci-ie2-b34-motor",
         name: "CI IE2 B34 Three Phase Motor",
-        metaTitle: "Cast Iron IE2 B34 Three Phase Motor | AD Motoronics",
+        metaTitle: "Cast Iron IE2 B34 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore Cast Iron IE2 B34 Three Phase Motors by AD Motoronics. Featuring durable cast iron construction, IE2 energy efficiency, and flexible B34 foot and small flange mounting for industrial applications.",
+          "AD Motoronics offers Cast Iron IE2 B34 Three Phase Motors with high efficiency, durable cast iron construction and foot plus small flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -2084,9 +2085,9 @@ export const categories = [
       {
         id: "ci-ie2-b35-motor",
         name: "CI IE2 B35 Three Phase Motor",
-        metaTitle: "Cast Iron IE2 B35 Three Phase Motor | AD Motoronics",
+        metaTitle: "Cast Iron IE2 B35 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore Cast Iron IE2 B35 Three Phase Motors by AD Motoronics. Featuring heavy-duty cast iron construction, IE2 energy efficiency, and flexible B35 foot and large flange mounting for industrial applications.",
+          "AD Motoronics offers Cast Iron IE2 B35 Three Phase Motors with high efficiency, robust cast iron construction and foot plus large flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -2231,9 +2232,9 @@ export const categories = [
       {
         id: "ci-ie3-b3-motor",
         name: "CI IE3 B3 Three Phase Motor",
-        metaTitle: "Cast Iron IE3 B3 Three Phase Motor | AD Motoronics",
+        metaTitle: "Cast Iron IE3 B3 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore Cast Iron IE3 B3 Three Phase Motors by AD Motoronics. Featuring IE3 premium energy efficiency, durable cast iron construction, B3 foot mounting, and reliable industrial performance.",
+          "AD Motoronics offers Cast Iron IE3 B3 Three Phase Motors with premium efficiency, robust cast iron construction and foot-mounted design for industrial applications.",
         description: [
           {
             type: "h2",
@@ -2371,7 +2372,7 @@ export const categories = [
         name: "CI IE3 B5 Three Phase Motor",
         metaTitle: "CI IE3 B5 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore the Cast Iron IE3 B5 Three Phase Motor by AD Motoronics. Featuring IE3 premium efficiency, durable cast iron construction, and large flange mounting for industrial applications.",
+          "AD Motoronics offers Cast Iron IE3 B5 Three Phase Motors with premium efficiency, robust cast iron construction and large flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -2511,7 +2512,7 @@ export const categories = [
         name: "CI IE3 B14 Three Phase Motor",
         metaTitle: "Cast Iron IE3 B14 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore the Cast Iron IE3 B14 Three Phase Motor by AD Motoronics. Featuring IE3 premium efficiency, durable cast iron construction, and compact B14 small flange mounting for industrial applications.",
+          "AD Motoronics offers Cast Iron IE3 B14 Three Phase Motors with premium efficiency, durable cast iron construction and small flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -2650,7 +2651,7 @@ export const categories = [
         name: "CI IE3 B34 Three Phase Motor",
         metaTitle: "Cast Iron IE3 B34 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore the Cast Iron IE3 B34 Three Phase Motor by AD Motoronics. Featuring IE3 premium efficiency, durable cast iron construction, and flexible foot-plus-small-flange mounting for industrial applications.",
+          "AD Motoronics offers Cast Iron IE3 B34 Three Phase Motors with premium efficiency, durable cast iron construction and foot plus small flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -2790,7 +2791,7 @@ export const categories = [
         name: "CI IE3 B35 Three Phase Motor",
         metaTitle: "Cast Iron IE3 B35 Three Phase Motor Manufacturer | AD Motoronics",
         metaDescription:
-          "Explore the Cast Iron IE3 B35 Three Phase Motor by AD Motoronics. Featuring IE3 premium efficiency, heavy-duty cast iron construction, and flexible foot-plus-large-flange mounting for industrial applications.",
+          "AD Motoronics offers Cast Iron IE3 B35 Three Phase Motors with premium efficiency, robust cast iron construction and foot plus large flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -2960,7 +2961,7 @@ export const categories = [
         id: "ai-ie2-b3-three-phase-brake-motor",
         name: "AI IE2 B3 Three Phase Brake Motor",
         metaTitle: "Aluminium IE2 B3 Three Phase Brake Motor | AD Motoronics",
-        metaDescription: "Explore Aluminium IE2 B3 Three Phase Brake Motors by AD Motoronics, featuring IE2 high efficiency, lightweight aluminium housing, B3 foot mounting, and integrated electromagnetic braking for industrial applications.",
+        metaDescription: "AD Motoronics offers Aluminium IE2 B3 Three Phase Brake Motors with high efficiency, electromagnetic braking options and foot-mounted design for industrial applications.",
         description: [
           {
             type: "h2",
@@ -3103,7 +3104,7 @@ export const categories = [
         id: "ai-ie2-b5-three-phase-brake-motor",
         name: "AI IE2 B5 Three Phase Brake Motor",
         metaTitle: "Aluminium IE2 B5 Three Phase Brake Motor | AD Motoronics",
-        metaDescription: "Explore Aluminium IE2 B5 Three Phase Brake Motors by AD Motoronics, featuring IE2 high efficiency, lightweight aluminium housing, B5 large flange mounting, and integrated electromagnetic braking for industrial applications.",
+        metaDescription: "AD Motoronics offers Aluminium IE2 B5 Three Phase Brake Motors with high efficiency, electromagnetic braking options and large flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -3247,7 +3248,7 @@ export const categories = [
         id: "ai-ie2-b14-three-phase-brake-motor",
         name: "AL IE2 B14 Three Phase Brake Motor",
         metaTitle: "Aluminium IE2 B14 Three Phase Brake Motor | AD Motoronics",
-        metaDescription: "Explore Aluminium IE2 B14 Three Phase Brake Motors by AD Motoronics, featuring IE2 high efficiency, lightweight aluminium housing, B14 small flange mounting, and integrated electromagnetic braking for industrial applications.",
+        metaDescription: "AD Motoronics offers Aluminium IE2 B14 Three Phase Brake Motors with high efficiency, electromagnetic braking options and small flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -3391,7 +3392,7 @@ export const categories = [
         id: "ai-ie2-b34-three-phase-brake-motor",
         name: "AI IE2 B34 Three Phase Brake Motor",
         metaTitle: "Aluminium IE2 B34 Three Phase Brake Motor | AD Motoronics",
-        metaDescription: "Explore the Aluminium IE2 B34 Three Phase Brake Motor by AD Motoronics, featuring an IE2 efficiency design, lightweight aluminium body, B34 mounting and electromagnetic braking functionality.",
+        metaDescription: "AD Motoronics offers Aluminium IE2 B34 Three Phase Brake Motors with high efficiency, electromagnetic braking options and foot plus small flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
@@ -3532,7 +3533,7 @@ export const categories = [
         id: "ai-ie2-b35-three-phase-brake-motor",
         name: "AI IE2 B35 Three Phase Brake Motor",
         metaTitle: "Aluminium IE2 B35 Three Phase Brake Motor | AD Motoronics",
-        metaDescription: "Explore the Aluminium IE2 B35 Three Phase Brake Motor by AD Motoronics, featuring IE2 efficiency, lightweight aluminium construction, B35 foot-and-large-flange mounting and electromagnetic braking functionality.",
+        metaDescription: "AD Motoronics offers Aluminium IE2 B35 Three Phase Brake Motors with high efficiency, electromagnetic braking options and foot plus large flange mounting for industrial applications.",
         description: [
           {
             type: "h2",
