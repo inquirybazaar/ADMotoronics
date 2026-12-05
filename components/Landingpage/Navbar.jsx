@@ -45,7 +45,7 @@ export default function Navbar() {
   return (
     <>
       {/* TOP BAR */}
-      <div className="hidden lg:block bg-[#111827] text-slate-300 text-sm">
+      <div className="hidden lg:block bg-[#012463] text-slate-300 text-sm">
         <div className="max-w-[1450px] mx-auto px-8 h-11 flex items-center justify-between">
 
           <div className="flex items-center gap-8">

@@ -48,7 +48,7 @@ export default function ContactPage() {
       );
       const payload = {
         platform: window.location.hostname + window.location.pathname,
-        platformEmail: "manishkumarstudent87@gmail.com",
+        platformEmail: "admotoronic@gmail.com",
         name,
         phone,
         email: email || "N/A",
@@ -164,41 +164,20 @@ export default function ContactPage() {
               </p>
               <div className="mt-6 space-y-4">
                 {[
-                  {
-                    name: "JK Seth",
-                    numbers: [
-                      ["+91-9810013496", "tel:+919810013496"],
-                      ["+91-9810113436", "tel:+919810113436"],
-                    ],
-                  },
-                  {
-                    name: "Deepak Seth",
-                    numbers: [
-                      ["+91-9873933882", "tel:+919873933882"],
-                      ["+91-7678654958", "tel:+917678654958"],
-                    ],
-                  },
-                  {
-                    name: "Ashmeet Bhatia",
-                    numbers: [["+91-9953738992", "tel:+919953738992"]],
-                  },
-                ].map((contact) => (
+                  ["+91 9873933882", "tel:+919873933882"],
+                  ["+91 9953738992", "tel:+919953738992"],
+                  ["+91 9810013496", "tel:+919810013496"],
+                ].map(([number, href]) => (
                   <div
-                    key={contact.name}
+                    key={href}
                     className="rounded-2xl border border-white/10 bg-white/[0.07] p-4"
                   >
-                    <h4 className="font-semibold">{contact.name}</h4>
-                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                      {contact.numbers.map(([number, href]) => (
-                        <a
-                          key={href}
-                          href={href}
-                          className="text-sm text-blue-100 transition hover:text-white hover:underline"
-                        >
-                          {number}
-                        </a>
-                      ))}
-                    </div>
+                    <a
+                      href={href}
+                      className="text-sm text-blue-100 transition hover:text-white hover:underline"
+                    >
+                      {number}
+                    </a>
                   </div>
                 ))}
               </div>
@@ -214,10 +193,10 @@ export default function ContactPage() {
                 assist.
               </p>
               <a
-                href="mailto:jmdautomationsystems@gmail.com"
+                href="mailto:admotoronic@gmail.com"
                 className="mt-5 inline-block break-all font-bold text-[#012463] transition hover:text-[#F58220]"
               >
-                jmdautomationsystems@gmail.com
+                admotoronic@gmail.com
               </a>
               <div className="mt-8 flex justify-center rounded-2xl bg-[#f4f8fc] p-5">
                 <Image
