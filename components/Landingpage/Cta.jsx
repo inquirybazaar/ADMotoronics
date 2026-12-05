@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { MessageCircle, Phone } from "lucide-react";
 import { openQuoteForm } from "@/components/quoteFormEvents";
+import { FaWhatsapp } from "react-icons/fa";
 
 export default function CTASection() {
   return (
@@ -76,7 +77,7 @@ export default function CTASection() {
                 rel="noopener noreferrer"
                 className="inline-flex rounded-full items-center gap-2 rounded bg-[#25D366] px-6 py-3 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#1fb95a]"
               >
-                <MessageCircle size={19} />
+                <FaWhatsapp size={25} />
                 WhatsApp
               </a>
             </div>
