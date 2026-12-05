@@ -305,7 +305,7 @@ export default function Navbar() {
             </div>
 
             <Link
-              href="/blog"
+              href="/blogs"
               className="text-[16px] font-medium text-slate-800 hover:text-[#9D090D] transition"
             >
               Blogs
