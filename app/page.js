@@ -30,22 +30,22 @@ export default function Home() {
       <Formsection></Formsection>
       <ProductSection />
       <Cta></Cta>
+      <KeyFeaturesSection/>
       <About />
-      <IndustriesSection />
       {/* <CategorySection/> */}
       <Categories />
 
       {/* <Pointer></Pointer>
       <Categories />
-     
+      
       <Whoweare />
       <Otherproduct></Otherproduct>
       <Dedicated></Dedicated>
-
-    
+      
+      
       <Process></Process> */}
       <Whychoose />
-      <KeyFeaturesSection/>
+      <IndustriesSection />
 
       <TestimonialSlider></TestimonialSlider>
       <Faq></Faq>
