@@ -3378,7 +3378,7 @@ export const categories = [
         ],
         image: [
           {
-            src: "/products/aluminium-ie2-b14-three-phase-brake-motor.png",
+            src: "/products/break-b14.webp",
             alt: "Aluminium IE2 B14 Three Phase Brake Motor by AD Motoronics with small flange mounting and integrated electromagnetic brake"
           }
         ]
@@ -3518,7 +3518,7 @@ export const categories = [
         ],
         image: [
           {
-            src: "/products/aluminium-ie2-b34-three-phase-brake-motor.png",
+            src: "/products/beaking-b34.webp",
             alt: "Aluminium IE2 B34 Three Phase Brake Motor by AD Motoronics"
           }
         ]
@@ -3659,7 +3659,7 @@ export const categories = [
         ],
         image: [
           {
-            src: "/products/aluminium-ie2-b35-three-phase-brake-motor.png",
+            src: "/products/breaking-b35.webp",
             alt: "Aluminium IE2 B35 Three Phase Brake Motor by AD Motoronics"
           }
         ]
