@@ -18,6 +18,7 @@ import ProductSection from "@/components/Landingpage/Product";
 import IndustriesSection from "@/components/Landingpage/Industries";
 import CategorySection from "@/components/Landingpage/CategorySection";
 import HomeMotion from "@/components/Landingpage/HomeMotion";
+import KeyFeaturesSection from "@/components/Landingpage/KeyFeaturesSection";
 
 export default function Home() {
   return (
@@ -44,6 +45,7 @@ export default function Home() {
     
       <Process></Process> */}
       <Whychoose />
+      <KeyFeaturesSection/>
 
       <TestimonialSlider></TestimonialSlider>
       <Faq></Faq>
