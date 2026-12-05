@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { MessageCircle, Phone } from "lucide-react";
+import { openQuoteForm } from "@/components/quoteFormEvents";
 
 export default function CTASection() {
   return (
@@ -52,12 +52,13 @@ export default function CTASection() {
             </h2>
 
             <div className="mt-14 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/contact"
+              <button
+                type="button"
+                onClick={openQuoteForm}
                 className="rounded-full bg-[#F58220] px-6 py-3 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#e66e0d]"
               >
                 Get a Quote
-              </Link>
+              </button>
 
               <a
                 href="tel:+919873933882"

@@ -13,6 +13,7 @@ import {
   BsGear,
 } from "react-icons/bs";
 import { FaAward, FaCheckCircle } from "react-icons/fa";
+import { openQuoteForm } from "@/components/quoteFormEvents";
 
 export default function Hero() {
   // Only images change.
@@ -76,7 +77,11 @@ export default function Hero() {
 
             <div className="flex flex-wrap gap-3 mt-12">
 
-              <button className="group px-5 py-3 bg-[#F58220] rounded-lg text-white font-semibold text-lg shadow-[0_25px_50px_rgba(0,160,255,.35)] hover:scale-105 transition">
+              <button
+                type="button"
+                onClick={openQuoteForm}
+                className="group px-5 py-3 bg-[#F58220] rounded-lg text-white font-semibold text-lg shadow-[0_25px_50px_rgba(0,160,255,.35)] hover:scale-105 transition"
+              >
 
                 <span className="flex items-center gap-3">
                   Request Quote

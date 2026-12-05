@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Menu,
   X,
@@ -18,14 +18,25 @@ import {
 } from "lucide-react";
 
 import { categories } from "@/Data";
+import PopupForm from "@/components/PopupForm";
 
 export default function Navbar() {
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState(
     categories[0]?.id || null
   );
   const [mobileCategory, setMobileCategory] = useState(null);
+
+  useEffect(() => {
+    const handleOpenQuote = () => setQuoteOpen(true);
+    window.addEventListener("open-quote-form", handleOpenQuote);
+
+    return () => {
+      window.removeEventListener("open-quote-form", handleOpenQuote);
+    };
+  }, []);
 
   const selectedCategory = categories.find(
     (category) => category.id === activeCategory
@@ -321,12 +332,14 @@ export default function Navbar() {
               Catalogue
             </a>
 
-            <Link
-              href="/contact"
+            <button
+              type="button"
+              onClick={() => setQuoteOpen(true)}
+              aria-haspopup="dialog"
               className="rounded-full bg-[#F58220] px-7 py-3 text-sm font-bold text-white shadow-md hover:bg-[#e66e0d] hover:shadow-lg hover:-translate-y-0.5 transition-all"
             >
               Get Quote <span className="ml-1">→</span>
-            </Link>
+            </button>
 
           </div>
 
@@ -492,13 +505,17 @@ export default function Navbar() {
                 Catalogue
               </a>
 
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenu(false)}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenu(false);
+                  setQuoteOpen(true);
+                }}
+                aria-haspopup="dialog"
                 className="flex items-center justify-center rounded-full bg-[#F58220] py-3 text-sm font-bold text-white"
               >
                 Get Quote →
-              </Link>
+              </button>
 
             </div>
 
@@ -506,6 +523,7 @@ export default function Navbar() {
         </div>
 
       </header>
+      <PopupForm isOpen={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </>
   );
 }

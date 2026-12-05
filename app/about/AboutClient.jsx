@@ -1,6 +1,7 @@
 "use client";
 
 import Reveal from "@/components/Landingpage/Reveal";
+import { openQuoteForm } from "@/components/quoteFormEvents";
 import { BiBadgeCheck, BiWrench } from "react-icons/bi";
 import { BsArrowUpRight, BsArrowUpRightCircle, BsEye } from "react-icons/bs";
 import { FaGauge, FaIndianRupeeSign } from "react-icons/fa6";
@@ -747,12 +748,13 @@ export default function AboutPage() {
 
             {/* Buttons */}
               <div className="flex flex-col sm:flex-row justify-center gap-4 md:gap-6">
-                <a
-                  href="/contact"
+                <button
+                  type="button"
+                  onClick={openQuoteForm}
                   className="px-8 py-4 bg-[#F58220] hover:bg-[#d96f16] transition-all rounded-full font-semibold shadow-lg hover:scale-105 duration-300"
                 >
                   Request a Quote
-                </a>
+                </button>
 
                 <a
                   href="/products"

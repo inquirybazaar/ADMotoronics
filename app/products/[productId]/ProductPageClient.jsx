@@ -5,7 +5,7 @@ import { categories } from "@/Data";
 import Image from "next/image";
 import Head from "next/head";
 import { redirect } from "next/navigation";
-import Enquiry from "@/components/Enquiry";
+import { openQuoteForm } from "@/components/quoteFormEvents";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -24,8 +24,6 @@ import CTASection from "@/components/Landingpage/Cta";
 
 export default function ProductPage({ params }) {
   const { productId } = React.use(params);
-
-  const [isFormOpen, setIsFormOpen] = useState(false);
 
   const allProducts = categories.flatMap((c) => c.products);
   const product = allProducts.find((p) => p.id === productId);
@@ -394,7 +392,7 @@ export default function ProductPage({ params }) {
                 <button
                   type="button"
                   data-gsap="spec-action"
-                  onClick={() => setIsFormOpen(true)}
+                  onClick={openQuoteForm}
                   className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#012463] px-4 font-bold text-white transition hover:bg-[#012463]"
                 >
                   Request Quote
@@ -427,13 +425,6 @@ export default function ProductPage({ params }) {
             </div>
           </div>
         </div>
-
-        {isFormOpen && (
-          <Enquiry
-            isOpen={isFormOpen}
-            onClose={() => setIsFormOpen(false)}
-          />
-        )}
 
       </section>
 
@@ -723,17 +714,6 @@ export default function ProductPage({ params }) {
         product={product}
         allProducts={allProducts}
       />
-
-      {/* ================= ENQUIRY MODAL ================= */}
-
-      {isFormOpen && (
-
-        <Enquiry
-          isOpen={isFormOpen}
-          onClose={() => setIsFormOpen(false)}
-        />
-
-      )}
 
     </div>
 

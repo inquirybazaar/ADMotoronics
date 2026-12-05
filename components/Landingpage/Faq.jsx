@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { openQuoteForm } from "@/components/quoteFormEvents";
 import {
   ChevronDown,
   HelpCircle,
@@ -223,13 +224,14 @@ export default function FAQ() {
                 </a>
 
                 <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2 lg:grid-cols-1">
-                  <Link
-                    href="/contact"
+                  <button
+                    type="button"
+                    onClick={openQuoteForm}
                     className="flex items-center justify-center gap-2 rounded-xl bg-[#F58220] px-5 py-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#e66e0d]"
                   >
                     Get a Quote
                     <ArrowRight size={18} />
-                  </Link>
+                  </button>
 
                   <a
                     href="tel:+919873933882"

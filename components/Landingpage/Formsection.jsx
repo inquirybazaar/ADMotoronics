@@ -1,6 +1,8 @@
 
 "use client";
 
+import { useState } from "react";
+import axios from "axios";
 import Image from "next/image";
 import {
   Headset,
@@ -15,7 +17,71 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+const initialFormData = {
+  name: "",
+  email: "",
+  phone: "",
+  message: "",
+};
+
 export default function FeaturedProductsSection() {
+  const [formData, setFormData] = useState(initialFormData);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  const handleChange = (event) => {
+    setFormData((current) => ({
+      ...current,
+      [event.target.name]: event.target.value,
+    }));
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    if (loading) return;
+
+    setLoading(true);
+    setError("");
+    setSuccess(false);
+
+    try {
+      const payload = {
+        platform:
+          window.location.hostname + window.location.pathname ||
+          "AD Motoronics Featured Products Form",
+        platformEmail: "manishkumarstudent87@gmail.com",
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email || "N/A",
+        place: "N/A",
+        product: "N/A",
+        message: formData.message || "N/A",
+      };
+
+      const { data } = await axios.post(
+        "https://brandbnalo.com/api/form/add",
+        payload
+      );
+
+      if (data?.success) {
+        setFormData(initialFormData);
+        setSuccess(true);
+      } else {
+        setError(data?.message || "Submission failed. Please try again.");
+      }
+    } catch (submitError) {
+      console.error("Featured products form submission error:", submitError);
+      setError(
+        submitError?.response?.data?.message ||
+          "Something went wrong. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const features = [
     {
       title: "Reliable",
@@ -206,7 +272,18 @@ export default function FeaturedProductsSection() {
                 </p>
 
                 {/* Form */}
-                <form className="mt-5 space-y-3.5">
+                <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+
+                  {error && (
+                    <p role="alert" className="text-sm text-red-600">
+                      {error}
+                    </p>
+                  )}
+                  {success && (
+                    <p role="status" className="text-sm text-green-700">
+                      Your inquiry has been submitted successfully.
+                    </p>
+                  )}
 
                   {/* Name */}
                   <div className="relative">
@@ -219,7 +296,10 @@ export default function FeaturedProductsSection() {
                       type="text"
                       name="name"
                       placeholder="Your Name"
+                      value={formData.name}
+                      onChange={handleChange}
                       required
+                      autoComplete="name"
                       className={inputClass}
                     />
                   </div>
@@ -235,7 +315,10 @@ export default function FeaturedProductsSection() {
                       type="email"
                       name="email"
                       placeholder="Email Address"
+                      value={formData.email}
+                      onChange={handleChange}
                       required
+                      autoComplete="email"
                       className={inputClass}
                     />
                   </div>
@@ -251,7 +334,10 @@ export default function FeaturedProductsSection() {
                       type="tel"
                       name="phone"
                       placeholder="Phone Number"
+                      value={formData.phone}
+                      onChange={handleChange}
                       required
+                      autoComplete="tel"
                       className={inputClass}
                     />
                   </div>
@@ -267,6 +353,8 @@ export default function FeaturedProductsSection() {
                       name="message"
                       rows={3}
                       placeholder="Tell us your requirement..."
+                      value={formData.message}
+                      onChange={handleChange}
                       required
                       className="w-full resize-none rounded-xl border border-gray-200 bg-white/80 py-3 pl-12 pr-4 text-[14px] h-[90px] text-[#172b45] placeholder:text-gray-500 outline-none transition-all duration-300 focus:border-[#0751b5] focus:ring-4 focus:ring-blue-100"
                     />
@@ -275,9 +363,10 @@ export default function FeaturedProductsSection() {
                   {/* Submit Button */}
                   <button
                     type="submit"
+                    disabled={loading}
                     className="group relative flex h-[54px] w-full items-center justify-center gap-4 overflow-hidden rounded-xl bg-gradient-to-r from-[#012463] to-[#082f85] text-white text-base font-bold shadow-[0_6px_0_#f7941d] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_9px_0_#f7941d] active:translate-y-1"
                   >
-                    <span>Send Inquiry</span>
+                    <span>{loading ? "Sending..." : "Send Inquiry"}</span>
 
                     <ArrowRight
                       size={23}
