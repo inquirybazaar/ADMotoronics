@@ -15,9 +15,15 @@ import {
   FaYoutube,
   FaShareAlt,
 } from "react-icons/fa";
+import { usePathname } from "next/navigation";
 
 export default function Footer() {
   const [openCertificate, setOpenCertificate] = useState(false);
+    const pathname = usePathname();
+  
+   if (pathname.startsWith("/admin")) {
+      return null; // Don't render the navbar on admin or dashboard pages
+    }
 
   return (
     <footer className="relative overflow-hidden bg-[#062B57] text-white">

@@ -1,18 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  ArrowRight,
   ArrowUpRight,
   CalendarDays,
   Clock3,
   Search,
   Settings2,
 } from "lucide-react";
-import { articles, getBlogSlug } from "./blogData";
 
 const reveal = {
   hidden: { opacity: 0, y: 22 },
@@ -26,6 +24,85 @@ const reveal = {
 export default function Blogs() {
   const [search, setSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(9);
+  const [remoteArticles, setRemoteArticles] = useState([]);
+  const [apiError, setApiError] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadRemoteArticles() {
+      try {
+        const firstResponse = await fetch("/api/blogs?limit=24&page=1", {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        const firstData = await firstResponse.json();
+
+        if (!firstResponse.ok || !firstData.success) {
+          throw new Error(firstData.message || "Failed to load published blogs");
+        }
+        if (!Array.isArray(firstData.blogs)) {
+          throw new Error("The published blogs response is invalid");
+        }
+
+        const allBlogs = [...(firstData.blogs || [])];
+        const totalPages = firstData.pagination?.totalPages || 1;
+
+        for (let page = 2; page <= totalPages; page += 1) {
+          const response = await fetch(`/api/blogs?limit=24&page=${page}`, {
+            signal: controller.signal,
+            cache: "no-store",
+          });
+          const data = await response.json();
+
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || "Failed to load published blogs");
+          }
+          if (!Array.isArray(data.blogs)) {
+            throw new Error("The published blogs response is invalid");
+          }
+
+          allBlogs.push(...(data.blogs || []));
+        }
+
+        if (controller.signal.aborted) return;
+
+        setRemoteArticles(
+          allBlogs.map((blog) => ({
+            ...blog,
+            category: "Article",
+            date: blog.publishDate
+              ? new Date(blog.publishDate).toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                })
+              : "",
+            readTime: blog.readTime || "5 min read",
+            excerpt: blog.excerpt || blog.metaDescription || "",
+            image: blog.image || "/bghero.jpg",
+          }))
+        );
+        setApiError("");
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          setApiError(error.message || "Unable to load published blogs");
+        }
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+
+    loadRemoteArticles();
+    return () => controller.abort();
+  }, []);
+
+  const articles = useMemo(() => {
+    return [...remoteArticles].sort(
+      (a, b) => new Date(b.publishDate || b.date) - new Date(a.publishDate || a.date)
+    );
+  }, [remoteArticles]);
 
   const filteredArticles = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -37,9 +114,7 @@ export default function Blogs() {
           .includes(query);
       return matchesSearch;
     });
-  }, [search]);
-
-  const featuredArticle = articles[0];
+  }, [articles, search]);
 
   return (
     <main className="overflow-hidden bg-[#f4f8fc]">
@@ -132,15 +207,29 @@ export default function Blogs() {
         
 
           <p className="mt-5 text-sm text-slate-500" aria-live="polite">
-            Showing {Math.min(visibleCount, filteredArticles.length)} of{" "}
-            {filteredArticles.length} articles
+            {loading
+              ? "Loading published articles..."
+              : `Showing ${Math.min(visibleCount, filteredArticles.length)} of ${filteredArticles.length} articles`}
           </p>
 
-          {filteredArticles.length > 0 ? (
+          {apiError && (
+            <p
+              role="status"
+              className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+            >
+              Published blogs could not be reached: {apiError}.
+            </p>
+          )}
+
+          {loading ? (
+            <div className="mt-6 rounded-2xl border border-slate-200 bg-[#f7faff] px-6 py-14 text-center text-slate-600">
+              Loading published articles...
+            </div>
+          ) : filteredArticles.length > 0 ? (
             <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredArticles.slice(0, visibleCount).map((article, index) => (
                 <motion.article
-                  key={article.title}
+                  key={article.slug}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.1 }}
@@ -178,7 +267,7 @@ export default function Blogs() {
                       {article.excerpt}
                     </p>
                     <Link
-                      href={`/blogs/${getBlogSlug(article.title)}`}
+                      href={`/blogs/${article.slug}`}
                       className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#012463] transition-colors hover:text-[#F58220]"
                     >
                       Read article
@@ -192,10 +281,14 @@ export default function Blogs() {
             <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-[#f7faff] px-6 py-14 text-center">
               <Search size={28} className="mx-auto text-slate-400" />
               <h3 className="mt-4 text-lg font-bold text-[#102b4c]">
-                No matching articles
+                {apiError
+                  ? "Published articles are unavailable"
+                  : "No matching articles"}
               </h3>
               <p className="mt-2 text-sm text-slate-600">
-                Try another search term or choose a different topic.
+                {apiError
+                  ? "Please try again later."
+                  : "Try another search term or choose a different topic."}
               </p>
             </div>
           )}

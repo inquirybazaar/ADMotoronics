@@ -19,6 +19,7 @@ import {
 
 import { categories } from "@/Data";
 import PopupForm from "@/components/PopupForm";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -28,6 +29,12 @@ export default function Navbar() {
     categories[0]?.id || null
   );
   const [mobileCategory, setMobileCategory] = useState(null);
+
+  const pathname = usePathname();
+
+ if (pathname.startsWith("/admin")) {
+    return null; // Don't render the navbar on admin or dashboard pages
+  }
 
   useEffect(() => {
     const handleOpenQuote = () => setQuoteOpen(true);
