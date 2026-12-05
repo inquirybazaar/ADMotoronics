@@ -18,6 +18,7 @@ import {
   Download,
   Phone,
   ArrowRight,
+  Info,
 } from "lucide-react";
 import RelatedProducts from "./RelatedProducts";
 import CTASection from "@/components/Landingpage/Cta";
@@ -219,7 +220,7 @@ export default function ProductPage({ params }) {
 
         <div className="absolute inset-0 bg-[#062B57]/80" />
 
-        <div className="relative z-10 h-full flex items-center">
+        <div className="relative z-10 flex h-full items-center">
 
           <div className="max-w-7xl mx-auto px-6 w-full">
 
@@ -344,6 +345,18 @@ export default function ProductPage({ params }) {
                     <ArrowRight size={20} />
                   </button>
                 )}
+              </div>
+
+              <div className="mt-4 flex items-start gap-3 rounded-xl border border-blue-100 bg-white px-4 py-3 text-sm leading-6 text-slate-600 shadow-sm sm:text-base">
+                <Info
+                  size={20}
+                  className="mt-0.5 shrink-0 text-[#F58220]"
+                  aria-hidden="true"
+                />
+                <p>
+                  Actual ratings, dimensions, voltage, frequency, speed, and
+                  output power depend on the selected motor model.
+                </p>
               </div>
             </div>
 

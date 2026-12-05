@@ -53,7 +53,7 @@ export default function AboutPreview() {
     },
   ];
 
-  const aboutImages = ["/a.webp", "/c.webp"];
+  const aboutImages = ["/products/ai-e2-b14.webp", "/products/ai-e2-b35.webp"];
 
   return (
     <section className="relative overflow-hidden bg-white py-12 sm:py-14 lg:py-16">
