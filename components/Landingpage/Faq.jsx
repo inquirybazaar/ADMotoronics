@@ -35,6 +35,10 @@ const faqs = [
     ),
   },
   {
+    q: "Which is better for industrial applications: IE2 or IE3 electric motors?",
+    a: "IE3 motors generally provide higher energy efficiency and lower electrical losses than IE2 motors under comparable operating conditions. They can help reduce electricity consumption, especially in applications with long operating hours. The best choice depends on the required power, load, operating hours, and budget.",
+  },
+  {
     q: "Does AD Motoronics supply electric motors across India?",
     a: (
       <>
@@ -53,17 +57,7 @@ const faqs = [
       </>
     ),
   },
-   {
-    q: "What types of electric motors does AD Motoronics manufacture?",
-    a: (
-      <>
-        AD Motoronics offers a range of{" "}
-        <strong>industrial electric motors</strong> designed for different
-        applications, including manufacturing machinery, conveyors, pumps,
-        material handling systems, and other industrial equipment.
-      </>
-    ),
-  },
+   
    
 ];
 
