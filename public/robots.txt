@@ -1,6 +1,7 @@
-# Allow all crawlers
-User-agent: *
-Disallow:
+User-agent: Googlebot
+Disallow: /nogooglebot/
 
-# Sitemap location
-Sitemap: https://garbagebagmanufacturer.in/sitemap.xml
+User-agent: *
+Allow: /
+
+Sitemap: https://admotoronics.com/sitemap.xml
