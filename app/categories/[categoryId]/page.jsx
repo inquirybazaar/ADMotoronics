@@ -6,15 +6,15 @@ import { notFound } from "next/navigation";
 
 const categoryDescriptions = {
   "aluminium-IE2-series":
-    "Discover IE2 three-phase motors with lightweight aluminium housings, efficient heat dissipation, and practical mounting options for pumps, fans, conveyors, and other industrial machinery.",
+    "AD Motoronics offers Aluminium IE2 three phase motors with lightweight construction, efficient heat dissipation and multiple mounting options for industrial applications.",
   "aluminium-IE3-series":
-    "Explore premium-efficiency IE3 motors in lightweight aluminium construction, designed to support energy-conscious operation across pumps, fans, compressors, and industrial equipment.",
+    "Buy Aluminium IE3 three phase motors from AD Motoronics. Explore premium-efficiency motors with lightweight aluminium housing for pumps, fans and industrial machinery.",
   "casting-iron-IE2-series":
-    "Browse IE2 three-phase motors built with durable cast-iron housings for dependable operation in demanding industrial environments, with mounting options to suit a range of equipment.",
+    "AD Motoronics manufactures Cast Iron IE2 three phase motors featuring robust construction, reliable performance and multiple mounting options for industrial machinery.",
   "casting-iron-IE3-series":
-    "Find premium-efficiency IE3 motors with robust cast-iron construction, designed for reliable, energy-conscious performance in demanding industrial applications.",
-  "break-motor":
-    "Explore three-phase brake motors that combine dependable motor performance with electromagnetic braking for applications requiring controlled stopping and secure operation.",
+    "Explore Cast Iron IE3 three phase motors from AD Motoronics, designed with robust construction, premium efficiency and dependable performance for industrial applications.",
+  "aluminium-ie2break-motor":
+    "AD Motoronics offers Aluminium IE2 three phase brake motors with lightweight housing, reliable braking functionality and multiple mounting options for industrial machinery.",
 };
 
 export async function generateMetadata({ params }) {

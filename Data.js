@@ -4,9 +4,9 @@ export const categories = [
     id: "aluminium-IE2-series",
     name: "Aluminium IE2 Series",
     metaTitle:
-      "Aluminium IE2 Series",
+      "Aluminium IE2 Motor Manufacturer in India | AD Motoronics",
     metaDescription:
-      "Aluminium IE2 Series",
+      "AD Motoronics offers Aluminium IE2 three phase motors with lightweight construction, efficient heat dissipation and multiple mounting options for industrial applications.",
     products: [
       {
         id: "ai-ie2-b3-motor",
@@ -847,9 +847,9 @@ export const categories = [
     id: "aluminium-IE3-series",
     name: "Aluminium IE3 Series",
     metaTitle:
-      "Aluminium IE3 Series",
+      "Aluminium IE3 Motor Manufacturer in India | AD Motoronics",
     metaDescription:
-      "Aluminium IE3 Series",
+      "Buy Aluminium IE3 three phase motors from AD Motoronics. Explore premium-efficiency motors with lightweight aluminium housing for pumps, fans and industrial machinery.",
     products: [
 
       {
@@ -1561,9 +1561,9 @@ export const categories = [
     id: "casting-iron-IE2-series",
     name: "Casting Iron IE2 Series",
     metaTitle:
-      "Casting Iron IE2 Series",
+      "Cast Iron IE2 Motor Manufacturer in India | AD Motoronics",
     metaDescription:
-      "Casting Iron IE2 Series",
+      "AD Motoronics manufactures Cast Iron IE2 three phase motors featuring robust construction, reliable performance and multiple mounting options for industrial machinery.",
     products: [
       {
         id: "ci-ie2-b3-motor",
@@ -2225,9 +2225,9 @@ export const categories = [
     id: "casting-iron-IE3-series",
     name: "Casting Iron IE3 Series",
     metaTitle:
-      "Casting Iron IE3 Series",
+      "Cast Iron IE3 Motor Manufacturer in India | AD Motoronics",
     metaDescription:
-      "Casting Iron IE3 Series",
+      "Explore Cast Iron IE3 three phase motors from AD Motoronics, designed with robust construction, premium efficiency and dependable performance for industrial applications.",
     products: [
       {
         id: "ci-ie3-b3-motor",
@@ -2952,9 +2952,9 @@ export const categories = [
     id: "aluminium-ie2break-motor",
     name: "Aluminium IE2 Break Motor ",
     metaTitle:
-      "Break Motor",
+      "Aluminium IE2 Brake Motor Manufacturer in India | AD Motoronics",
     metaDescription:
-      "Break Motor",
+      "AD Motoronics offers Aluminium IE2 three phase brake motors with lightweight housing, reliable braking functionality and multiple mounting options for industrial machinery.",
     products: [
 
       {

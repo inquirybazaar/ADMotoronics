@@ -74,6 +74,10 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-5">
+            <span className="font-medium text-white">
+              GSTIN: 07CBEPS4253G2ZJ
+            </span>
+            <span className="h-4 w-px bg-slate-600" />
             <span>ISO 9001:2015 Certified</span>
             <span className="h-4 w-px bg-slate-600" />
             <span>Mon - Sat : 9:00 AM - 7:00 PM</span>

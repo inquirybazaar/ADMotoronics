@@ -203,7 +203,7 @@ export default function ContactPage() {
                   height={100}
                   width={180}
                   src="/newlogo.png"
-                  alt="JMD Automation Systems"
+                  alt="AD Motoronics"
                   className="h-24 w-auto object-contain"
                 />
               </div>
@@ -217,17 +217,22 @@ export default function ContactPage() {
                 Visit our office
               </h3>
               <a
-                href="https://insethsons.com/contact-us.html#map"
+                href="https://www.google.com/maps/place/A+D+Motoronics/@28.7003975,77.1743001,17z/data=!3m1!4b1!4m6!3m5!1s0x390d033e77ee9019:0xb2f41a40a0fe379d!8m2!3d28.7003975!4d77.1743001!16s%2Fg%2F11_0v7m00l"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 leading-7 text-slate-600 transition hover:text-[#012463]"
               >
-                M-145, Street Number 9, Block M,
+                A-91, Group Industrial Area,
                 <br />
-                Shastri Nagar, Delhi, 110052
+                Wazirpur Industrial Area,
+                <br />
+                Delhi - 110052
               </a>
+              <p className="mt-3 text-sm font-semibold text-[#102b4c]">
+                GSTIN: 07CBEPS4253G2ZJ
+              </p>
               <a
-                href="https://www.google.com/maps?cid=1941438506194399848&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF"
+                href="https://www.google.com/maps/place/A+D+Motoronics/@28.7003975,77.1743001,17z/data=!3m1!4b1!4m6!3m5!1s0x390d033e77ee9019:0xb2f41a40a0fe379d!8m2!3d28.7003975!4d77.1743001!16s%2Fg%2F11_0v7m00l"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex w-fit items-center gap-2 rounded-xl bg-[#012463] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0751b5]"
@@ -295,6 +300,8 @@ export default function ContactPage() {
                     type="tel"
                     required
                     autoComplete="tel"
+                    maxLength={10}
+                    minLength={10}
                     placeholder="Phone number"
                     aria-label="Phone number"
                     className={inputClass}
@@ -374,7 +381,7 @@ export default function ContactPage() {
             <motion.div variants={reveal} className="flex min-h-[380px] overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-[0_18px_45px_rgba(16,43,76,0.08)] lg:min-h-full">
               <iframe
                 title="AD Motoronics office location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.5473563420346!2d77.1724795!3d28.6732689!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfe2677e6d40d%3A0x1af1600902fb7268!2sI%20N%20SETH%20SONS!5e0!3m2!1sen!2sin!4v1786947347982!5m2!1sen!2sin"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2181.605938091868!2d77.17255283389666!3d28.700256501450465!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d033e77ee9019%3A0xb2f41a40a0fe379d!2sA%20D%20Motoronics!5e0!3m2!1sen!2sin!4v1796640848684!5m2!1sen!2sin"
                 loading="lazy"
                 className="min-h-[380px] w-full rounded-[20px] lg:min-h-full"
                 referrerPolicy="no-referrer-when-downgrade"

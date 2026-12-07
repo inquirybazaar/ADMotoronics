@@ -64,17 +64,7 @@ const faqs = [
       </>
     ),
   },
-   {
-    q: "How do I choose the right electric motor for my application?",
-    a: (
-      <>
-        The right motor depends on factors such as <strong> power, speed, torque,
-        voltage, load, duty cycle, and mounting arrangement. </strong> Our technical
-        team can help you select a suitable motor based on your application
-        requirements.
-      </>
-    ),
-  },
+   
 ];
 
 export default function FAQ() {

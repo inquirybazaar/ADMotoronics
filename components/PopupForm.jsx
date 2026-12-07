@@ -76,7 +76,7 @@ export default function PopupForm({ isOpen, onClose }) {
         platform:
           window.location.hostname + window.location.pathname ||
           "AD Motoronics Popup Form",
-        platformEmail: "manishkumarstudent87@gmail.com",
+        platformEmail: "admotoronic@gmail.com",
         name: formData.name,
         phone: formData.phone,
         email: formData.email || "N/A",
@@ -302,6 +302,8 @@ export default function PopupForm({ isOpen, onClose }) {
                 type="tel"
                 name="phone"
                 placeholder="Your Phone Number *"
+                maxLength={10}
+                minLength={10}
                 value={formData.phone}
                 onChange={handleChange}
                 required

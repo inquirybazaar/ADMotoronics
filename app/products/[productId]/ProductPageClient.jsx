@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { categories } from "@/Data";
+import axios from "axios";
 import Image from "next/image";
 import Head from "next/head";
 import { redirect } from "next/navigation";
@@ -34,8 +35,63 @@ export default function ProductPage({ params }) {
   const [activeImage, setActiveImage] = useState(product.image[0]);
   const [zoom, setZoom] = useState(false);
   const [origin, setOrigin] = useState("50% 50%");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+  const [formLoading, setFormLoading] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [formSuccess, setFormSuccess] = useState(false);
   const pageRef = useRef(null);
   const imageFrameRef = useRef(null);
+
+  const handleFormChange = (event) => {
+    setFormData((current) => ({
+      ...current,
+      [event.target.name]: event.target.value,
+    }));
+  };
+
+  const handleFormSubmit = async (event) => {
+    event.preventDefault();
+
+    if (formLoading) return;
+
+    setFormLoading(true);
+    setFormError("");
+    setFormSuccess(false);
+
+    try {
+      const { data } = await axios.post("https://brandbnalo.com/api/form/add", {
+        platform: `${window.location.hostname}${window.location.pathname}`,
+        platformEmail: "admotoronic@gmail.com",
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        place: "N/A",
+        product: product.name,
+        message: formData.message || "N/A",
+      });
+
+      if (!data?.success) {
+        setFormError(data?.message || "Submission failed. Please try again.");
+        return;
+      }
+
+      setFormData({ name: "", email: "", phone: "", message: "" });
+      setFormSuccess(true);
+    } catch (submitError) {
+      console.error("Product inquiry submission error:", submitError);
+      setFormError(
+        submitError?.response?.data?.message ||
+          "Something went wrong. Please try again."
+      );
+    } finally {
+      setFormLoading(false);
+    }
+  };
 
   useEffect(() => {
     const page = pageRef.current;
@@ -623,25 +679,54 @@ export default function ProductPage({ params }) {
 
 
                 {/* Form Fields */}
-                <form className="space-y-4 p-5 sm:p-6">
+                <form
+                  onSubmit={handleFormSubmit}
+                  className="space-y-4 p-5 sm:p-6"
+                >
+                  {formError && (
+                    <p role="alert" className="text-sm text-red-600">
+                      {formError}
+                    </p>
+                  )}
+                  {formSuccess && (
+                    <p role="status" className="text-sm text-green-700">
+                      Your inquiry has been submitted successfully.
+                    </p>
+                  )}
 
                   <input
                     type="text"
+                    name="name"
                     placeholder="Your Name"
+                    value={formData.name}
+                    onChange={handleFormChange}
+                    autoComplete="name"
                     required
                     className="w-full h-[50px] rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-[#0752b5] focus:bg-white focus:ring-2 focus:ring-blue-100"
                   />
 
                   <input
                     type="email"
+                    name="email"
                     placeholder="Email Address"
+                    value={formData.email}
+                    onChange={handleFormChange}
+                    autoComplete="email"
                     required
                     className="w-full h-[50px] rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-[#0752b5] focus:bg-white focus:ring-2 focus:ring-blue-100"
                   />
 
                   <input
                     type="tel"
+                    name="phone"
                     placeholder="Phone Number"
+                    maxLength={10}
+                    minLength={10}
+                    pattern="[0-9]{10}"
+                    inputMode="numeric"
+                    value={formData.phone}
+                    onChange={handleFormChange}
+                    autoComplete="tel"
                     required
                     className="w-full h-[50px] rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-[#0752b5] focus:bg-white focus:ring-2 focus:ring-blue-100"
                   />
@@ -654,16 +739,20 @@ export default function ProductPage({ params }) {
                   />
 
                   <textarea
+                    name="message"
                     rows={4}
                     placeholder="Tell us your requirement..."
+                    value={formData.message}
+                    onChange={handleFormChange}
                     className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#0752b5] focus:bg-white focus:ring-2 focus:ring-blue-100"
                   />
 
                   <button
                     type="submit"
+                    disabled={formLoading}
                     className="group flex h-[52px] w-full items-center justify-center gap-3 rounded-lg bg-[#F58220] text-base font-bold text-white transition-all duration-300 hover:bg-[#0752b5] hover:shadow-lg"
                   >
-                    Send Inquiry
+                    {formLoading ? "Sending..." : "Send Inquiry"}
 
                     <ArrowRight
                       size={19}
@@ -690,10 +779,10 @@ export default function ProductPage({ params }) {
                       </p>
 
                       <a
-                        href="tel:+919876543210"
+                        href="tel:+919873933882"
                         className="text-base font-bold text-[#062B57] transition hover:text-[#F58220]"
                       >
-                        +91 98765 43210
+                        +91 9873933882
                       </a>
 
                     </div>

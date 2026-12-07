@@ -51,7 +51,7 @@ export default function FeaturedProductsSection() {
         platform:
           window.location.hostname + window.location.pathname ||
           "AD Motoronics Featured Products Form",
-        platformEmail: "manishkumarstudent87@gmail.com",
+        platformEmail: "admotoronic@gmail.com",
         name: formData.name,
         phone: formData.phone,
         email: formData.email || "N/A",
@@ -334,6 +334,8 @@ export default function FeaturedProductsSection() {
                       type="tel"
                       name="phone"
                       placeholder="Phone Number"
+                      maxLength={10}
+                minLength={10}
                       value={formData.phone}
                       onChange={handleChange}
                       required
