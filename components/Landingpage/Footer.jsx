@@ -90,14 +90,7 @@ export default function Footer() {
                   Products
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/products"
-                  className="transition hover:text-[#F58220]"
-                >
-                  Categories
-                </Link>
-              </li>
+              
               <li>
                 <Link
                   href="/blogs"
