@@ -1,14 +1,19 @@
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 import { serviceLocations } from "@/Data";
 import { categories } from "@/Data";
-import { client } from "@/lib/sanity";
-import { groq } from "next-sanity";
+import { connectDB } from "@/libs/db";
+import Blog from "@/models/Blog";
 
-// Function to fetch all blogs from Sanity
+// Fetch the same published blog records served by the public blogs API.
 async function getAllBlogs() {
-  const query = groq`*[_type=="blog"]{slug, date}`;
-  return client.fetch(query);
+  await connectDB();
+
+  return Blog.find({ publishDate: { $lte: new Date() } })
+    .select("slug publishDate createdAt")
+    .sort({ publishDate: -1, _id: -1 })
+    .lean();
 }
 
 export async function GET() {
@@ -27,7 +32,7 @@ export async function GET() {
     { loc: `${baseUrl}/about`, priority: 0.8, changefreq: "yearly" },
     { loc: `${baseUrl}/contact`, priority: 0.8, changefreq: "yearly" },
     { loc: `${baseUrl}/products`, priority: 0.8, changefreq: "yearly" },
-    { loc: `${baseUrl}/our-blogs`, priority: 0.9, changefreq: "weekly" },
+    { loc: `${baseUrl}/blogs`, priority: 0.9, changefreq: "weekly" },
   ]
     .map(
       (page) => `
@@ -84,32 +89,19 @@ export async function GET() {
     .map(
       (blog) => `
       <url>
-        <loc>${baseUrl}/blog/${blog.slug.current}</loc>
+        <loc>${baseUrl}/blogs/${encodeURIComponent(blog.slug)}</loc>
         <lastmod>${
-          blog.date ? new Date(blog.date).toISOString() : new Date().toISOString()
+          new Date(blog.publishDate || blog.createdAt || Date.now()).toISOString()
         }</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
       </url>
     `
     )
-    .join("");
+   
+ 
+  
 
-
-
-
-    const locationUrls = serviceLocations
-  .map(
-    (loc) => `
-      <url>
-        <loc>${baseUrl}${loc.href}</loc>
-        <lastmod>${new Date().toISOString()}</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-      </url>
-    `
-  )
-  .join("");
 
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -119,7 +111,7 @@ export async function GET() {
     ${categoryUrls}
     ${productUrls}
     ${blogUrls}
-    ${locationUrls}
+    
 
 
   </urlset>`;
