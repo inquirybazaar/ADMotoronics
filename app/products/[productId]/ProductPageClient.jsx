@@ -264,7 +264,7 @@ export default function ProductPage({ params }) {
 
       {/* HERO */}
 
-      <section className="relative h-[60vh] overflow-hidden">
+      <section className="relative min-h-[420px] overflow-hidden sm:min-h-[480px] lg:h-[60vh]">
 
         <Image
           src="/bghero.webp"
@@ -276,27 +276,27 @@ export default function ProductPage({ params }) {
 
         <div className="absolute inset-0 bg-[#062B57]/80" />
 
-        <div className="relative z-10 flex h-full items-center">
+        <div className="relative z-10 flex h-full items-center py-12 sm:py-16 lg:py-0">
 
-          <div className="max-w-7xl mx-auto px-6 w-full">
+          <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
 
             <span
               data-gsap="hero-eyebrow"
-              className="uppercase tracking-[4px] text-[#F58220] font-semibold"
+              className="text-xs font-semibold uppercase tracking-[2px] text-[#F58220] sm:text-sm sm:tracking-[4px]"
             >
               Premium Industrial Pump
             </span>
 
             <h1
               data-gsap="hero-title"
-              className="text-5xl lg:text-7xl font-extrabold text-white mt-5"
+              className="mt-4 text-3xl font-extrabold leading-tight text-white sm:mt-5 sm:text-5xl lg:text-7xl"
             >
               {product.name}
             </h1>
 
             <p
               data-gsap="hero-description"
-              className="text-xl text-blue-100 mt-8 max-w-2xl leading-9"
+              className="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:mt-8 sm:text-xl sm:leading-9"
             >
               High-performance Aluminium IE2 B3 three phase motor designed for reliable operation, energy efficiency and smooth performance across industrial applications.
             </p>
@@ -315,111 +315,239 @@ export default function ProductPage({ params }) {
           <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
 
             {/* LEFT - IMAGE GALLERY */}
-            <div
-              data-gsap="gallery"
-              className="lg:sticky lg:top-24 lg:self-start"
-            >
-              <div className="relative flex h-[430px] sm:h-[480px] lg:h-[520px] rounded-[28px] border border-slate-200 bg-white p-4 shadow-[0_12px_35px_rgba(16,43,76,0.12)]">
-                <div className="flex w-[86px] shrink-0 flex-col items-center justify-between px-1 py-2">
-                  <div className="flex w-full flex-col gap-3 overflow-y-auto">
-                    {product.image.map((img, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => selectImage(img)}
-                        className={`relative h-[72px] w-[72px] overflow-hidden rounded-xl border-2 bg-[#edf5fc] transition ${activeImage.src === img.src
-                            ? "border-[#F58220] shadow-[0_4px_12px_rgba(245,130,32,0.25)]"
-                            : "border-[#dbe6f2] hover:border-[#012463]"
-                          }`}
-                      >
-                        <Image
-                          src={img.src}
-                          fill
-                          alt={img.alt || product.name}
-                          className="object-contain p-1"
-                        />
-                      </button>
-                    ))}
-                  </div>
+           <div
+  data-gsap="gallery"
+  className="w-full min-w-0 lg:sticky lg:top-24 lg:self-start"
+>
+  <div
+    className="relative flex flex-col gap-3 rounded-[20px]
+    border border-slate-200 bg-white p-3
+    shadow-[0_12px_35px_rgba(16,43,76,0.12)]
+    sm:rounded-[28px] sm:p-4
+    lg:h-[520px] lg:flex-row lg:gap-0"
+  >
+    {/* ================= THUMBNAIL GALLERY ================= */}
 
-                  {product.image.length > 1 && (
-                    <button
-                      type="button"
-                      aria-label="Previous image"
-                      onClick={() => {
-                        const current = product.image.findIndex(
-                          (img) => img.src === activeImage.src
-                        );
-                        const previous =
-                          (current - 1 + product.image.length) %
-                          product.image.length;
-                        selectImage(product.image[previous]);
-                      }}
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#dce8f7] text-[#102b4c] transition hover:bg-[#012463] hover:text-white"
-                    >
-                      <ArrowRight size={20} className="rotate-180" />
-                    </button>
-                  )}
-                </div>
+    <div
+      className="order-2 flex w-full min-w-0 shrink-0
+      items-center gap-2
+      lg:order-1 lg:w-[86px] lg:flex-col
+      lg:justify-between lg:px-1 lg:py-2"
+    >
+      {/* Previous Button - Mobile */}
 
-                <div
-                  ref={imageFrameRef}
-                  className="relative min-w-0 flex-1  overflow-hidden rounded-[22px] bg-[#edf4fb]"
-                  onMouseMove={handleMove}
-                  onMouseEnter={() => setZoom(true)}
-                  onMouseLeave={() => setZoom(false)}
-                >
-                  <Image
-                    fill
-                    src={activeImage.src}
-                    alt={activeImage.alt}
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover p-5 transition-transform duration-300"
-                    style={{
-                      transformOrigin: origin,
-                      transform: zoom ? "scale(1.35)" : "scale(1)",
-                    }}
-                  />
-                </div>
+      {product.image.length > 1 && (
+        <button
+          type="button"
+          aria-label="Previous image"
+          onClick={() => {
+            const current = product.image.findIndex(
+              (img) => img.src === activeImage.src
+            );
 
-                {product.image.length > 1 && (
-                  <button
-                    type="button"
-                    aria-label="Next image"
-                    onClick={() => {
-                      const current = product.image.findIndex(
-                        (img) => img.src === activeImage.src
-                      );
-                      selectImage(
-                        product.image[(current + 1) % product.image.length]
-                      );
-                    }}
-                    className="absolute bottom-8 right-8 flex h-10 w-10 items-center justify-center rounded-full bg-[#dce8f7] text-[#102b4c] transition hover:bg-[#012463] hover:text-white"
-                  >
-                    <ArrowRight size={20} />
-                  </button>
-                )}
-              </div>
+            const previous =
+              (current - 1 + product.image.length) %
+              product.image.length;
 
-              <div className="mt-4 flex items-start gap-3 rounded-xl border border-blue-100 bg-white px-4 py-3 text-sm leading-6 text-slate-600 shadow-sm sm:text-base">
-                <Info
-                  size={20}
-                  className="mt-0.5 shrink-0 text-[#F58220]"
-                  aria-hidden="true"
-                />
-                <p>
-                  Actual ratings, dimensions, voltage, frequency, speed, and
-                  output power depend on the selected motor model.
-                </p>
-              </div>
-            </div>
+            selectImage(product.image[previous]);
+          }}
+          className="flex h-8 w-8 shrink-0 items-center
+          justify-center rounded-full bg-[#dce8f7]
+          text-[#102b4c] transition hover:bg-[#012463]
+          hover:text-white lg:hidden"
+        >
+          <ArrowRight size={17} className="rotate-180" />
+        </button>
+      )}
+
+      {/* Thumbnail Images */}
+
+      <div
+        className="flex min-w-0 flex-1 gap-2 overflow-x-auto
+        scroll-smooth py-1
+        [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
+        sm:gap-3
+        lg:w-full lg:flex-col lg:overflow-x-hidden
+        lg:overflow-y-auto lg:py-0"
+      >
+        {product.image.map((img, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`View product image ${i + 1}`}
+            aria-pressed={activeImage.src === img.src}
+            onClick={() => selectImage(img)}
+            className={`relative h-[60px] w-[60px] shrink-0
+              overflow-hidden rounded-xl border-2
+              bg-[#edf5fc] transition-all duration-300
+              sm:h-[72px] sm:w-[72px]
+              ${
+                activeImage.src === img.src
+                  ? "border-[#F58220] shadow-[0_4px_12px_rgba(245,130,32,0.25)]"
+                  : "border-[#dbe6f2] hover:border-[#012463]"
+              }`}
+          >
+            <Image
+              src={img.src}
+              fill
+              sizes="72px"
+              alt={img.alt || product.name}
+              className="object-contain p-1.5"
+            />
+          </button>
+        ))}
+      </div>
+
+      {/* Previous Button - Desktop */}
+
+      {product.image.length > 1 && (
+        <button
+          type="button"
+          aria-label="Previous image"
+          onClick={() => {
+            const current = product.image.findIndex(
+              (img) => img.src === activeImage.src
+            );
+
+            const previous =
+              (current - 1 + product.image.length) %
+              product.image.length;
+
+            selectImage(product.image[previous]);
+          }}
+          className="hidden h-10 w-10 shrink-0 items-center
+          justify-center rounded-full bg-[#dce8f7]
+          text-[#102b4c] transition hover:bg-[#012463]
+          hover:text-white lg:flex"
+        >
+          <ArrowRight size={20} className="rotate-180" />
+        </button>
+      )}
+
+      {/* Next Button - Mobile */}
+
+      {product.image.length > 1 && (
+        <button
+          type="button"
+          aria-label="Next image"
+          onClick={() => {
+            const current = product.image.findIndex(
+              (img) => img.src === activeImage.src
+            );
+
+            selectImage(
+              product.image[(current + 1) % product.image.length]
+            );
+          }}
+          className="flex h-8 w-8 shrink-0 items-center
+          justify-center rounded-full bg-[#dce8f7]
+          text-[#102b4c] transition hover:bg-[#012463]
+          hover:text-white lg:hidden"
+        >
+          <ArrowRight size={17} />
+        </button>
+      )}
+    </div>
+
+    {/* ================= MAIN PRODUCT IMAGE ================= */}
+
+    <div
+      ref={imageFrameRef}
+      className="relative order-1 aspect-square w-full min-w-0
+      overflow-hidden rounded-[16px] bg-[#edf4fb]
+      sm:aspect-auto sm:h-[430px] sm:rounded-[22px]
+      lg:order-2 lg:aspect-auto lg:h-full lg:w-auto lg:flex-1"
+      onMouseMove={handleMove}
+      onMouseEnter={() => {
+        if (window.matchMedia("(hover: hover)").matches) {
+          setZoom(true);
+        }
+      }}
+      onMouseLeave={() => setZoom(false)}
+    >
+      <Image
+        fill
+        src={activeImage.src}
+        alt={activeImage.alt || product.name}
+        sizes="(max-width: 1023px) 100vw, 50vw"
+        className="object-contain p-4 transition-transform
+        duration-300 sm:p-5"
+        style={{
+          transformOrigin: origin,
+          transform: zoom ? "scale(1.35)" : "scale(1)",
+        }}
+      />
+
+      {/* Image Counter - Mobile */}
+
+      {product.image.length > 1 && (
+        <div
+          className="absolute bottom-3 right-3 rounded-full
+          bg-white/90 px-3 py-1 text-xs font-medium
+          text-[#102b4c] shadow-sm backdrop-blur-sm lg:hidden"
+        >
+          {product.image.findIndex(
+            (img) => img.src === activeImage.src
+          ) + 1}
+          {" / "}
+          {product.image.length}
+        </div>
+      )}
+    </div>
+
+    {/* ================= NEXT BUTTON - DESKTOP ================= */}
+
+    {product.image.length > 1 && (
+      <button
+        type="button"
+        aria-label="Next image"
+        onClick={() => {
+          const current = product.image.findIndex(
+            (img) => img.src === activeImage.src
+          );
+
+          selectImage(
+            product.image[(current + 1) % product.image.length]
+          );
+        }}
+        className="absolute bottom-8 right-8 hidden h-10 w-10
+        items-center justify-center rounded-full
+        bg-[#dce8f7] text-[#102b4c] transition
+        hover:bg-[#012463] hover:text-white lg:flex"
+      >
+        <ArrowRight size={20} />
+      </button>
+    )}
+  </div>
+
+  {/* ================= PRODUCT INFORMATION ================= */}
+
+  <div
+    className="mt-3 flex items-start gap-2.5 rounded-xl
+    border border-blue-100 bg-white px-3 py-3
+    text-xs leading-relaxed text-slate-600 shadow-sm
+    sm:mt-4 sm:gap-3 sm:px-4 sm:text-sm sm:leading-6
+    lg:text-base"
+  >
+    <Info
+      size={20}
+      className="mt-0.5 shrink-0 text-[#F58220]"
+      aria-hidden="true"
+    />
+
+    <p>
+      Actual ratings, dimensions, voltage, frequency, speed, and
+      output power depend on the selected motor model.
+    </p>
+  </div>
+</div>
 
             {/* RIGHT - SPECIFICATIONS */}
             <div
               data-gsap="spec-panel"
               className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_12px_35px_rgba(16,43,76,0.10)]"
             >
-              <div className="flex items-center gap-4 bg-gradient-to-r from-[#012463] to-[#1d63bd] px-6 py-5 md:px-7">
+              <div className="flex items-center gap-3 bg-gradient-to-r from-[#012463] to-[#1d63bd] px-4 py-4 sm:gap-4 sm:px-6 sm:py-5 md:px-7">
                 <span
                   data-gsap="spec-icon"
                   className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F58220] text-white"
@@ -440,22 +568,22 @@ export default function ProductPage({ params }) {
                 </div>
               </div>
 
-              <div className="divide-y divide-slate-100 px-5 md:px-6">
+              <div className="divide-y divide-slate-100 px-3 sm:px-5 md:px-6">
                 {product.specs?.map((spec, index) => (
                   <div
                     key={index}
                     data-gsap="spec-row"
-                    className="grid grid-cols-[42%_58%] items-center gap-3 py-3.5 text-[13px] md:text-[14px]"
+                    className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-2 py-3.5 text-[13px] sm:gap-3 md:text-[14px]"
                   >
-                    <span className="font-bold text-[#102b4c]">{spec.label}</span>
-                    <span className="text-right font-medium leading-5 text-slate-600">
+                    <span className="break-words font-bold text-[#102b4c]">{spec.label}</span>
+                    <span className="break-words text-right font-medium leading-5 text-slate-600">
                       {spec.value}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="grid grid-cols-1 gap-3 border-t border-slate-100 p-5 sm:grid-cols-3 md:p-6">
+              <div className="grid grid-cols-1 gap-3 border-t border-slate-100 p-4 sm:p-5 md:grid-cols-3 md:p-6">
                 <button
                   type="button"
                   data-gsap="spec-action"
@@ -652,7 +780,7 @@ export default function ProductPage({ params }) {
               >
 
                 {/* Form Header */}
-                <div className="relative overflow-hidden bg-gradient-to-r from-[#073d87] to-[#0758b8] px-6 py-6">
+                <div className="relative overflow-hidden bg-gradient-to-r from-[#073d87] to-[#0758b8] px-4 py-5 sm:px-6 sm:py-6">
 
                   <div className="absolute -right-8 -top-10 h-32 w-32 rounded-full border-[18px] border-white/10" />
 

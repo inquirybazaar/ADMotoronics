@@ -28,7 +28,8 @@ export default function Navbar() {
   const [activeCategory, setActiveCategory] = useState(
     categories[0]?.id || null
   );
-  const [mobileCategory, setMobileCategory] = useState(null);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [expandedMobileCategory, setExpandedMobileCategory] = useState(null);
 
   const pathname = usePathname();
 
@@ -356,7 +357,13 @@ export default function Navbar() {
 
           {/* MOBILE MENU BUTTON */}
           <button
-            onClick={() => setMobileMenu(!mobileMenu)}
+            onClick={() => {
+              setMobileMenu(!mobileMenu);
+              if (mobileMenu) {
+                setMobileProductsOpen(false);
+                setExpandedMobileCategory(null);
+              }
+            }}
             className="lg:hidden w-11 h-11 flex items-center justify-center rounded-xl bg-slate-100 text-slate-800"
             aria-label="Toggle navigation menu"
           >
@@ -396,11 +403,14 @@ export default function Navbar() {
             <div>
 
               <button
-                onClick={() =>
-                  setMobileCategory(
-                    mobileCategory === "products" ? null : "products"
-                  )
-                }
+                type="button"
+                aria-expanded={mobileProductsOpen}
+                onClick={() => {
+                  setMobileProductsOpen(!mobileProductsOpen);
+                  if (mobileProductsOpen) {
+                    setExpandedMobileCategory(null);
+                  }
+                }}
                 className="w-full flex items-center justify-between p-3 rounded-lg font-medium text-slate-800 hover:bg-slate-50"
               >
                 Our Products
@@ -408,14 +418,14 @@ export default function Navbar() {
                 <ChevronDown
                   size={18}
                   className={`transition ${
-                    mobileCategory === "products" ? "rotate-180" : ""
+                    mobileProductsOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               <div
                 className={`grid transition-all duration-300 ${
-                  mobileCategory === "products"
+                  mobileProductsOpen
                     ? "grid-rows-[1fr]"
                     : "grid-rows-[0fr]"
                 }`}
@@ -430,31 +440,42 @@ export default function Navbar() {
                         className="rounded-xl bg-slate-50 overflow-hidden"
                       >
 
-                        <Link
-                        href="/categories/${a}"
+                        <button
+                          type="button"
+                          aria-expanded={expandedMobileCategory === category.id}
                           onClick={() =>
-                            setMobileCategory(
-                              mobileCategory === category.id
-                                ? "products"
-                                : category.id
+                            setExpandedMobileCategory((current) =>
+                              current === category.id ? null : category.id
                             )
                           }
-                          className="w-full flex items-center justify-between p-3 text-left text-sm font-semibold text-slate-700"
+                          className="flex w-full items-center justify-between p-3 text-left text-sm font-semibold text-slate-700"
                         >
                           {category.name}
 
                           <ChevronDown
                             size={16}
                             className={`transition ${
-                              mobileCategory === category.id
+                              expandedMobileCategory === category.id
                                 ? "rotate-180"
                                 : ""
                             }`}
                           />
-                        </Link>
+                        </button>
 
-                        {mobileCategory === category.id && (
+                        {expandedMobileCategory === category.id && (
                           <div className="px-3 pb-3 space-y-1">
+                            <Link
+                              href={`/categories/${category.id}`}
+                              onClick={() => {
+                                setMobileMenu(false);
+                                setMobileProductsOpen(false);
+                                setExpandedMobileCategory(null);
+                              }}
+                              className="flex items-center justify-between rounded-lg p-2.5 text-sm font-semibold text-[#0751b5] hover:bg-white"
+                            >
+                              View {category.name}
+                              <ArrowUpRight size={15} />
+                            </Link>
 
                             {category.products.map((product) => (
                               <Link
@@ -462,7 +483,8 @@ export default function Navbar() {
                                 href={`/products/${product.id}`}
                                 onClick={() => {
                                   setMobileMenu(false);
-                                  setMobileCategory(null);
+                                  setMobileProductsOpen(false);
+                                  setExpandedMobileCategory(null);
                                 }}
                                 className="flex items-center justify-between p-2.5 rounded-lg text-sm text-slate-600 hover:bg-white hover:text-[#9D090D]"
                               >
@@ -491,7 +513,7 @@ export default function Navbar() {
             </div>
 
             <Link
-              href="/blog"
+              href="/blogs"
               onClick={() => setMobileMenu(false)}
               className="block p-3 rounded-lg font-medium text-slate-800 hover:bg-slate-50"
             >
