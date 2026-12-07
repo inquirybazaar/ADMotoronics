@@ -46,7 +46,7 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-4">
             <Image
               src="/newlogo.png"
-              alt="AD Motoronics Logo"
+              alt="AD Motoronics electric motor logo"
               width={320}
               height={170}
               className="mb-6 h-auto w-[220px] rounded-sm bg-white"

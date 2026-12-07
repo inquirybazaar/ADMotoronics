@@ -176,7 +176,7 @@ export default function AboutPage() {
                 <div className="relative h-[340px] overflow-hidden rounded-[26px] bg-[#edf3f8] sm:h-[440px]">
                   <Image
                     src="/aboutimg1.webp"
-                    alt="Industrial electric motor from AD Motoronics"
+                    alt="AD Motoronics three phase electric motor manufacturer in India"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -247,187 +247,187 @@ export default function AboutPage() {
         </div>
       </section>
 
-     
-<section className="relative overflow-hidden bg-[#f4f8fc] py-6 sm:py-12">
 
-  {/* Background Decorations */}
-  <div className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-orange-100/70 blur-3xl" />
-  <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-blue-100/70 blur-3xl" />
+      <section className="relative overflow-hidden bg-[#f4f8fc] py-6 sm:py-12">
 
-  <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Background Decorations */}
+        <div className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-orange-100/70 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-blue-100/70 blur-3xl" />
 
-    {/* Section Heading */}
-    <Reveal>
-      <div className="mx-auto mb-10 max-w-3xl text-center">
-        <p className="text-sm font-bold uppercase tracking-[2px] text-[#ee8718]">
-          Our purpose
-        </p>
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
 
-        <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#102b4c] sm:text-4xl">
-          Guided by purpose,{" "}
-          <span className="text-[#012463]">built on trust</span>
-        </h2>
-      </div>
-    </Reveal>
-
-    <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-
-      {/* MISSION CARD */}
-      <Reveal>
-        <article className="group relative h-full overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-[0_18px_45px_rgba(16,43,76,0.08)] sm:p-10">
-
-          {/* Top Orange Line */}
-          <span className="absolute left-0 top-0 h-1.5 w-full bg-[#F58220]" />
-
-          {/* Decorative Gear SVG */}
-          <svg
-            className="pointer-events-none absolute -top-10 -right-10 z-0 h-56 w-56 rotate-12 text-[#F58220]/25 transition-transform duration-700 group-hover:rotate-45 group-hover:scale-110"
-            viewBox="0 0 200 200"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M85 8H115L120 25C126 27 132 29 137 33L154 25L175 46L167 63C171 69 173 75 175 81L192 86V116L175 121C173 127 171 133 167 138L175 155L154 176L137 168C132 172 126 174 120 176L115 193H85L80 176C74 174 68 172 63 168L46 176L25 155L33 138C29 133 27 127 25 121L8 116V86L25 81C27 75 29 69 33 63L25 46L46 25L63 33C68 29 74 27 80 25L85 8Z"
-              stroke="currentColor"
-              strokeWidth="7"
-              strokeLinejoin="round"
-            />
-            <circle
-              cx="100"
-              cy="101"
-              r="43"
-              stroke="currentColor"
-              strokeWidth="8"
-            />
-            <circle
-              cx="100"
-              cy="101"
-              r="17"
-              stroke="currentColor"
-              strokeWidth="7"
-            />
-          </svg>
-
-          {/* Mission Content */}
-          <div className="relative z-10">
-
-            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-[#F58220] transition group-hover:bg-[#F58220] group-hover:text-white">
-              <FiTarget size={28} />
-            </div>
-
-            <p className="text-sm font-bold uppercase tracking-[1.5px] text-[#ee8718]">
-              What we do
-            </p>
-
-            <h3 className="mt-2 text-3xl font-extrabold text-[#102b4c]">
-              Our Mission
-            </h3>
-
-            <div className="mt-5 space-y-4 text-base leading-7 text-slate-600">
-              <p>
-                Our goal is to be a name people trust when it comes to
-                making motors. We want to create products that solve
-                technical challenges and ensure our customers are
-                completely satisfied.
+          {/* Section Heading */}
+          <Reveal>
+            <div className="mx-auto mb-10 max-w-3xl text-center">
+              <p className="text-sm font-bold uppercase tracking-[2px] text-[#ee8718]">
+                Our purpose
               </p>
 
-              <p>
-                We continuously improve our products and services to meet
-                the evolving needs of industries and machine manufacturers,
-                delivering dependable solutions that support their success.
-              </p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#102b4c] sm:text-4xl">
+                Guided by purpose,{" "}
+                <span className="text-[#012463]">built on trust</span>
+              </h2>
             </div>
+          </Reveal>
 
-            <div className="mt-7 flex items-center gap-3 border-t border-slate-100 pt-5 text-sm font-bold text-[#102b4c]">
-              <span className="h-1 w-8 rounded-full bg-[#F58220]" />
-              Reliable engineering
-            </div>
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+
+            {/* MISSION CARD */}
+            <Reveal>
+              <article className="group relative h-full overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-[0_18px_45px_rgba(16,43,76,0.08)] sm:p-10">
+
+                {/* Top Orange Line */}
+                <span className="absolute left-0 top-0 h-1.5 w-full bg-[#F58220]" />
+
+                {/* Decorative Gear SVG */}
+                <svg
+                  className="pointer-events-none absolute -top-10 -right-10 z-0 h-56 w-56 rotate-12 text-[#F58220]/25 transition-transform duration-700 group-hover:rotate-45 group-hover:scale-110"
+                  viewBox="0 0 200 200"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M85 8H115L120 25C126 27 132 29 137 33L154 25L175 46L167 63C171 69 173 75 175 81L192 86V116L175 121C173 127 171 133 167 138L175 155L154 176L137 168C132 172 126 174 120 176L115 193H85L80 176C74 174 68 172 63 168L46 176L25 155L33 138C29 133 27 127 25 121L8 116V86L25 81C27 75 29 69 33 63L25 46L46 25L63 33C68 29 74 27 80 25L85 8Z"
+                    stroke="currentColor"
+                    strokeWidth="7"
+                    strokeLinejoin="round"
+                  />
+                  <circle
+                    cx="100"
+                    cy="101"
+                    r="43"
+                    stroke="currentColor"
+                    strokeWidth="8"
+                  />
+                  <circle
+                    cx="100"
+                    cy="101"
+                    r="17"
+                    stroke="currentColor"
+                    strokeWidth="7"
+                  />
+                </svg>
+
+                {/* Mission Content */}
+                <div className="relative z-10">
+
+                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-[#F58220] transition group-hover:bg-[#F58220] group-hover:text-white">
+                    <FiTarget size={28} />
+                  </div>
+
+                  <p className="text-sm font-bold uppercase tracking-[1.5px] text-[#ee8718]">
+                    What we do
+                  </p>
+
+                  <h3 className="mt-2 text-3xl font-extrabold text-[#102b4c]">
+                    Our Mission
+                  </h3>
+
+                  <div className="mt-5 space-y-4 text-base leading-7 text-slate-600">
+                    <p>
+                      Our goal is to be a name people trust when it comes to
+                      making motors. We want to create products that solve
+                      technical challenges and ensure our customers are
+                      completely satisfied.
+                    </p>
+
+                    <p>
+                      We continuously improve our products and services to meet
+                      the evolving needs of industries and machine manufacturers,
+                      delivering dependable solutions that support their success.
+                    </p>
+                  </div>
+
+                  <div className="mt-7 flex items-center gap-3 border-t border-slate-100 pt-5 text-sm font-bold text-[#102b4c]">
+                    <span className="h-1 w-8 rounded-full bg-[#F58220]" />
+                    Reliable engineering
+                  </div>
+
+                </div>
+              </article>
+            </Reveal>
+
+            {/* VISION CARD */}
+            <Reveal delay={0.12}>
+              <article className="group relative h-full overflow-hidden rounded-3xl bg-[#012463] p-7 text-white shadow-[0_18px_45px_rgba(16,43,76,0.18)] sm:p-10">
+
+                {/* Background Circle */}
+                <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#F58220]/10 transition-transform duration-500 group-hover:scale-110" />
+
+                {/* Decorative Gear SVG */}
+                <svg
+                  className="pointer-events-none absolute -top-10 -right-10 z-0 h-56 w-56 -rotate-12 text-[#60A5FA]/25 transition-transform duration-700 group-hover:-rotate-45 group-hover:scale-110"
+                  viewBox="0 0 200 200"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M85 8H115L120 25C126 27 132 29 137 33L154 25L175 46L167 63C171 69 173 75 175 81L192 86V116L175 121C173 127 171 133 167 138L175 155L154 176L137 168C132 172 126 174 120 176L115 193H85L80 176C74 174 68 172 63 168L46 176L25 155L33 138C29 133 27 127 25 121L8 116V86L25 81C27 75 29 69 33 63L25 46L46 25L63 33C68 29 74 27 80 25L85 8Z"
+                    stroke="currentColor"
+                    strokeWidth="7"
+                    strokeLinejoin="round"
+                  />
+                  <circle
+                    cx="100"
+                    cy="101"
+                    r="43"
+                    stroke="currentColor"
+                    strokeWidth="8"
+                  />
+                  <circle
+                    cx="100"
+                    cy="101"
+                    r="17"
+                    stroke="currentColor"
+                    strokeWidth="7"
+                  />
+                </svg>
+
+                {/* Vision Content */}
+                <div className="relative z-10">
+
+                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F58220] text-white">
+                    <BsEye size={27} />
+                  </div>
+
+                  <p className="text-sm font-bold uppercase tracking-[1.5px] text-orange-300">
+                    Where we&apos;re going
+                  </p>
+
+                  <h3 className="mt-2 text-3xl font-extrabold">
+                    Our Vision
+                  </h3>
+
+                  <div className="mt-5 space-y-4 text-base leading-7 text-blue-100">
+                    <p>
+                      Our goal is to make{" "}
+                      <strong className="text-white">AD Motoronics</strong> a
+                      recognized{" "}
+                      <strong className="text-orange-300">
+                        electric motor manufacturer in India
+                      </strong>
+                      .
+                    </p>
+
+                    <p>
+                      We want to be known for reliable products backed by
+                      engineering skills, consistent quality, and a commitment
+                      to customer satisfaction.
+                    </p>
+                  </div>
+
+                  <div className="mt-7 flex items-center gap-3 border-t border-white/15 pt-5 text-sm font-bold text-white">
+                    <span className="h-1 w-8 rounded-full bg-[#F58220]" />
+                    Building a better future
+                  </div>
+
+                </div>
+              </article>
+            </Reveal>
 
           </div>
-        </article>
-      </Reveal>
-
-      {/* VISION CARD */}
-      <Reveal delay={0.12}>
-        <article className="group relative h-full overflow-hidden rounded-3xl bg-[#012463] p-7 text-white shadow-[0_18px_45px_rgba(16,43,76,0.18)] sm:p-10">
-
-          {/* Background Circle */}
-          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#F58220]/10 transition-transform duration-500 group-hover:scale-110" />
-
-          {/* Decorative Gear SVG */}
-          <svg
-            className="pointer-events-none absolute -top-10 -right-10 z-0 h-56 w-56 -rotate-12 text-[#60A5FA]/25 transition-transform duration-700 group-hover:-rotate-45 group-hover:scale-110"
-            viewBox="0 0 200 200"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M85 8H115L120 25C126 27 132 29 137 33L154 25L175 46L167 63C171 69 173 75 175 81L192 86V116L175 121C173 127 171 133 167 138L175 155L154 176L137 168C132 172 126 174 120 176L115 193H85L80 176C74 174 68 172 63 168L46 176L25 155L33 138C29 133 27 127 25 121L8 116V86L25 81C27 75 29 69 33 63L25 46L46 25L63 33C68 29 74 27 80 25L85 8Z"
-              stroke="currentColor"
-              strokeWidth="7"
-              strokeLinejoin="round"
-            />
-            <circle
-              cx="100"
-              cy="101"
-              r="43"
-              stroke="currentColor"
-              strokeWidth="8"
-            />
-            <circle
-              cx="100"
-              cy="101"
-              r="17"
-              stroke="currentColor"
-              strokeWidth="7"
-            />
-          </svg>
-
-          {/* Vision Content */}
-          <div className="relative z-10">
-
-            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F58220] text-white">
-              <BsEye size={27} />
-            </div>
-
-            <p className="text-sm font-bold uppercase tracking-[1.5px] text-orange-300">
-              Where we&apos;re going
-            </p>
-
-            <h3 className="mt-2 text-3xl font-extrabold">
-              Our Vision
-            </h3>
-
-            <div className="mt-5 space-y-4 text-base leading-7 text-blue-100">
-              <p>
-                Our goal is to make{" "}
-                <strong className="text-white">AD Motoronics</strong> a
-                recognized{" "}
-                <strong className="text-orange-300">
-                  electric motor manufacturer in India
-                </strong>
-                .
-              </p>
-
-              <p>
-                We want to be known for reliable products backed by
-                engineering skills, consistent quality, and a commitment
-                to customer satisfaction.
-              </p>
-            </div>
-
-            <div className="mt-7 flex items-center gap-3 border-t border-white/15 pt-5 text-sm font-bold text-white">
-              <span className="h-1 w-8 rounded-full bg-[#F58220]" />
-              Building a better future
-            </div>
-
-          </div>
-        </article>
-      </Reveal>
-
-    </div>
-  </div>
-</section>
+        </div>
+      </section>
 
 
       <section className="relative overflow-hidden bg-white py-6 sm:py-12">
@@ -452,19 +452,17 @@ export default function AboutPage() {
             {expertise.map((item, index) => (
               <Reveal key={item.number} delay={index * 0.1}>
                 <article
-                  className={`group relative h-full overflow-hidden rounded-3xl border p-6 shadow-[0_14px_40px_rgba(16,43,76,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(16,43,76,0.13)] sm:p-8 ${
-                    index === 2
+                  className={`group relative h-full overflow-hidden rounded-3xl border p-6 shadow-[0_14px_40px_rgba(16,43,76,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(16,43,76,0.13)] sm:p-8 ${index === 2
                       ? "border-[#012463] bg-[#012463] text-white"
                       : "border-slate-200 bg-white text-[#102b4c]"
-                  }`}
+                    }`}
                 >
                   <span className="absolute left-0 top-0 h-1 w-full bg-[#F58220]" />
                   <span
-                    className={`flex h-12 w-12 items-center justify-center rounded-2xl text-sm font-extrabold ${
-                      index === 2
+                    className={`flex h-12 w-12 items-center justify-center rounded-2xl text-sm font-extrabold ${index === 2
                         ? "bg-[#F58220] text-white"
                         : "bg-orange-50 text-[#F58220]"
-                    }`}
+                      }`}
                   >
                     {item.number}
                   </span>
@@ -472,9 +470,8 @@ export default function AboutPage() {
                     {item.title}
                   </h3>
                   <p
-                    className={`mt-3 text-sm leading-6 ${
-                      index === 2 ? "text-blue-100" : "text-slate-600"
-                    }`}
+                    className={`mt-3 text-sm leading-6 ${index === 2 ? "text-blue-100" : "text-slate-600"
+                      }`}
                   >
                     {item.description}
                   </p>
@@ -482,9 +479,8 @@ export default function AboutPage() {
                     {item.points.map((point) => (
                       <li
                         key={point}
-                        className={`flex items-start gap-3 text-sm ${
-                          index === 2 ? "text-blue-100" : "text-slate-600"
-                        }`}
+                        className={`flex items-start gap-3 text-sm ${index === 2 ? "text-blue-100" : "text-slate-600"
+                          }`}
                       >
                         <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#F58220]" />
                         {point}

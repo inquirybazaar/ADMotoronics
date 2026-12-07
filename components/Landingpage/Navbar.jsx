@@ -97,7 +97,7 @@ export default function Navbar() {
               src="/newlogo.png"
               width={220}
               height={90}
-              alt="AD Motoronic"
+              alt="AD Motoronics electric motor logo"
               priority
               className="w-[155px] sm:w-[190px] h-auto object-contain"
             />

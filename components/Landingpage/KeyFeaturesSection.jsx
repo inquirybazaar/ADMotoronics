@@ -77,7 +77,7 @@ function AnimatedCounter({ value, delay = 0 }) {
 
 export default function KeyFeaturesSection({
   productImage = "/key.webp",
-  productAlt = "AD Motoronics industrial electric motor",
+  productAlt = "AD Motoronics industrial electric motor with cooling fins",
 }) {
   const prefersReducedMotion = useReducedMotion();
 

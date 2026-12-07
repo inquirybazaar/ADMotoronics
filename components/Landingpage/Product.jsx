@@ -92,7 +92,7 @@ export default function ProductSection() {
                     {image?.src ? (
                       <Image
                         src={image.src}
-                        alt={image.alt || product.name}
+                        alt={image.alt}
                         width={500}
                         height={500}
                         sizes="(max-width: 640px) 90vw, (max-width: 1280px) 45vw, 25vw"

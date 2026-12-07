@@ -77,7 +77,7 @@ export default function ContactPage() {
       console.error("Contact form submission error:", submitError);
       setError(
         submitError?.response?.data?.message ||
-          "Something went wrong. Please try again."
+        "Something went wrong. Please try again."
       );
     } finally {
       setLoading(false);
@@ -203,7 +203,8 @@ export default function ContactPage() {
                   height={100}
                   width={180}
                   src="/newlogo.png"
-                  alt="AD Motoronics"
+                  alt="AD Motoronics electric motor logo"
+
                   className="h-24 w-auto object-contain"
                 />
               </div>

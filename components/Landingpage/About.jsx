@@ -53,7 +53,16 @@ export default function AboutPreview() {
     },
   ];
 
-  const aboutImages = ["/products/ai-e2-b14.webp", "/products/ai-e2-b35.webp"];
+  const aboutImages = [
+    {
+      src: "/products/ai-e2-b14.webp",
+      alt: "Industrial electric motor for heavy-duty applications",
+    },
+    {
+      src: "/products/ai-e2-b35.webp",
+      alt: "Three phase electric motor for industrial machinery",
+    },
+  ];
 
   return (
     <section className="relative overflow-hidden bg-white py-12 sm:py-14 lg:py-16">
@@ -87,12 +96,12 @@ export default function AboutPreview() {
                 }}
                 className="w-full h-full"
               >
-                {aboutImages.map((img, index) => (
+                {aboutImages.map((image, index) => (
                   <SwiperSlide key={index}>
                     <div className="relative w-full h-full overflow-hidden">
                       <Image
-                        src={img}
-                        alt={`AD Motoronics industrial motor ${index + 1}`}
+                        src={image.src}
+                        alt={image.alt}
                         fill
                         priority={index === 0}
                         sizes="(max-width: 1024px) 100vw, 42vw"

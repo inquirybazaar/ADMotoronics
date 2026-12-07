@@ -164,7 +164,11 @@ export default function Hero() {
 
                     <Image
                       src={image}
-                      alt="AD Motoronics Electric Motor"
+                      alt={
+                        index === 0
+                          ? "AD Motoronics industrial electric motor manufacturer"
+                          : "Three phase industrial electric motor by AD Motoronics"
+                      }
                       width={820}
                       height={720}
                       priority={index === 0}

@@ -215,7 +215,7 @@ export default function FeaturedProductsSection() {
               >
                 <Image
                   src="/b.webp"
-                  alt="Industrial Electric Motors - AD Motoronics"
+                  alt="Industrial electric motors for manufacturing applications"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 60vw"

@@ -174,7 +174,7 @@ export const categories = [
         image: [
           {
             src: "/products/ai-b3.png",
-            alt: "Centrifugal Pump",
+            alt: "Aluminium IE2 B3 foot mounted three phase electric motor",
           },
         ],
       },
@@ -340,7 +340,7 @@ export const categories = [
         image: [
           {
             src: "/products/ai-e2-b3.webp",
-            alt: "Aluminium IE2 B5 Three Phase Motor",
+            alt: "Aluminium IE2 B5 flange mounted three phase electric motor",
           },
         ],
       },
@@ -501,7 +501,7 @@ export const categories = [
         image: [
           {
             src: "/products/ai-e2-b14.webp",
-            alt: "Aluminium IE2 B14 Three Phase Motor",
+            alt: "Aluminium IE2 B14 small flange mounted three phase electric motor",
           },
         ],
       },
@@ -667,7 +667,7 @@ export const categories = [
         image: [
           {
             src: "/products/ai-e2-b34.webp",
-            alt: "Aluminium IE2 B34 Three Phase Motor",
+            alt: "Aluminium IE2 B34 foot and small flange mounted electric motor",
           },
         ],
       },
@@ -829,7 +829,7 @@ export const categories = [
         image: [
           {
             src: "/products/ai-e2-b35.webp",
-            alt: "Aluminium IE2 B35 Three Phase Motor",
+            alt: "Aluminium IE2 B35 foot and large flange mounted electric motor",
           },
         ],
       },
@@ -986,7 +986,7 @@ export const categories = [
         image: [
           {
             src: "/products/ai-e3-b3.webp",
-            alt: "Aluminium IE3 B3 Three Phase Motor by AD Motoronics",
+            alt: "Aluminium IE3 B3 foot mounted energy efficient electric motor",
           },
         ],
       },
@@ -1126,7 +1126,7 @@ export const categories = [
         image: [
           {
             src: "/products/ai-e3-b5.webp",
-            alt: "Aluminium IE3 B5 Three Phase Motor by AD Motoronics",
+            alt: "Aluminium IE3 B5 flange mounted energy efficient electric motor",
           },
         ],
       },
@@ -1266,7 +1266,7 @@ export const categories = [
         image: [
           {
             src: "/products/ai-e3-b14.webp",
-            alt: "Aluminium IE3 B14 Three Phase Motor by AD Motoronics with small flange mounting"
+            alt: "Aluminium IE3 B14 small flange mounted electric motor"
           }
         ]
       },
@@ -1404,7 +1404,7 @@ export const categories = [
         image: [
           {
             src: "/products/ai-e3-b34.webp",
-            alt: "Aluminium IE3 B34 Three Phase Motor by AD Motoronics with combined foot and small flange mounting"
+            alt: "Aluminium IE3 B34 foot and small flange mounted electric motor"
           }
         ]
       }
@@ -1542,7 +1542,7 @@ export const categories = [
         image: [
           {
             src: "/products/ai-e3-b35.webp",
-            alt: "Aluminium IE3 B35 Three Phase Motor by AD Motoronics with combined foot and large flange mounting"
+            alt: "Aluminium IE3 B35 foot and large flange mounted electric motor"
           }
         ]
       }
@@ -1682,7 +1682,7 @@ export const categories = [
         image: [
           {
             src: "/products/ci-e2-b3.webp",
-            alt: "Casting Iron IE2 B3 Foot Mounted Three Phase Motor by AD Motoronics",
+            alt: "Cast Iron IE2 B3 foot mounted three phase electric motor",
           },
         ],
       },
@@ -1804,7 +1804,7 @@ export const categories = [
         image: [
           {
             src: "/products/ci-e2-b5.webp",
-            alt: "Cast Iron IE2 B5 Flange Mounted Three Phase Motor by AD Motoronics",
+            alt: "Cast Iron IE2 B5 flange mounted three phase electric motor",
           },
         ],
       },
@@ -1941,7 +1941,7 @@ export const categories = [
         image: [
           {
             src: "/products/ci-e2-b14.webp",
-            alt: "Cast Iron IE2 B14 Small Flange Mounted Three Phase Motor by AD Motoronics",
+            alt: "Cast Iron IE2 B14 small flange mounted electric motor",
           },
         ],
       }
@@ -2076,7 +2076,7 @@ export const categories = [
         image: [
           {
             src: "/products/ci-e2-b34.webp",
-            alt: "Cast Iron IE2 B34 Foot and Small Flange Mounted Three Phase Motor by AD Motoronics",
+            alt: "Cast Iron IE2 B34 foot and small flange mounted electric motor",
           },
         ],
       },
@@ -2209,7 +2209,7 @@ export const categories = [
         image: [
           {
             src: "/products/ci-e2-b35.webp",
-            alt: "Cast Iron IE2 B35 Foot and Large Flange Mounted Three Phase Motor by AD Motoronics",
+            alt: "Cast Iron IE2 B35 foot and large flange mounted electric motor",
           },
         ],
       }
@@ -2360,7 +2360,7 @@ export const categories = [
         image: [
           {
             src: "/products/ci-e3-b3.webp",
-            alt: "Cast Iron IE3 B3 Foot Mounted Three Phase Motor by AD Motoronics",
+            alt: "Cast Iron IE3 B3 foot mounted three phase electric motor",
           },
         ],
       },
@@ -2499,7 +2499,7 @@ export const categories = [
         image: [
           {
             src: "/products/ci-e3-b5.png",
-            alt: "Cast Iron IE3 B5 Three Phase Motor by AD Motoronics",
+            alt: "Cast Iron IE3 B5 flange mounted three phase electric motor",
           },
         ],
       },
@@ -2639,7 +2639,7 @@ export const categories = [
         image: [
           {
             src: "/products/ci-e3-b14.webp",
-            alt: "Cast Iron IE3 B14 Three Phase Motor by AD Motoronics",
+            alt: "Cast Iron IE3 B14 small flange mounted electric motor",
           },
         ],
       }
@@ -2779,7 +2779,7 @@ export const categories = [
         image: [
           {
             src: "/products/ci-e3-b34.webp",
-            alt: "Cast Iron IE3 B34 Three Phase Motor by AD Motoronics",
+            alt: "Cast Iron IE3 B34 foot and small flange mounted electric motor",
           },
         ],
       }
@@ -2919,7 +2919,7 @@ export const categories = [
         image: [
           {
             src: "/products/ci-e3-b35.webp",
-            alt: "Cast Iron IE3 B35 Three Phase Motor by AD Motoronics",
+            alt: "Cast Iron IE3 B35 foot and large flange mounted electric motor",
           },
         ],
       },
@@ -3093,7 +3093,7 @@ export const categories = [
         image: [
           {
             src: "/products/brake-b3.webp",
-            alt: "Aluminium IE2 B3 Three Phase Brake Motor by AD Motoronics with aluminium housing, foot mounting, and electromagnetic braking"
+            alt: "Aluminium IE2 B3 foot mounted three phase brake motor"
           }
         ]
       },
@@ -3236,7 +3236,7 @@ export const categories = [
         image: [
           {
             src: "/products/brake-b5.webp",
-            alt: "Aluminium IE2 B5 Three Phase Brake Motor by AD Motoronics with large flange mounting and integrated electromagnetic brake"
+            alt: "Aluminium IE2 B5 flange mounted three phase brake motor"
           }
         ]
       },
@@ -3380,7 +3380,7 @@ export const categories = [
         image: [
           {
             src: "/products/break-b14.webp",
-            alt: "Aluminium IE2 B14 Three Phase Brake Motor by AD Motoronics with small flange mounting and integrated electromagnetic brake"
+            alt: "Aluminium IE2 B14 small flange mounted three phase brake motor"
           }
         ]
       }
@@ -3520,7 +3520,7 @@ export const categories = [
         image: [
           {
             src: "/products/beaking-b34.webp",
-            alt: "Aluminium IE2 B34 Three Phase Brake Motor by AD Motoronics"
+            alt: "Aluminium IE2 B34 foot and small flange mounted brake motor"
           }
         ]
       },
@@ -3661,7 +3661,7 @@ export const categories = [
         image: [
           {
             src: "/products/breaking-b35.webp",
-            alt: "Aluminium IE2 B35 Three Phase Brake Motor by AD Motoronics"
+            alt: "Aluminium IE2 B35 foot and large flange mounted brake motor"
           }
         ]
       }

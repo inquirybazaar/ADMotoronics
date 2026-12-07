@@ -298,9 +298,7 @@ export default function ProductPage({ params }) {
               data-gsap="hero-description"
               className="text-xl text-blue-100 mt-8 max-w-2xl leading-9"
             >
-              Premium quality industrial water pumps engineered for reliable
-              performance, energy efficiency and long operational life for
-              residential, commercial and industrial applications.
+              High-performance Aluminium IE2 B3 three phase motor designed for reliable operation, energy efficiency and smooth performance across industrial applications.
             </p>
 
           </div>
