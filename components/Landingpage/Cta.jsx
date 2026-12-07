@@ -29,20 +29,20 @@ export default function CTASection() {
 
       {/* Content */}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
 
-        <div className="flex items-center justify-center min-h-[420px]">
+        <div className="flex min-h-[420px] items-center justify-center py-14 sm:py-12">
 
-          <div className="text-center">
+          <div className="mx-auto max-w-4xl text-center">
 
-            <span className="uppercase tracking-[2px] text-gray-200 text-sm md:text-base font-medium">
+            <span className="text-xs font-medium uppercase leading-5 tracking-[1.5px] text-gray-200 sm:text-sm sm:tracking-[2px] md:text-base">
               GENERATING MORE VALUE AT EVERY LEVEL AND BUILDING A BETTER WORLD FOR EVERYONE
             </span>
 
-            <h2 className="mt-8 text-white font-light leading-tight text-4xl md:text-6xl ">
+            <h2 className="mt-5 text-3xl font-light leading-tight text-white sm:mt-8 sm:text-4xl md:text-6xl">
 
               Looking for a quality and affordable
-              <br />
+              <br className="hidden sm:block" />
 
               services for{" "}
 
@@ -52,18 +52,18 @@ export default function CTASection() {
 
             </h2>
 
-            <div className="mt-14 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-14 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <button
                 type="button"
                 onClick={openQuoteForm}
-                className="rounded-full bg-[#F58220] px-6 py-3 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#e66e0d]"
+                className="rounded-full bg-[#F58220] px-6 py-3 text-base font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#e66e0d] sm:text-lg"
               >
                 Get a Quote
               </button>
 
               <a
                 href="tel:+919873933882"
-                className="inline-flex rounded-full items-center gap-2 rounded border border-white/60 px-6 py-3 text-lg font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/60 px-6 py-3 text-base font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-white/10 sm:text-lg"
               >
                 <Phone size={19} />
                 Call Us
@@ -75,7 +75,7 @@ export default function CTASection() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex rounded-full items-center gap-2 rounded bg-[#25D366] px-6 py-3 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#1fb95a]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-base font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#1fb95a] sm:text-lg"
               >
                 <FaWhatsapp size={25} />
                 WhatsApp

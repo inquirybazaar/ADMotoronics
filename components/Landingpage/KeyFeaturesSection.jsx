@@ -100,7 +100,7 @@ export default function KeyFeaturesSection({
   return (
     <section
       id="key-features"
-      className="relative isolate overflow-hidden bg-[#f8f9fc] py-6 sm:py-12"
+      className="relative isolate overflow-hidden bg-[#f8f9fc] py-10 sm:py-12"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[550px] w-[550px] rounded-full border border-[#e7edf5] opacity-70" />
@@ -266,7 +266,7 @@ export default function KeyFeaturesSection({
               delay: 0.2,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative z-10 mx-auto mt-8 flex w-full  items-center justify-center lg:mt-[0px]"
+            className="relative z-10 mx-auto mt-8 flex w-full min-w-0 items-center justify-center lg:mt-[0px]"
           >
             {/* Decorative rings */}
             <div className="pointer-events-none absolute left-1/2 top-[55%] h-[180px] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-[#f2a02a]/40 sm:h-[250px]" />
@@ -289,7 +289,7 @@ export default function KeyFeaturesSection({
                       transition: { duration: 0.45 },
                     }
               }
-              className="relative z-10 h-70 w-[90%] scale-110  object-cover drop-shadow-[0_20px_20px_rgba(20,43,66,0.13)] sm:w-[100%] "
+              className="relative z-10 h-auto w-full max-w-[360px] object-contain drop-shadow-[0_20px_20px_rgba(20,43,66,0.13)] sm:max-w-[600px] lg:max-w-[900px]"
             />
           </motion.div>
 

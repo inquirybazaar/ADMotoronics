@@ -59,21 +59,21 @@ export default function IndustriesSection() {
   ];
 
   return (
-    <section className="py-10 bg-[#F7F9FC] overflow-hidden">
-      <div className="w-full mx-auto px-18">
+    <section className="overflow-hidden bg-[#F7F9FC] py-8 sm:py-10">
+      <div className="mx-auto w-full max-w-[1450px] px-4 sm:px-6 lg:px-12">
 
-        <div className="text-center mb-10">
+        <div className="mb-8 text-center sm:mb-10">
 
-          <span className="text-[#F58220] uppercase tracking-[4px] font-semibold">
+          <span className="text-sm font-semibold uppercase tracking-[2px] text-[#F58220] sm:text-base sm:tracking-[4px]">
             Industries We Serve
           </span>
 
-          <h2 className="mt-4 text-5xl font-black text-black">
+          <h2 className="mx-auto mt-4 max-w-4xl text-3xl font-black leading-tight text-black sm:text-4xl lg:text-5xl">
             Electric Motor Solutions
-            <span className="text-[#012463]"> for Every Industry</span>
+            <span className="block text-[#012463]">for Every Industry</span>
           </h2>
 
-          <p className="mt-6 max-w-3xl mx-auto text-gray-600 text-lg ">
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-gray-600 sm:mt-6 sm:text-lg sm:leading-8">
            <strong>AD Motoronics</strong> provides <strong> high-quality electric motors and power transmission solutions</strong> designed for efficient performance, reliable operation, and long service life across diverse industrial applications.
           </p>
 
@@ -90,10 +90,12 @@ export default function IndustriesSection() {
          
           breakpoints={{
             0: {
-              slidesPerView: 1.2,
+              slidesPerView: 1.08,
+              spaceBetween: 16,
             },
             640: {
               slidesPerView: 2,
+              spaceBetween: 20,
             },
             1024: {
               slidesPerView: 3,
@@ -105,7 +107,7 @@ export default function IndustriesSection() {
         >
           {industries.map((item, index) => (
             <SwiperSlide key={index}>
-              <div className="group relative overflow-hidden rounded-2xl shadow-xl h-[430px] cursor-pointer">
+              <div className="group relative h-[350px] cursor-pointer overflow-hidden rounded-2xl shadow-xl sm:h-[390px] lg:h-[430px]">
 
                 <Image
                   src={item.image}
@@ -116,13 +118,13 @@ export default function IndustriesSection() {
 
                 <div className="absolute inset-0 bg-gradient-to-t from-[#08254F] via-[#08254F]/40 to-transparent" />
 
-                <div className="absolute bottom-8 left-8 right-8">
+                <div className="absolute bottom-6 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-8">
 
-                  <div className="w-16 h-16 rounded-xl bg-[#012463] text-white flex items-center justify-center text-3xl mb-6 group-hover:rotate-12 transition">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#012463] text-2xl text-white transition group-hover:rotate-12 sm:mb-6 sm:h-16 sm:w-16 sm:text-3xl">
                     {item.icon}
                   </div>
 
-                  <h3 className="text-white text-3xl font-bold">
+                  <h3 className="text-2xl font-bold text-white sm:text-3xl">
                     {item.title}
                   </h3>
 

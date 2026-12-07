@@ -26,7 +26,7 @@ export default function Hero() {
   return (
     <section
       style={{ backgroundImage: "url('/bghero.jpg')" }}
-      className="relative h-screen md:h-[95vh]  overflow-hidden bg-cover bg-center"
+      className="relative min-h-screen overflow-hidden bg-cover bg-center"
     >
       {/* ================= OVERLAY ================= */}
 
@@ -40,14 +40,14 @@ export default function Hero() {
 
       {/* ================= ROTATING RINGS ================= */}
 
-      <div className="absolute right-20 top-1/2 -translate-y-1/2 w-[650px] h-[650px] rounded-full border border-orange-500/60 animate-spin [animation-duration:40s]" />
+      <div className="absolute right-20 top-1/2 hidden h-[650px] w-[650px] -translate-y-1/2 rounded-full border border-orange-500/60 animate-spin [animation-duration:40s] lg:block" />
 
-      <div className="absolute right-40 top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full border border-white/30 animate-spin [animation-duration:30s] [animation-direction:reverse]" />
+      <div className="absolute right-40 top-1/2 hidden h-[520px] w-[520px] -translate-y-1/2 rounded-full border border-white/30 animate-spin [animation-duration:30s] [animation-direction:reverse] lg:block" />
 
       {/* ================= MAIN CONTENT ================= */}
 
-      <div className="relative z-20 max-w-7xl mx-auto px-6 min-h-screen flex items-center">
-        <div className="grid lg:grid-cols-2 gap-16 items-center w-full">
+      <div className="relative z-20 mx-auto flex min-h-screen max-w-7xl items-center px-4 py-16 sm:px-6 sm:py-20 lg:py-12">
+        <div className="grid w-full grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
 
           {/* ================= LEFT ================= */}
 
@@ -55,19 +55,19 @@ export default function Hero() {
 
             {/* Heading + Description */}
 
-            <div className="mt-8 animate-[fade_.6s_ease]">
+            <div className="animate-[fade_.6s_ease]">
 
-              <h1 className="text-5xl md:text-5xl font-bold leading-tight">
+              <h1 className="text-3xl font-bold leading-tight sm:text-5xl">
                 High-Performance Electric Motors for Every Industrial Need
               </h1>
 
-              <p className="mt-8 text-lg  text-white max-w-xl">
+              <p className="mt-5 max-w-xl text-base leading-7 text-white sm:mt-8 sm:text-lg sm:leading-8">
                 At AD Motoronics, we deliver dependable, energy-efficient
                 electric motors engineered for powerful performance, long
                 service life, and demanding industrial applications.
               </p>
 
-              <p className="mt-6 text-base font-semibold tracking-wide text-[#F58220]">
+              <p className="mt-5 text-sm font-semibold tracking-wide text-[#F58220] sm:mt-6 sm:text-base">
                 Power • Precision • Performance
               </p>
 
@@ -75,12 +75,12 @@ export default function Hero() {
 
             {/* ================= CTA ================= */}
 
-            <div className="flex flex-wrap gap-3 mt-12">
+            <div className="mt-8 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:flex-wrap">
 
               <button
                 type="button"
                 onClick={openQuoteForm}
-                className="group px-5 py-3 bg-[#F58220] rounded-lg text-white font-semibold text-lg shadow-[0_25px_50px_rgba(0,160,255,.35)] hover:scale-105 transition"
+                className="group flex justify-center rounded-lg bg-[#F58220] px-5 py-3 text-base font-semibold text-white shadow-[0_25px_50px_rgba(0,160,255,.35)] transition hover:scale-105 sm:text-lg"
               >
 
                 <span className="flex items-center gap-3">
@@ -91,7 +91,7 @@ export default function Hero() {
 
               </button>
 
-              <button className="px-9 py-5 rounded-lg border border-white/20 bg-orange-600/10 backdrop-blur-xl font-semibold text-lg hover:bg-white/20 transition">
+              <button type="button" className="flex justify-center rounded-lg border border-white/20 bg-orange-600/10 px-5 py-3 text-base font-semibold backdrop-blur-xl transition hover:bg-white/20 sm:px-7 sm:py-4 sm:text-lg">
 
                 <span className="flex items-center gap-3">
                   Download Catalogue
@@ -105,7 +105,7 @@ export default function Hero() {
 
             {/* ================= TRUST ================= */}
 
-            <div className="flex flex-wrap gap-8 mt-12">
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm sm:mt-12 sm:gap-8 sm:text-base">
 
               <div className="flex items-center gap-3">
 
@@ -133,11 +133,11 @@ export default function Hero() {
 
           {/* ================= RIGHT ================= */}
 
-          <div className="relative flex items-center justify-center">
+          <div className="relative flex min-w-0 items-center justify-center">
 
             {/* Glow */}
 
-            <div className="absolute w-[700px] h-[700px] rounded-full bg-cyan-400/20 blur-[140px]" />
+            <div className="absolute h-[320px] w-[320px] rounded-full bg-cyan-400/20 blur-[100px] sm:h-[500px] sm:w-[500px] lg:h-[700px] lg:w-[700px] lg:blur-[140px]" />
 
             {/* ================= IMAGE SLIDER ================= */}
 
@@ -153,7 +153,7 @@ export default function Hero() {
                 delay: 4500,
                 disableOnInteraction: false,
               }}
-              className="w-full"
+              className="w-full min-w-0"
             >
 
               {images.map((image, index) => (
@@ -172,7 +172,7 @@ export default function Hero() {
                       width={820}
                       height={720}
                       priority={index === 0}
-                      className="relative z-20 w-full max-w-[720px] object-contain drop-shadow-[0_45px_70px_rgba(0,0,0,.55)] animate-[float_5s_ease-in-out_infinite]"
+                      className="relative z-20 h-auto w-full max-w-[720px] object-contain drop-shadow-[0_25px_40px_rgba(0,0,0,.45)] animate-[float_5s_ease-in-out_infinite] sm:drop-shadow-[0_45px_70px_rgba(0,0,0,.55)]"
                     />
 
                   </div>
@@ -185,21 +185,21 @@ export default function Hero() {
 
             {/* ================= COPPER CARD ================= */}
 
-            <div className="absolute left-8 bottom-1 z-30">
+            <div className="absolute bottom-2 left-2 z-30 w-[calc(50%_-_0.5rem)] max-w-60 sm:bottom-1 sm:left-8 sm:w-60">
 
-              <div className="bg-white shadow-2xl p-6 w-60">
+              <div className="bg-white p-2.5 shadow-2xl sm:p-6">
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
 
-                  <BsGear className="text-3xl text-[#F58220]" />
+                  <BsGear className="shrink-0 text-2xl text-[#F58220] sm:text-3xl" />
 
                   <div>
 
-                    <h4 className="font-bold text-slate-800">
+                    <h4 className="text-xs font-bold text-slate-800 sm:text-base">
                       100% Copper
                     </h4>
 
-                    <p className="text-sm text-slate-500">
+                    <p className="text-[10px] leading-4 text-slate-500 sm:text-sm sm:leading-normal">
                       Winding Technology
                     </p>
 
@@ -213,21 +213,21 @@ export default function Hero() {
 
             {/* ================= PROTECTION CARD ================= */}
 
-            <div className="absolute right-8 bottom-5 z-30">
+            <div className="absolute bottom-2 right-2 z-30 w-[calc(50%_-_0.5rem)] max-w-60 sm:bottom-5 sm:right-8 sm:w-60">
 
-              <div className="bg-[#012463] text-white shadow-2xl p-6 w-60">
+              <div className="bg-[#012463] p-2.5 text-white shadow-2xl sm:p-6">
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
 
-                  <BsLightningCharge className="text-3xl animate-pulse" />
+                  <BsLightningCharge className="shrink-0 animate-pulse text-2xl sm:text-3xl" />
 
                   <div>
 
-                    <h4 className="font-bold">
+                    <h4 className="text-xs font-bold sm:text-base">
                       IP55 Protection
                     </h4>
 
-                    <p className="text-sm text-cyan-100">
+                    <p className="text-[10px] leading-4 text-cyan-100 sm:text-sm sm:leading-normal">
                       Industrial Grade Build
                     </p>
 
@@ -248,9 +248,9 @@ export default function Hero() {
 
       <div className="absolute left-0 top-0 w-full h-full pointer-events-none">
 
-        <div className="absolute top-24 left-20 w-40 h-px bg-gradient-to-r from-cyan-400 to-transparent opacity-40" />
+        <div className="absolute left-20 top-24 hidden h-px w-40 bg-gradient-to-r from-cyan-400 to-transparent opacity-40 sm:block" />
 
-        <div className="absolute bottom-40 right-20 w-56 h-px bg-gradient-to-l from-cyan-400 to-transparent opacity-40" />
+        <div className="absolute bottom-40 right-20 hidden h-px w-56 bg-gradient-to-l from-cyan-400 to-transparent opacity-40 sm:block" />
 
       </div>
 
