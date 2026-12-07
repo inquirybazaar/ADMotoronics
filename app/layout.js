@@ -21,7 +21,7 @@ const poppins = Poppins({
 export const metadata = {
   title: "Electric Motor Manufacturer in India | AD Motoronics",
   description:
-    "AD Motoronics is a trusted electric motor manufacturer in India offering industrial electric motors, AC motors, three phase motor, reliable motor solutions.",
+    "AD Motoronics is an electric motor manufacturer in India offering reliable IE2, IE3, aluminium and cast iron three phase motors for industrial applications.",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",

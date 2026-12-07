@@ -1,8 +1,8 @@
 import AboutClient from "./AboutClient";
 
 export const metadata = {
-  title: "About Us – Leading Garbage Bag Manufacturer | Sangam Plastic Industries",
-  description: "Learn more about Sangam Plastic Industries – a trusted manufacturer and bulk supplier of premium quality garbage bags, committed to sustainable waste management and customer satisfaction.",
+  title: "About AD Motoronics | Electric Motor Manufacturer",
+  description: "Learn about AD Motoronics, an electric motor manufacturer in India offering reliable industrial motors, engineering expertise and quality-focused solutions.",
 };
 
 export default function AboutUsPage() {

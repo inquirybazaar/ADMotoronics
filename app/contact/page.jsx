@@ -1,9 +1,9 @@
 import ContactClient from "./ContactClient";
 
-// export const metadata = {
-//   title: "Contact Us – Get in Touch | Sangam Plastic Industries",
-//   description: "Contact Sangam Plastic Industries for enquiries about premium quality garbage bags, waste management solutions, bulk orders and customer support. We're here to help!",
-// };
+export const metadata = {
+  title: "Contact Now Trusted Electric  Motor Manufacturer | AD Motoronics",
+  description: "Contact AD Motoronics for industrial electric motors, three phase motors, product specifications, pricing and technical assistance across India.",
+};
 
 export default function BlogsPage() {
   return <ContactClient />;
