@@ -156,15 +156,6 @@ export default function ProductPage({ params }) {
         ease: "power3.out",
       });
 
-      gsap.from("[data-gsap='spec-action']", {
-        y: 16,
-        autoAlpha: 0,
-        duration: 0.45,
-        delay: 0.8,
-        stagger: 0.1,
-        ease: "power2.out",
-      });
-
       gsap.utils.toArray("[data-gsap='description-item']").forEach((element) => {
         gsap.from(element, {
           y: 20,
@@ -586,7 +577,6 @@ export default function ProductPage({ params }) {
               <div className="grid grid-cols-1 gap-3 border-t border-slate-100 p-4 sm:p-5 md:grid-cols-3 md:p-6">
                 <button
                   type="button"
-                  data-gsap="spec-action"
                   onClick={openQuoteForm}
                   className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#012463] px-4 font-bold text-white transition hover:bg-[#012463]"
                 >
@@ -595,7 +585,6 @@ export default function ProductPage({ params }) {
                 </button>
 
                 <a
-                  data-gsap="spec-action"
                   href={`https://wa.me/919873933882?text=${encodeURIComponent(
                     `Hello, I'm interested in ${product.name}`
                   )}`}
@@ -608,7 +597,6 @@ export default function ProductPage({ params }) {
                 </a>
 
                 <a
-                  data-gsap="spec-action"
                   href="/catalogue.pdf"
                   download
                   className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border-2 border-[#012463] px-4 font-bold text-[#012463] transition hover:bg-[#012463] hover:text-white"
