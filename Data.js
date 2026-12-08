@@ -20,7 +20,7 @@ export const categories = [
         description: [
           {
             type: "h2",
-            text: "Product Overview – Centrifugal Pumps",
+            text: "Product Overview – Aluminium IE2 B3 Three Phase Motor",
           },
           {
             type: "ul",
@@ -85,7 +85,7 @@ export const categories = [
 
           {
             type: "h2",
-            text: "Why Choose Our Centrifugal Pumps?",
+            text: "Why Choose AI IE2 - B3 Motor Three Phase Motor ?",
           },
           {
             type: "ul",
@@ -120,10 +120,7 @@ export const categories = [
         ],
 
         specs: [
-          {
-            label: "Product Name",
-            value: "Aluminium IE2 B3 Three Phase Motor",
-          },
+        
 
           {
             label: "Motor Type",
@@ -137,10 +134,7 @@ export const categories = [
             label: "RPM",
             value: "1440, 2800, 960, 750",
           },
-          {
-            label: "Energy Efficiency",
-            value: "IE2",
-          },
+   
           {
             label: "Housing Material",
             value: "Die-Cast Aluminium",
@@ -291,14 +285,8 @@ export const categories = [
         ],
 
         specs: [
-          {
-            label: "Product Name",
-            value: "Aluminium IE2 B5 Three Phase Motor",
-          },
-          {
-            label: "Brand / Company",
-            value: "AD Motoronics",
-          },
+        
+         
           {
             label: "Motor Type",
             value: "Three Phase Induction Motor",
@@ -1667,8 +1655,6 @@ export const categories = [
           },
         ],
         specs: [
-          { label: "Product Name", value: "Casting Iron IE2 B3 Three Phase Motor" },
-          { label: "Brand / Company", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Motor" },
           { label: "Energy Efficiency", value: "IE2" },
           { label: "Housing Material", value: "Cast Iron" },
@@ -1924,8 +1910,6 @@ export const categories = [
           },
         ],
         specs: [
-          { label: "Product Name", value: "Cast Iron IE2 B14 Three Phase Motor" },
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Motor" },
           { label: "Efficiency Class", value: "IE2" },
           { label: "Motor Body", value: "Cast Iron" },
@@ -2059,8 +2043,6 @@ export const categories = [
           },
         ],
         specs: [
-          { label: "Product Name", value: "Cast Iron IE2 B34 Three Phase Motor" },
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Motor" },
           { label: "Efficiency Class", value: "IE2" },
           { label: "Motor Body", value: "Cast Iron" },
@@ -2193,8 +2175,6 @@ export const categories = [
           },
         ],
         specs: [
-          { label: "Product Name", value: "Cast Iron IE2 B35 Three Phase Motor" },
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Motor" },
           { label: "Efficiency Class", value: "IE2" },
           { label: "Motor Body", value: "Cast Iron" },
@@ -2343,14 +2323,12 @@ export const categories = [
           },
         ],
         specs: [
-          { label: "Product Name", value: "Cast Iron IE3 B3 Three Phase Motor" },
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Motor" },
           { label: "Efficiency Class", value: "IE3 – Premium Efficiency" },
           { label: "Motor Body", value: "Cast Iron" },
           { label: "Mounting Type", value: "B3 (Foot Mounted)" },
           { label: "Cooling Method", value: "External Fan Cooling" },
-          { label: "Insulation Class", value: "Class F" },
+          
           { label: "Protection Class", value: "IP55" },
           { label: "Phase", value: "Three Phase" },
           { label: "Operating Frequency", value: "As per model" },
@@ -2483,10 +2461,9 @@ export const categories = [
           },
         ],
         specs: [
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Motor" },
           { label: "Efficiency Class", value: "IE3 – Premium Efficiency" },
-          { label: "Motor Body", value: "Cast Iron" },
+         
           { label: "Mounting Type", value: "B5 – Large Flange Mounted" },
           { label: "Cooling Method", value: "External Fan Cooling" },
           { label: "Insulation Class", value: "Class F" },
@@ -2623,10 +2600,8 @@ export const categories = [
           },
         ],
         specs: [
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Motor" },
           { label: "Efficiency Class", value: "IE3 – Premium Efficiency" },
-          { label: "Motor Body", value: "Cast Iron" },
           { label: "Mounting Type", value: "B14 – Small Flange / Face Mounted" },
           { label: "Cooling Method", value: "External Fan Cooling" },
           { label: "Insulation Class", value: "Class F" },
@@ -2763,10 +2738,8 @@ export const categories = [
           },
         ],
         specs: [
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Motor" },
           { label: "Efficiency Class", value: "IE3 – Premium Efficiency" },
-          { label: "Motor Body", value: "Cast Iron" },
           { label: "Mounting Type", value: "B34 – Foot + Small Flange Mounted" },
           { label: "Cooling Method", value: "External Fan Cooling (Model Dependent)" },
           { label: "Insulation Class", value: "Class F (Model Dependent)" },
@@ -2903,10 +2876,8 @@ export const categories = [
           },
         ],
         specs: [
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Motor" },
           { label: "Efficiency Class", value: "IE3 – Premium Efficiency" },
-          { label: "Motor Body", value: "Cast Iron" },
           { label: "Mounting Type", value: "B35 – Foot + Large Flange Mounted" },
           { label: "Cooling Method", value: "External Fan Cooling" },
           { label: "Insulation Class", value: "Class F" },
@@ -3076,8 +3047,6 @@ export const categories = [
         ],
 
         specs: [
-          { label: "Product Name", value: "Aluminium IE2 B3 Three Phase Brake Motor" },
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Brake Motor" },
           { label: "Efficiency Class", value: "IE2 – High Efficiency" },
           { label: "Body Material", value: "Aluminium" },
@@ -3218,8 +3187,6 @@ export const categories = [
           }
         ],
         specs: [
-          { label: "Product Name", value: "Aluminium IE2 B5 Three Phase Brake Motor" },
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Brake Motor" },
           { label: "Efficiency Class", value: "IE2 – High Efficiency" },
           { label: "Body Material", value: "Aluminium" },
@@ -3362,8 +3329,6 @@ export const categories = [
           }
         ],
         specs: [
-          { label: "Product Name", value: "Aluminium IE2 B14 Three Phase Brake Motor" },
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Brake Motor" },
           { label: "Efficiency Class", value: "IE2 – High Efficiency" },
           { label: "Body Material", value: "Aluminium" },
@@ -3502,8 +3467,6 @@ export const categories = [
           }
         ],
         specs: [
-          { label: "Product Name", value: "Aluminium IE2 B34 Three Phase Brake Motor" },
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Brake Motor" },
           { label: "Efficiency Class", value: "IE2 – High Efficiency" },
           { label: "Body Material", value: "Aluminium" },
@@ -3643,8 +3606,6 @@ export const categories = [
           }
         ],
         specs: [
-          { label: "Product Name", value: "Aluminium IE2 B35 Three Phase Brake Motor" },
-          { label: "Brand", value: "AD Motoronics" },
           { label: "Motor Type", value: "Three Phase Induction Brake Motor" },
           { label: "Efficiency Class", value: "IE2 – High Efficiency" },
           { label: "Body Material", value: "Aluminium" },
