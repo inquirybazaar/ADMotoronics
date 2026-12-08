@@ -120,39 +120,11 @@ export default function ProductPage({ params }) {
           "-=0.4"
         );
 
-      gsap.from("[data-gsap='gallery'], [data-gsap='spec-panel']", {
+      gsap.from("[data-gsap='gallery']", {
         y: 28,
         autoAlpha: 0,
         duration: 0.75,
-        stagger: 0.16,
         delay: 0.25,
-        ease: "power3.out",
-      });
-
-      gsap.from("[data-gsap='spec-row']", {
-        x: 16,
-        autoAlpha: 0,
-        duration: 0.4,
-        stagger: 0.045,
-        delay: 0.45,
-        ease: "power2.out",
-      });
-
-      gsap.from("[data-gsap='spec-icon']", {
-        scale: 0.5,
-        rotation: -75,
-        autoAlpha: 0,
-        duration: 0.65,
-        delay: 0.45,
-        ease: "back.out(1.7)",
-      });
-
-      gsap.from("[data-gsap='spec-heading']", {
-        x: 24,
-        autoAlpha: 0,
-        duration: 0.55,
-        delay: 0.5,
-        stagger: 0.1,
         ease: "power3.out",
       });
 
@@ -255,7 +227,7 @@ export default function ProductPage({ params }) {
 
       {/* HERO */}
 
-      <section className="relative min-h-[420px] overflow-hidden sm:min-h-[480px] lg:h-[60vh]">
+      <section className="relative min-h-[360px] overflow-hidden sm:min-h-[420px] lg:min-h-[480px] lg:h-[60vh]">
 
         <Image
           src="/bghero.webp"
@@ -280,7 +252,7 @@ export default function ProductPage({ params }) {
 
             <h1
               data-gsap="hero-title"
-              className="mt-4 text-3xl font-extrabold leading-tight text-white sm:mt-5 sm:text-5xl lg:text-7xl"
+              className="mt-4 break-words text-3xl font-extrabold leading-tight text-white sm:mt-5 sm:text-5xl lg:text-7xl"
             >
               {product.name}
             </h1>
@@ -301,315 +273,461 @@ export default function ProductPage({ params }) {
       {/* PRODUCT */}
 
 
-      <section className="bg-[#edf5fc] py-12 lg:py-16">
-        <div className="mx-auto w-full max-w-[1500px] px-5 lg:px-10">
-          <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+      <section className="bg-[#edf5fc] py-6 sm:py-10 lg:py-16">
+  <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-5 lg:px-10">
 
-            {/* LEFT - IMAGE GALLERY */}
-           <div
-  data-gsap="gallery"
-  className="w-full min-w-0 lg:sticky lg:top-24 lg:self-start"
->
-  <div
-    className="relative flex flex-col gap-3 rounded-[20px]
-    border border-slate-200 bg-white p-3
-    shadow-[0_12px_35px_rgba(16,43,76,0.12)]
-    sm:rounded-[28px] sm:p-4
-    lg:h-[520px] lg:flex-row lg:gap-0"
-  >
-    {/* ================= THUMBNAIL GALLERY ================= */}
+ <div className="grid items-start gap-5 sm:gap-6 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] lg:gap-8">
 
-    <div
-      className="order-2 flex w-full min-w-0 shrink-0
-      items-center gap-2
-      lg:order-1 lg:w-[86px] lg:flex-col
-      lg:justify-between lg:px-1 lg:py-2"
-    >
-      {/* Previous Button - Mobile */}
-
-      {product.image.length > 1 && (
-        <button
-          type="button"
-          aria-label="Previous image"
-          onClick={() => {
-            const current = product.image.findIndex(
-              (img) => img.src === activeImage.src
-            );
-
-            const previous =
-              (current - 1 + product.image.length) %
-              product.image.length;
-
-            selectImage(product.image[previous]);
-          }}
-          className="flex h-8 w-8 shrink-0 items-center
-          justify-center rounded-full bg-[#dce8f7]
-          text-[#102b4c] transition hover:bg-[#012463]
-          hover:text-white lg:hidden"
-        >
-          <ArrowRight size={17} className="rotate-180" />
-        </button>
-      )}
-
-      {/* Thumbnail Images */}
+      {/* =========================================
+          LEFT SIDE - IMAGE GALLERY (60%)
+      ========================================= */}
 
       <div
-        className="flex min-w-0 flex-1 gap-2 overflow-x-auto
-        scroll-smooth py-1
-        [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
-        sm:gap-3
-        lg:w-full lg:flex-col lg:overflow-x-hidden
-        lg:overflow-y-auto lg:py-0"
+        data-gsap="gallery"
+        className="w-full min-w-0 lg:sticky lg:top-24 lg:self-start"
       >
-        {product.image.map((img, i) => (
-          <button
-            key={i}
-            type="button"
-            aria-label={`View product image ${i + 1}`}
-            aria-pressed={activeImage.src === img.src}
-            onClick={() => selectImage(img)}
-            className={`relative h-[60px] w-[60px] shrink-0
-              overflow-hidden rounded-xl border-2
-              bg-[#edf5fc] transition-all duration-300
-              sm:h-[72px] sm:w-[72px]
-              ${
-                activeImage.src === img.src
-                  ? "border-[#F58220] shadow-[0_4px_12px_rgba(245,130,32,0.25)]"
-                  : "border-[#dbe6f2] hover:border-[#012463]"
-              }`}
+        <div
+          className="relative flex flex-col gap-3 rounded-[20px]
+          border border-slate-200 bg-white p-3
+          shadow-[0_12px_35px_rgba(16,43,76,0.12)]
+          sm:rounded-[28px] sm:p-4
+          lg:h-[580px] lg:flex-row lg:gap-0
+          xl:h-[620px]"
+        >
+
+          {/* THUMBNAIL GALLERY */}
+
+          <div
+            className="order-2 flex w-full min-w-0 shrink-0
+            items-center gap-2
+            lg:order-1 lg:w-[86px] lg:flex-col
+            lg:justify-between lg:px-1 lg:py-2"
+          >
+
+            {/* Previous Button - Mobile */}
+
+            {product.image.length > 1 && (
+              <button
+                type="button"
+                aria-label="Previous image"
+                onClick={() => {
+                  const current = product.image.findIndex(
+                    (img) => img.src === activeImage.src
+                  );
+
+                  const previous =
+                    (current - 1 + product.image.length) %
+                    product.image.length;
+
+                  selectImage(product.image[previous]);
+                }}
+                className="flex h-8 w-8 shrink-0 items-center
+                justify-center rounded-full bg-[#dce8f7]
+                text-[#102b4c] transition hover:bg-[#012463]
+                hover:text-white lg:hidden"
+              >
+                <ArrowRight size={17} className="rotate-180" />
+              </button>
+            )}
+
+            {/* Thumbnail Images */}
+
+            <div
+              className="flex min-w-0 flex-1 gap-2 overflow-x-auto
+              scroll-smooth py-1
+              [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
+              sm:gap-3 lg:w-full lg:flex-col
+              lg:overflow-x-hidden lg:overflow-y-auto lg:py-0"
+            >
+              {product.image.map((img, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`View product image ${i + 1}`}
+                  aria-pressed={activeImage.src === img.src}
+                  onClick={() => selectImage(img)}
+                  className={`relative h-[60px] w-[60px] shrink-0
+                    overflow-hidden rounded-xl border-2
+                    bg-[#edf5fc] transition-all duration-300
+                    sm:h-[72px] sm:w-[72px]
+                    ${
+                      activeImage.src === img.src
+                        ? "border-[#F58220] shadow-[0_4px_12px_rgba(245,130,32,0.25)]"
+                        : "border-[#dbe6f2] hover:border-[#012463]"
+                    }`}
+                >
+                  <Image
+                    src={img.src}
+                    fill
+                    sizes="72px"
+                    alt={img.alt || product.name}
+                    className="object-contain p-1.5"
+                  />
+                </button>
+              ))}
+            </div>
+
+            {/* Previous Button - Desktop */}
+
+            {product.image.length > 1 && (
+              <button
+                type="button"
+                aria-label="Previous image"
+                onClick={() => {
+                  const current = product.image.findIndex(
+                    (img) => img.src === activeImage.src
+                  );
+
+                  const previous =
+                    (current - 1 + product.image.length) %
+                    product.image.length;
+
+                  selectImage(product.image[previous]);
+                }}
+                className="hidden h-10 w-10 shrink-0 items-center
+                justify-center rounded-full bg-[#dce8f7]
+                text-[#102b4c] transition hover:bg-[#012463]
+                hover:text-white lg:flex"
+              >
+                <ArrowRight size={20} className="rotate-180" />
+              </button>
+            )}
+
+            {/* Next Button - Mobile */}
+
+            {product.image.length > 1 && (
+              <button
+                type="button"
+                aria-label="Next image"
+                onClick={() => {
+                  const current = product.image.findIndex(
+                    (img) => img.src === activeImage.src
+                  );
+
+                  selectImage(
+                    product.image[
+                      (current + 1) % product.image.length
+                    ]
+                  );
+                }}
+                className="flex h-8 w-8 shrink-0 items-center
+                justify-center rounded-full bg-[#dce8f7]
+                text-[#102b4c] transition hover:bg-[#012463]
+                hover:text-white lg:hidden"
+              >
+                <ArrowRight size={17} />
+              </button>
+            )}
+          </div>
+
+          {/* MAIN PRODUCT IMAGE */}
+
+          <div
+            ref={imageFrameRef}
+            className="relative order-1 aspect-square w-full min-w-0
+            overflow-hidden rounded-[16px] bg-[#edf4fb]
+            sm:aspect-auto sm:h-[430px] sm:rounded-[22px]
+            lg:order-2 lg:aspect-auto lg:h-full lg:w-auto lg:flex-1"
+            onMouseMove={handleMove}
+            onMouseEnter={() => {
+              if (window.matchMedia("(hover: hover)").matches) {
+                setZoom(true);
+              }
+            }}
+            onMouseLeave={() => setZoom(false)}
           >
             <Image
-              src={img.src}
               fill
-              sizes="72px"
-              alt={img.alt || product.name}
-              className="object-contain p-1.5"
+              src={activeImage.src}
+              alt={activeImage.alt || product.name}
+              sizes="(max-width: 1023px) 100vw, 60vw"
+              className="object-contain p-4 transition-transform
+              duration-300 sm:p-5 lg:p-8"
+              style={{
+                transformOrigin: origin,
+                transform: zoom ? "scale(1.35)" : "scale(1)",
+              }}
             />
-          </button>
-        ))}
+
+            {/* Image Counter - Mobile */}
+
+            {product.image.length > 1 && (
+              <div
+                className="absolute bottom-3 right-3 rounded-full
+                bg-white/90 px-3 py-1 text-xs font-medium
+                text-[#102b4c] shadow-sm backdrop-blur-sm lg:hidden"
+              >
+                {product.image.findIndex(
+                  (img) => img.src === activeImage.src
+                ) + 1}
+
+                {" / "}
+
+                {product.image.length}
+              </div>
+            )}
+          </div>
+
+          {/* Next Button - Desktop */}
+
+          {product.image.length > 1 && (
+            <button
+              type="button"
+              aria-label="Next image"
+              onClick={() => {
+                const current = product.image.findIndex(
+                  (img) => img.src === activeImage.src
+                );
+
+                selectImage(
+                  product.image[
+                    (current + 1) % product.image.length
+                  ]
+                );
+              }}
+              className="absolute bottom-8 right-8 hidden h-10 w-10
+              items-center justify-center rounded-full
+              bg-[#dce8f7] text-[#102b4c] transition
+              hover:bg-[#012463] hover:text-white lg:flex"
+            >
+              <ArrowRight size={20} />
+            </button>
+          )}
+        </div>
+
+        {/* PRODUCT INFORMATION NOTE */}
+
+        <div
+          className="mt-3 flex items-start gap-2.5 rounded-xl
+          border border-blue-100 bg-white px-3 py-3
+          text-xs leading-relaxed text-slate-600 shadow-sm
+          sm:mt-4 sm:gap-3 sm:px-4 sm:text-sm sm:leading-6"
+        >
+          <Info
+            size={20}
+            className="mt-0.5 shrink-0 text-[#F58220]"
+            aria-hidden="true"
+          />
+
+          <p>
+            Actual ratings, dimensions, voltage, frequency, speed,
+            and output power depend on the selected motor model.
+          </p>
+        </div>
       </div>
 
-      {/* Previous Button - Desktop */}
+      {/* =========================================
+          RIGHT SIDE - SPECIFICATIONS (40%)
+      ========================================= */}
 
-      {product.image.length > 1 && (
-        <button
-          type="button"
-          aria-label="Previous image"
-          onClick={() => {
-            const current = product.image.findIndex(
-              (img) => img.src === activeImage.src
-            );
-
-            const previous =
-              (current - 1 + product.image.length) %
-              product.image.length;
-
-            selectImage(product.image[previous]);
-          }}
-          className="hidden h-10 w-10 shrink-0 items-center
-          justify-center rounded-full bg-[#dce8f7]
-          text-[#102b4c] transition hover:bg-[#012463]
-          hover:text-white lg:flex"
-        >
-          <ArrowRight size={20} className="rotate-180" />
-        </button>
-      )}
-
-      {/* Next Button - Mobile */}
-
-      {product.image.length > 1 && (
-        <button
-          type="button"
-          aria-label="Next image"
-          onClick={() => {
-            const current = product.image.findIndex(
-              (img) => img.src === activeImage.src
-            );
-
-            selectImage(
-              product.image[(current + 1) % product.image.length]
-            );
-          }}
-          className="flex h-8 w-8 shrink-0 items-center
-          justify-center rounded-full bg-[#dce8f7]
-          text-[#102b4c] transition hover:bg-[#012463]
-          hover:text-white lg:hidden"
-        >
-          <ArrowRight size={17} />
-        </button>
-      )}
-    </div>
-
-    {/* ================= MAIN PRODUCT IMAGE ================= */}
-
-    <div
-      ref={imageFrameRef}
-      className="relative order-1 aspect-square w-full min-w-0
-      overflow-hidden rounded-[16px] bg-[#edf4fb]
-      sm:aspect-auto sm:h-[430px] sm:rounded-[22px]
-      lg:order-2 lg:aspect-auto lg:h-full lg:w-auto lg:flex-1"
-      onMouseMove={handleMove}
-      onMouseEnter={() => {
-        if (window.matchMedia("(hover: hover)").matches) {
-          setZoom(true);
-        }
-      }}
-      onMouseLeave={() => setZoom(false)}
-    >
-      <Image
-        fill
-        src={activeImage.src}
-        alt={activeImage.alt || product.name}
-        sizes="(max-width: 1023px) 100vw, 50vw"
-        className="object-contain p-4 transition-transform
-        duration-300 sm:p-5"
-        style={{
-          transformOrigin: origin,
-          transform: zoom ? "scale(1.35)" : "scale(1)",
-        }}
-      />
-
-      {/* Image Counter - Mobile */}
-
-      {product.image.length > 1 && (
-        <div
-          className="absolute bottom-3 right-3 rounded-full
-          bg-white/90 px-3 py-1 text-xs font-medium
-          text-[#102b4c] shadow-sm backdrop-blur-sm lg:hidden"
-        >
-          {product.image.findIndex(
-            (img) => img.src === activeImage.src
-          ) + 1}
-          {" / "}
-          {product.image.length}
-        </div>
-      )}
-    </div>
-
-    {/* ================= NEXT BUTTON - DESKTOP ================= */}
-
-    {product.image.length > 1 && (
-      <button
-        type="button"
-        aria-label="Next image"
-        onClick={() => {
-          const current = product.image.findIndex(
-            (img) => img.src === activeImage.src
-          );
-
-          selectImage(
-            product.image[(current + 1) % product.image.length]
-          );
-        }}
-        className="absolute bottom-8 right-8 hidden h-10 w-10
-        items-center justify-center rounded-full
-        bg-[#dce8f7] text-[#102b4c] transition
-        hover:bg-[#012463] hover:text-white lg:flex"
+      <div
+        data-gsap="spec-panel"
+        className="min-w-0 overflow-hidden rounded-[20px]
+        border border-[#dce6f2] bg-white
+        shadow-[0_12px_35px_rgba(16,43,76,0.10)]
+        sm:rounded-[24px]"
       >
-        <ArrowRight size={20} />
-      </button>
-    )}
-  </div>
 
-  {/* ================= PRODUCT INFORMATION ================= */}
+        {/* SPECIFICATION HEADER */}
 
-  <div
-    className="mt-3 flex items-start gap-2.5 rounded-xl
-    border border-blue-100 bg-white px-3 py-3
-    text-xs leading-relaxed text-slate-600 shadow-sm
-    sm:mt-4 sm:gap-3 sm:px-4 sm:text-sm sm:leading-6
-    lg:text-base"
-  >
-    <Info
-      size={20}
-      className="mt-0.5 shrink-0 text-[#F58220]"
-      aria-hidden="true"
-    />
+        <div
+          className="relative flex items-center gap-3 overflow-hidden
+          bg-gradient-to-br from-[#012463] via-[#103f85] to-[#1d63bd]
+          px-4 py-5 sm:px-5"
+        >
 
-    <p>
-      Actual ratings, dimensions, voltage, frequency, speed, and
-      output power depend on the selected motor model.
-    </p>
-  </div>
-</div>
+          {/* Background Decorative Shapes */}
 
-            {/* RIGHT - SPECIFICATIONS */}
-            <div
-              data-gsap="spec-panel"
-              className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_12px_35px_rgba(16,43,76,0.10)]"
+          <div
+            className="pointer-events-none absolute -right-12
+            -top-20 h-52 w-52 rounded-full
+            border-[25px] border-white/5"
+          />
+
+          <div
+            className="pointer-events-none absolute -bottom-20
+            right-10 h-40 w-40 rounded-full border border-white/10"
+          />
+
+          <div
+            className="pointer-events-none absolute -bottom-24
+            -right-10 h-44 w-44 rounded-full bg-white/5"
+          />
+
+          {/* Header Icon */}
+
+          <span
+            data-gsap="spec-icon"
+            className="relative flex h-11 w-11 shrink-0
+            items-center justify-center rounded-xl
+            bg-[#F58220] text-white
+            shadow-[0_4px_15px_rgba(245,130,32,0.25)]
+            sm:h-12 sm:w-12"
+          >
+            <Cog size={25} />
+          </span>
+
+          {/* Header Content */}
+
+          <div className="relative min-w-0">
+            <h2
+              className="text-lg font-bold leading-tight
+              text-white xl:text-[23px]"
             >
-              <div className="flex items-center gap-3 bg-gradient-to-r from-[#012463] to-[#1d63bd] px-4 py-4 sm:gap-4 sm:px-6 sm:py-5 md:px-7">
-                <span
-                  data-gsap="spec-icon"
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F58220] text-white"
-                >
-                  <Cog size={25} />
-                </span>
-                <div>
-                  <h2 className="text-xl font-bold text-white md:text-2xl">
-                    <span data-gsap="spec-heading" className="inline-block">
-                      Product Specifications
-                    </span>
-                  </h2>
-                  <p className="mt-1 text-sm text-blue-100">
-                    <span data-gsap="spec-heading" className="inline-block">
-                      Technical details and performance specifications.
-                    </span>
-                  </p>
-                </div>
-              </div>
+              <span
+                data-gsap="spec-heading"
+                className="inline-block"
+              >
+                Product Specifications
+              </span>
+            </h2>
 
-              <div className="divide-y divide-slate-100 px-3 sm:px-5 md:px-6">
-                {product.specs?.map((spec, index) => (
-                  <div
-                    key={index}
-                    data-gsap="spec-row"
-                    className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-2 py-3.5 text-[13px] sm:gap-3 md:text-[14px]"
-                  >
-                    <span className="break-words font-bold text-[#102b4c]">{spec.label}</span>
-                    <span className="break-words text-right font-medium leading-5 text-slate-600">
-                      {spec.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 border-t border-slate-100 p-4 sm:p-5 md:grid-cols-3 md:p-6">
-                <button
-                  type="button"
-                  onClick={openQuoteForm}
-                  className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#012463] px-4 font-bold text-white transition hover:bg-[#012463]"
-                >
-                  Request Quote
-                  <ArrowRight size={17} />
-                </button>
-
-                <a
-                  href={`https://wa.me/919873933882?text=${encodeURIComponent(
-                    `Hello, I'm interested in ${product.name}`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 font-bold text-white transition hover:brightness-95"
-                >
-                  <Phone size={17} />
-                  Whatsapp
-                </a>
-
-                <a
-                  href="/catalogue.pdf"
-                  download
-                  className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border-2 border-[#012463] px-4 font-bold text-[#012463] transition hover:bg-[#012463] hover:text-white"
-                >
-                  <Download size={17} />
-                  Catalogue
-                </a>
-              </div>
-            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-blue-100 sm:text-xs">
+              <span
+                data-gsap="spec-heading"
+                className="inline-block"
+              >
+                Technical details and performance specifications.
+              </span>
+            </p>
           </div>
         </div>
 
-      </section>
+        {/* =========================================
+            SPECIFICATION TABLE
+        ========================================= */}
+
+        <div className="space-y-1 bg-[#f8fafd] p-2.5 sm:p-3">
+
+          {product.specs?.map((spec, index) => (
+            <div
+              key={index}
+              data-gsap="spec-row"
+              className={`group flex min-w-0 items-start gap-2 rounded-lg border
+                px-2.5 py-2.5 transition-all duration-300
+                sm:gap-3 sm:px-3
+                hover:border-[#b6cce6] hover:bg-[#e0edfc]
+                ${
+                  index % 2 === 0
+                    ? "border-[#e1eaf5] bg-[#eaf2fb]"
+                    : "border-transparent bg-white"
+                }`}
+            >
+
+              {/* Specification Label */}
+
+              <div className="flex min-w-0 flex-[0.85] items-start gap-2">
+
+                {/* Orange Indicator */}
+
+                <span
+                  className="mt-[7px] h-1.5 w-1.5 shrink-0
+                  rounded-full bg-[#F58220]
+                  transition-transform duration-300
+                  group-hover:scale-125"
+                />
+
+                <span
+                  className="min-w-0 break-words text-left
+                  text-[12px] font-bold leading-5
+                  text-[#102b4c] xl:text-[13px]"
+                >
+                  {spec.label}
+                </span>
+              </div>
+
+              {/* Specification Value */}
+
+              <div
+                className="flex min-w-0 flex-[1.15] items-start
+                border-l border-[#cddced] pl-2.5 sm:pl-3"
+              >
+                <span
+                  className="block min-w-0 break-words text-left
+                  text-[12px] font-medium leading-5
+                  text-[#405570] xl:text-[13px]"
+                >
+                  {spec.value}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* =========================================
+            ACTION BUTTONS
+        ========================================= */}
+
+        <div className="border-t border-[#dce6f2] bg-white p-3 sm:p-4">
+
+          <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 xl:grid-cols-3">
+
+            {/* REQUEST QUOTE BUTTON */}
+
+            <button
+              type="button"
+              onClick={openQuoteForm}
+              className="group flex min-h-[46px]
+              min-[400px]:col-span-2
+              items-center justify-center gap-1.5 rounded-lg
+              bg-[#012463] px-2 text-[12px] font-bold
+              text-white transition-all duration-300
+              hover:bg-[#1d63bd]
+              active:scale-[0.98] xl:col-span-1"
+            >
+              Request Quote
+
+              <ArrowRight
+                size={15}
+                className="shrink-0 transition-transform
+                duration-300 group-hover:translate-x-1"
+              />
+            </button>
+
+            {/* WHATSAPP BUTTON */}
+
+            <a
+              href={`https://wa.me/919873933882?text=${encodeURIComponent(
+                `Hello, I'm interested in ${product.name}`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-[46px] items-center
+              justify-center gap-1.5 rounded-lg bg-[#25D366]
+              px-2 text-[12px] font-bold text-white
+              transition-all duration-300
+              hover:bg-[#1db954] active:scale-[0.98]"
+            >
+              <Phone size={15} className="shrink-0" />
+
+              WhatsApp
+            </a>
+
+            {/* CATALOGUE BUTTON */}
+
+            <a
+              href="/catalogue.pdf"
+              download
+              className="flex min-h-[46px] items-center
+              justify-center gap-1.5 rounded-lg
+              border border-[#012463] bg-white
+              px-2 text-[12px] font-bold text-[#012463]
+              transition-all duration-300
+              hover:bg-[#012463] hover:text-white
+              active:scale-[0.98]"
+            >
+              <Download size={15} className="shrink-0" />
+
+              Catalogue
+            </a>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 
       {/* ================= PRODUCT OVERVIEW ================= */}
@@ -619,7 +737,7 @@ export default function ProductPage({ params }) {
 
       <section className="relative bg-[#f7f9fc] py-6 lg:py-12">
 
-        <div className="mx-auto w-full max-w-[1450px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto w-full max-w-[1450px] px-4 sm:px-8 lg:px-12">
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
 
@@ -700,7 +818,7 @@ export default function ProductPage({ params }) {
                                 />
 
                                 <span
-                                  className="text-[15px] sm:text-base leading-7 text-slate-600"
+                                  className="min-w-0 break-words text-[15px] leading-7 text-slate-600 sm:text-base"
                                   dangerouslySetInnerHTML={{
                                     __html: item,
                                   }}
@@ -760,7 +878,7 @@ export default function ProductPage({ params }) {
 
             {/* ================= RIGHT INQUIRY FORM ================= */}
 
-            <div className="lg:col-span-4 lg:sticky lg:top-24">
+            <div className="min-w-0 lg:col-span-4 lg:sticky lg:top-24">
 
               <div
                 data-gsap="reveal"
@@ -795,7 +913,7 @@ export default function ProductPage({ params }) {
                 {/* Form Fields */}
                 <form
                   onSubmit={handleFormSubmit}
-                  className="space-y-4 p-5 sm:p-6"
+                  className="min-w-0 space-y-4 p-4 sm:p-6"
                 >
                   {formError && (
                     <p role="alert" className="text-sm text-red-600">
