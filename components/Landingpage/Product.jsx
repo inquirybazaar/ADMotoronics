@@ -62,7 +62,11 @@ export default function ProductSection() {
             const image = product.image?.[0];
 
             return (
-              <motion.div
+              <motion.a
+              href={
+                      `/products/${product.id}`
+                        
+                    }
                 key={product?.name || index}
                 data-home-card
                 initial={{ opacity: 0, y: 25 }}
@@ -135,9 +139,8 @@ export default function ProductSection() {
                   {/* CTA */}
                   <Link
                     href={
-                      product.slug
-                        ? `/products/${product.slug}`
-                        : "/contact-us"
+                      `/products/${product.id}`
+                        
                     }
                     className="mt-auto flex items-center justify-between gap-3 text-[#012463]"
                   >
@@ -157,7 +160,7 @@ export default function ProductSection() {
 
                 </div>
 
-              </motion.div>
+              </motion.a>
             );
           })}
 
